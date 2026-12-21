@@ -302,7 +302,7 @@ function reader(book: HTMLElement) {
     byId("word-none")!.hidden = !word || rules.length > 0;
     // The translation already on the page, shown whole; nothing when translations are off.
     const section = (word ?? track).closest(".slide")?.querySelector(`.ayat section[data-ayah="${open}"]`) ?? track.querySelector(`.ayat section[data-ayah="${open}"]`);
-    byId("word-text")!.replaceChildren(...[...(section?.querySelectorAll<HTMLElement>(":scope > p[lang]:not([lang=ar])") ?? [])].map((p) => p.cloneNode(true)));
+    byId("word-text")!.replaceChildren(...[...(section?.querySelectorAll<HTMLElement>(":scope > p[lang]:not([lang=ar]), :scope > details") ?? [])].map((p) => p.cloneNode(true)));
     const saved = (read("quran_notes", isRecord) ?? {})[open];
     note.value = typeof saved === "string" ? saved : "";
     hide();
@@ -311,8 +311,12 @@ function reader(book: HTMLElement) {
       sheet.setAttribute("popover", "auto");
       sheet.showPopover();
       const r = word.getBoundingClientRect(), w = sheet.offsetWidth, h = sheet.offsetHeight;
-      sheet.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8)}px`;
-      sheet.style.top = `${r.bottom + 8 + h < innerHeight ? r.bottom + 8 : Math.max(8, r.top - h - 8)}px`;
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8), below = r.bottom + 12 + h < innerHeight;
+      sheet.style.left = `${left}px`;
+      sheet.style.top = `${below ? r.bottom + 12 : Math.max(8, r.top - h - 12)}px`;
+      sheet.style.setProperty("--arrow-x", `${Math.min(Math.max(20, r.left + r.width / 2 - left), w - 20)}px`);
+      sheet.classList.toggle("below", below);
+      sheet.classList.toggle("above", !below);
     } else {
       sheet.removeAttribute("popover");
       sheet.style.left = sheet.style.top = "";
@@ -321,6 +325,12 @@ function reader(book: HTMLElement) {
     }
   }
   const wide = matchMedia("(min-width: 48rem)");
+  // Close buttons are form method="dialog", which only closes a modal; a callout is a popover, so close it here.
+  sheet.addEventListener("submit", (e) => {
+    if (!sheet.matches(":popover-open")) return;
+    e.preventDefault();
+    sheet.hidePopover();
+  });
   function hide() {
     if (sheet.matches(":popover-open")) sheet.hidePopover();
     else if (sheet.open) sheet.close();

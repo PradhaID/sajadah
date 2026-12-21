@@ -79,6 +79,9 @@
 
   .ayat { @apply px-3; font-size: calc(1rem * var(--scale)); line-height: 1.6; }
   .ayat { @apply mt-3; }
+  /* With the script, translations are read in the word callout. The list stays for screen readers, readers without the
+     script and search engines, and shows again while a keyboard is inside it. */
+  html[data-ready] .ayat:not(:focus-within) { @apply sr-only; }
   .ayat section { @apply rounded-xl border-t border-line px-2 py-3; }
   .ayat section.chosen { @apply border-transparent bg-chosen; box-shadow: inset 3px 0 0 var(--color-gold); }
   .ayat h3 { @apply flex items-center justify-between text-sm text-soft; }
@@ -90,7 +93,14 @@
   /* Word details: a sheet from the bottom on phones, a callout beside the word on wider screens (see reader.ts). */
   .word-info:modal { @apply mb-0 w-full max-w-none rounded-b-none max-h-[75dvh] sm:mb-auto sm:w-[min(30rem,calc(100vw-1.5rem))] sm:rounded-b-2xl; transition: translate .25s cubic-bezier(.2,0,0,1), display .25s allow-discrete, overlay .25s allow-discrete; }
   @starting-style { .word-info:modal { translate: 0 100%; } }
-  .word-info:popover-open { position: fixed; inset: auto; margin: 0; width: min(24rem, calc(100vw - 1rem)); max-height: min(28rem, 70dvh); overflow-y: auto; }
+  .word-info:popover-open { position: fixed; inset: auto; margin: 0; padding: 0; width: min(24rem, calc(100vw - 1rem)); overflow: visible; }
+  .word-info:popover-open > .word-body { @apply relative p-5; max-height: min(28rem, 70dvh); overflow-y: auto; }
+  .word-info > .word-body { @apply relative; }
+  /* The arrow points at the word: above the callout when the word is above it, below when the callout opens upwards. */
+  .word-info .arrow { display: none; }
+  .word-info:popover-open .arrow { display: block; position: absolute; left: var(--arrow-x, 50%); width: 14px; height: 14px; translate: -50% 0; rotate: 45deg; background: var(--color-paper); border: 1px solid var(--color-line); }
+  .word-info:popover-open.below .arrow { top: -8px; border-right: 0; border-bottom: 0; }
+  .word-info:popover-open.above .arrow { bottom: -8px; border-left: 0; border-top: 0; }
   .word-info:popover-open::backdrop { background: transparent; } /* a callout leaves the page as it is */
   .word-info .translation { @apply my-3 space-y-2 border-t border-line pt-3 leading-relaxed; font-size: calc(1rem * var(--scale)); }
   .word-info .translation:empty { @apply hidden; }
