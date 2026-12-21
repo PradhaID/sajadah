@@ -1,0 +1,69 @@
+{{define "head"}}<!doctype html>
+<html lang="{{.Lang}}" data-theme="{{.Choice.Theme}}" data-tajweed="{{.Choice.Tajweed}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="{{if eq .Choice.Theme "auto"}}light dark{{else}}{{.Choice.Theme}}{{end}}">
+<title>{{.Title}}</title>
+{{with .Description}}<meta name="description" content="{{.}}">
+{{end}}{{if or .Status .NoIndex}}<meta name="robots" content="noindex">{{else}}<link rel="canonical" href="https://quran.pradha.id{{.Path}}">
+<link rel="alternate" hreflang="{{.Lang}}" href="https://quran.pradha.id{{.Path}}">
+<link rel="alternate" hreflang="{{.OtherLang}}" href="https://quran.pradha.id{{.OtherPath}}">{{end}}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="{{asset "icon.svg"}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:site_name" content="{{.Site}}">
+<meta property="og:title" content="{{.Title}}">
+{{with .Description}}<meta property="og:description" content="{{.}}">{{end}}
+<meta property="og:url" content="https://quran.pradha.id{{.Path}}">
+<meta property="og:locale" content="{{if eq .Lang "id"}}id_ID{{else}}en_US{{end}}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="{{asset "app.css"}}">
+<script type="module" src="{{asset "reader.js"}}"></script>
+</head>{{end}}
+
+{{define "settings"}}
+<dialog id="settings" class="sheet" aria-labelledby="settings-title" closedby="any">
+<form method="post" action="/settings">
+<input type="hidden" name="back" value="{{.Path}}">
+<h2 id="settings-title" class="text-lg font-semibold">{{.Settings}}</h2>
+<fieldset><legend>{{.Weight}}</legend>
+<label><input type="radio" name="weight" value="bold"{{if eq .Choice.Weight "bold"}} checked{{end}}> {{.Bold}}</label>
+<label><input type="radio" name="weight" value="light"{{if eq .Choice.Weight "light"}} checked{{end}}> {{.Light}}</label></fieldset>
+<fieldset><legend>{{.Translation}}</legend>
+<label><input type="radio" name="translation" value="id"{{if eq .Choice.Translation "id"}} checked{{end}}> Indonesia</label>
+<label><input type="radio" name="translation" value="en"{{if eq .Choice.Translation "en"}} checked{{end}}> English</label>
+<label><input type="radio" name="translation" value="both"{{if eq .Choice.Translation "both"}} checked{{end}}> {{.Both}}</label>
+<label><input type="radio" name="translation" value="none"{{if eq .Choice.Translation "none"}} checked{{end}}> {{.None}}</label></fieldset>
+<fieldset><legend>{{.Tajweed}}</legend>
+<label><input type="radio" name="tajweed" value="on"{{if eq .Choice.Tajweed "on"}} checked{{end}}> {{.On}}</label>
+<label><input type="radio" name="tajweed" value="off"{{if eq .Choice.Tajweed "off"}} checked{{end}}> {{.Off}}</label></fieldset>
+<fieldset><legend>{{.Theme}}</legend>
+<label><input type="radio" name="theme" value="auto"{{if eq .Choice.Theme "auto"}} checked{{end}}> {{.Auto}}</label>
+<label><input type="radio" name="theme" value="light"{{if eq .Choice.Theme "light"}} checked{{end}}> {{.Day}}</label>
+<label><input type="radio" name="theme" value="dark"{{if eq .Choice.Theme "dark"}} checked{{end}}> {{.Night}}</label></fieldset>
+<fieldset data-script><legend>{{.Size}}</legend>
+<button type="button" class="button" data-size="-1">{{.Smaller}}</button> <button type="button" class="button" data-size="1">{{.Larger}}</button></fieldset>
+<p class="flex justify-end gap-2"><button class="button" formmethod="dialog" formnovalidate>{{.Close}}</button><button class="button primary">{{.Save}}</button></p>
+<details><summary>{{.Tajweed}}</summary>
+<p class="notice">{{.NotReviewed}}</p>
+<ul class="legend">{{range .Rules}}<li class="r{{.Class}}" data-slug="{{.Slug}}"><a href="{{$.Prefix}}/tajweed/{{.Slug}}">{{.Name}}</a></li>{{end}}</ul></details>
+</form>
+</dialog>{{end}}
+
+{{define "top"}}{{template "head" .}}
+<body>
+<a class="skip" href="#main">{{.Skip}}</a>
+<header class="bar"><a class="flex-1 font-semibold" href="{{.Prefix}}/">{{.Site}}</a>
+<a class="button" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}">{{.OtherName}}</a>
+<button type="button" class="button" command="show-modal" commandfor="settings">{{.Settings}}</button></header>{{end}}
+
+{{define "menu"}}<nav class="menu" aria-label="{{.Menu}}"><a href="{{.Prefix}}/">{{.Home}}</a> <a href="{{.Prefix}}/tajweed">{{.Guide}}</a> <a href="{{.Prefix}}/waqf">{{.Signs}}</a> <a href="{{.Prefix}}/calendar">{{.Calendar}}</a> <a href="{{.Prefix}}/learning">{{.Learn}}</a> <a href="{{.Prefix}}/about">{{.About}}</a> <a href="{{.Prefix}}/how-to">{{.HowTo}}</a> <a href="{{.Prefix}}/contact">{{.Contact}}</a> <a href="{{.Prefix}}/terms">{{.Terms}}</a></nav>{{end}}
+
+{{define "bottom"}}{{template "menu" .}}
+{{template "settings" .}}
+</body>
+</html>
+{{end}}

@@ -1,0 +1,15 @@
+{{define "page"}}{{$p := .}}<div class="leaf">
+<p class="where"><a href="{{.Prefix}}/{{.First}}">{{.Name}}</a><span>{{.Words.Juz}} {{.Juz}}</span><span>{{.Page}} {{.Number}}</span></p>
+{{.Drawing}}
+<div class="ayat">{{range .Ayat}}<section data-ayah="{{.Key}}">
+<p class="sr-only" lang="ar" dir="rtl">{{.Arabic}}</p>
+<h3><a href="{{$p.Prefix}}/{{.Key}}">{{.Key}}</a> <button type="button" class="button" data-script data-note="{{.Key}}">{{$p.Note}} <span class="sr-only">{{.Key}}</span></button></h3>
+{{range .Translations}}<p lang="{{.Lang}}">{{.Text}}</p>
+{{if .Notes}}<details><summary>{{$p.Footnotes}}</summary><p class="whitespace-pre-line" lang="{{.Lang}}">{{.Notes}}</p></details>
+{{end}}{{end}}</section>
+{{end}}</div>
+<footer class="source">{{if not .Reviewed}}<p class="notice">{{.NotReviewed}}</p>{{end}}
+<p>{{.TextFrom}}: <a href="https://tanzil.net">Tanzil</a> Uthmani 1.1</p>
+{{range .Translations}}<p>{{.Name}}, {{$p.Version}} {{.Version}}, {{$p.From}} <a href="{{.URL}}">QuranEnc.com</a>. <span lang="en">{{.Publisher}}</span></p>
+{{end}}</footer>
+</div>{{end}}

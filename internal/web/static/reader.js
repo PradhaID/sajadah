@@ -1,0 +1,491 @@
+"use strict";
+const byId = (id) => document.getElementById(id);
+function read(key, check) {
+    try {
+        const v = JSON.parse(localStorage.getItem(key) ?? "null");
+        return check(v) ? v : null;
+    }
+    catch {
+        return null;
+    }
+}
+function store(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    }
+    catch {
+    }
+}
+const isRecord = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+const isLastRead = (v) => isRecord(v) && Number.isInteger(v.surah) && Number.isInteger(v.ayah);
+const ayahKey = /^\d{1,3}:\d{1,3}$/;
+const usualScale = 1.21;
+function setSize(step) {
+    let scale = Number.parseFloat(localStorage.getItem("quran_font_scale") ?? "") || usualScale;
+    if (step) {
+        scale = Math.min(2.4, Math.max(0.8, scale + step * 0.12));
+        store("quran_font_scale", scale.toFixed(2));
+    }
+    document.documentElement.style.setProperty("--scale", (Math.min(2.4, Math.max(0.8, scale)) / usualScale).toFixed(3));
+}
+function dialogs() {
+    if (!("commandForElement" in HTMLButtonElement.prototype)) {
+        for (const b of document.querySelectorAll("button[commandfor]")) {
+            b.addEventListener("click", () => byId(b.getAttribute("commandfor"))?.showModal());
+        }
+    }
+    const settings = byId("settings");
+    settings?.addEventListener("submit", () => {
+        const back = settings.querySelector("input[name=back]");
+        if (back)
+            back.value = location.pathname + location.search;
+    });
+    for (const b of document.querySelectorAll("[data-size]"))
+        b.addEventListener("click", () => setSize(Number(b.dataset.size)));
+}
+function home(main) {
+    const prefix = main.dataset.prefix ?? "";
+    const last = read("lastReadPosition", isLastRead), place = byId("continue");
+    if (last && place) {
+        const link = place.querySelector("a");
+        link.href = `${prefix}/${last.surah}:${last.ayah}`;
+        link.querySelector("span").textContent = `${last.surahName ?? ""} ${last.surah}:${last.ayah}`;
+        place.hidden = false;
+    }
+    const notes = Object.entries(read("quran_notes", isRecord) ?? {}).filter(([k, v]) => ayahKey.test(k) && typeof v === "string" && v);
+    const list = byId("notes");
+    if (!notes.length || !list)
+        return;
+    const order = (k) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
+    for (const [key, text] of notes.sort((a, b) => order(a[0]) - order(b[0]))) {
+        const item = document.createElement("li"), link = document.createElement("a"), p = document.createElement("p");
+        link.href = `${prefix}/${key}`;
+        link.textContent = key;
+        p.textContent = text;
+        item.append(link, p);
+        list.querySelector("ul").append(item);
+    }
+    list.hidden = false;
+}
+function reader(book) {
+    const data = book.dataset, last = Number(data.last);
+    const track = book.querySelector(".track");
+    const own = track.querySelector(".slide");
+    let current = Number(data.page), moving = 0, seen = 0, ahead = 1, width = track.clientWidth;
+    const slides = [];
+    const loading = new Map();
+    function active(slide, on) {
+        slide.tabIndex = on ? 0 : -1;
+        if (on)
+            slide.removeAttribute("aria-hidden");
+        else
+            slide.setAttribute("aria-hidden", "true");
+        for (const part of slide.querySelectorAll(":scope > p, .where, .ayat, .source"))
+            part.inert = !on;
+    }
+    const before = document.createDocumentFragment(), after = document.createDocumentFragment();
+    for (let n = 1; n <= last; n++) {
+        let slide = own;
+        if (n !== current) {
+            slide = document.createElement("article");
+            slide.className = "slide";
+            slide.dir = "ltr";
+            slide.dataset.n = String(n);
+            (n < current ? before : after).append(slide);
+        }
+        slide.setAttribute("aria-label", `${data.label} ${n} ${data.of} ${last}`);
+        active(slide, n === current);
+        slides.push(slide);
+    }
+    track.prepend(before);
+    track.append(after);
+    const left = (n) => -(n - 1) * track.clientWidth;
+    const jump = (n) => track.scrollTo({ left: left(n), behavior: "instant" });
+    jump(current);
+    const say = (n, text, again = false) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        if (again) {
+            const b = document.createElement("button");
+            b.className = "button";
+            b.textContent = data.retry ?? "";
+            b.addEventListener("click", () => void load(n));
+            p.append(document.createElement("br"), b);
+        }
+        slides[n - 1].replaceChildren(p);
+        active(slides[n - 1], n === current);
+    };
+    async function idle() {
+        while (moving)
+            await new Promise((done) => setTimeout(done, 50));
+    }
+    async function load(n) {
+        const slide = slides[n - 1];
+        if (!slide || slide.querySelector(".leaf") || loading.has(n))
+            return;
+        const stop = new AbortController();
+        loading.set(n, stop);
+        say(n, data.loading ?? "");
+        try {
+            const answer = await fetch(`${data.fragment}${n}`, { signal: stop.signal });
+            if (!answer.ok)
+                throw new Error(String(answer.status));
+            const page = document.createElement("template");
+            page.innerHTML = await answer.text();
+            if (n !== current)
+                await idle();
+            if (stop.signal.aborted)
+                throw new Error("no longer near");
+            slide.replaceChildren(page.content);
+            active(slide, n === current);
+            if (n === current)
+                opened();
+        }
+        catch {
+            if (stop.signal.aborted)
+                slide.replaceChildren();
+            else
+                say(n, data.failed ?? "", true);
+        }
+        finally {
+            loading.delete(n);
+        }
+    }
+    function around(near = current) {
+        for (const [n, stop] of loading)
+            if (Math.abs(n - near) > 5)
+                stop.abort();
+        for (const slide of slides)
+            if (slide.firstChild && Math.abs(Number(slide.dataset.n) - near) > 6)
+                slide.replaceChildren();
+        void load(near).then(() => {
+            for (const d of [1, 2, 3, 4, -1, -2])
+                void load(near + d * ahead);
+        });
+    }
+    function choose(key) {
+        for (const e of track.querySelectorAll(".chosen"))
+            e.classList.remove("chosen");
+        for (const e of track.querySelectorAll("rect.mark"))
+            e.remove();
+        const slide = slides[current - 1];
+        slide.querySelector(`[data-ayah="${key}"]`)?.classList.add("chosen");
+        for (const line of slide.querySelectorAll(".mushaf > g")) {
+            const boxes = [...line.querySelectorAll(`g[data-a="${key}"]`)].map((g) => g.getBBox());
+            if (!boxes.length)
+                continue;
+            const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect"), pad = 60;
+            const x = Math.min(...boxes.map((b) => b.x)) - pad, y = Math.min(...boxes.map((b) => b.y)) - pad / 2;
+            const values = { x, y, width: Math.max(...boxes.map((b) => b.x + b.width)) + pad - x, height: Math.max(...boxes.map((b) => b.y + b.height)) + pad / 2 - y, rx: 90 };
+            mark.setAttribute("class", "mark");
+            for (const [name, value] of Object.entries(values))
+                mark.setAttribute(name, String(Math.round(value)));
+            line.prepend(mark);
+        }
+    }
+    function opened(key) {
+        const link = slides[current - 1].querySelector(".where a");
+        if (!link)
+            return;
+        const ref = key ?? link.pathname.split("/").pop();
+        const [surah, ayah] = ref.split(":").map(Number);
+        const name = link.textContent ?? "";
+        if (!key) {
+            history.replaceState(null, "", link.pathname);
+            document.title = `${name} — ${ref} | ${data.site}`;
+        }
+        store("lastReadPosition", JSON.stringify({ surah, surahName: name, ayah, page: current }));
+    }
+    const next = byId("next"), previous = byId("previous"), place = byId("place");
+    function settle() {
+        if (moving || !track.clientWidth)
+            return;
+        const n = Math.min(last, Math.max(1, Math.round(-track.scrollLeft / track.clientWidth) + 1));
+        if (n === current)
+            return;
+        const focused = slides[current - 1].contains(document.activeElement);
+        active(slides[current - 1], false);
+        current = n;
+        const slide = slides[n - 1];
+        active(slide, true);
+        slide.scrollTop = 0;
+        if (focused)
+            slide.focus({ preventScroll: true });
+        place.textContent = `${data.label} ${n} ${data.of} ${last}`;
+        for (const [a, off] of [[next, n === last], [previous, n === 1]]) {
+            if (off)
+                a.setAttribute("aria-disabled", "true");
+            else
+                a.removeAttribute("aria-disabled");
+        }
+        clearTimeout(later);
+        later = window.setTimeout(() => {
+            opened();
+            around();
+        }, 60);
+    }
+    let later = 0;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const turnTime = 120;
+    function turn(step) {
+        const to = current + step;
+        if (moving || to < 1 || to > last)
+            return;
+        const start = track.scrollLeft, end = left(to), t0 = performance.now();
+        const finish = () => {
+            moving = 0;
+            track.style.scrollSnapType = "";
+            jump(to);
+            settle();
+        };
+        if (calm.matches)
+            return finish();
+        track.style.scrollSnapType = "none";
+        const move = (now) => {
+            const part = Math.min(1, Math.max(0, (now - t0) / turnTime));
+            track.scrollLeft = start + (end - start) * (1 - (1 - part) ** 3);
+            if (part < 1)
+                moving = requestAnimationFrame(move);
+            else
+                finish();
+        };
+        moving = requestAnimationFrame(move);
+    }
+    for (const [a, step] of [[next, 1], [previous, -1]]) {
+        a.addEventListener("click", (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey)
+                return;
+            e.preventDefault();
+            turn(step);
+        });
+        a.setAttribute("role", "button");
+        a.tabIndex = 0;
+        a.addEventListener("keydown", (e) => {
+            if (e.key === " " || (e.key === "Enter" && !a.href)) {
+                e.preventDefault();
+                turn(step);
+            }
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || document.querySelector("dialog[open]"))
+            return;
+        if (e.target instanceof Element && e.target.closest("input,textarea,select"))
+            return;
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight")
+            return;
+        e.preventDefault();
+        turn(e.key === "ArrowLeft" ? 1 : -1);
+    });
+    let quiet = 0;
+    track.addEventListener("scroll", () => {
+        const n = Math.round(-track.scrollLeft / track.clientWidth) + 1;
+        if (n !== seen) {
+            if (seen)
+                ahead = n > seen ? 1 : -1;
+            seen = n;
+            if (!moving)
+                around(n);
+        }
+        clearTimeout(quiet);
+        quiet = window.setTimeout(settle, "onscrollend" in window ? 400 : 120);
+    }, { passive: true });
+    track.addEventListener("scrollend", settle);
+    new ResizeObserver(() => {
+        if (track.clientWidth === width)
+            return;
+        width = track.clientWidth;
+        jump(current);
+    }).observe(track);
+    const sheet = byId("word"), note = byId("note");
+    let open = "";
+    function show(key, word) {
+        open = key;
+        choose(open);
+        opened(open);
+        byId("word-title").textContent = open;
+        const rules = [...new Set([...(word?.querySelectorAll("use[class]") ?? [])].map((p) => p.getAttribute("class")))];
+        byId("word-rules").replaceChildren(...rules.map((c) => {
+            const li = document.createElement("li");
+            const name = document.querySelector(`#settings .legend li.${c} a`);
+            li.className = c;
+            if (name)
+                li.append(name.cloneNode(true));
+            return li;
+        }));
+        byId("word-none").hidden = !word || rules.length > 0;
+        const saved = (read("quran_notes", isRecord) ?? {})[open];
+        note.value = typeof saved === "string" ? saved : "";
+        sheet.showModal();
+        if (!word)
+            note.focus();
+    }
+    track.addEventListener("click", (e) => {
+        const button = e.target.closest("[data-note]");
+        if (button)
+            return show(button.dataset.note, null);
+        const svg = e.target.closest(".mushaf");
+        if (!svg)
+            return;
+        let best = null, distance = 24;
+        for (const g of svg.querySelectorAll("g[data-a]")) {
+            const r = g.getBoundingClientRect();
+            const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+            if (d < distance)
+                [best, distance] = [g, d];
+        }
+        if (!best)
+            return;
+        show(best.getAttribute("data-a"), best);
+    });
+    note.addEventListener("input", () => {
+        const notes = read("quran_notes", isRecord) ?? {};
+        if (note.value.trim())
+            notes[open] = note.value;
+        else
+            delete notes[open];
+        store("quran_notes", JSON.stringify(notes));
+    });
+    const asked = data.ayah;
+    opened(asked);
+    if (location.pathname.includes(":")) {
+        choose(asked);
+        const slide = slides[current - 1], mark = slide.querySelector("rect.mark");
+        if (mark) {
+            const at = mark.getBoundingClientRect(), box = slide.getBoundingClientRect();
+            if (at.bottom > box.bottom)
+                slide.scrollTop += at.top - box.top - box.height / 4;
+        }
+    }
+    around();
+}
+const isDateKey = (k) => /^\d{4}-\d{2}-\d{2}$/.test(k);
+function calendar(main) {
+    const lang = main.dataset.lang ?? "en", sheet = byId("day"), note = byId("day-note");
+    const islamic = (() => {
+        for (const c of ["islamic-umalqura", "islamic-civil"]) {
+            const f = new Intl.DateTimeFormat(`${lang}-u-ca-${c}`, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+            if (f.resolvedOptions().calendar === c)
+                return f;
+        }
+        return null;
+    })();
+    const islamicDay = islamic && new Intl.DateTimeFormat(`${lang}-u-ca-${islamic.resolvedOptions().calendar}`, { day: "numeric", timeZone: "UTC" });
+    const islamicMonth = islamic && new Intl.DateTimeFormat(`${lang}-u-ca-${islamic.resolvedOptions().calendar}`, { month: "long", year: "numeric", timeZone: "UTC" });
+    const utc = (y, m, d) => new Date(Date.UTC(y, m, d));
+    const keyOf = (d) => d.toISOString().slice(0, 10);
+    const long = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const marks = () => Object.fromEntries(Object.entries(read("quran_date_marks", isRecord) ?? {}).filter(([k, v]) => isDateKey(k) && typeof v === "string" && v));
+    const now = new Date(), today = keyOf(utc(now.getFullYear(), now.getMonth(), now.getDate()));
+    let year = now.getFullYear(), month = now.getMonth(), open = "";
+    const head = main.querySelector("thead tr"), short = new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: "UTC" });
+    for (let d = 0; d < 7; d++) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = short.format(utc(2023, 0, 1 + d));
+        head.append(th);
+    }
+    function draw() {
+        const saved = marks(), first = utc(year, month, 1), days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        const title = byId("month");
+        title.querySelector("span").textContent = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" }).format(first);
+        const last = utc(year, month, days);
+        const a = islamicMonth?.format(first) ?? "", b = islamicMonth?.format(last) ?? "";
+        title.querySelector("small").textContent = a === b ? a : `${a} – ${b}`;
+        const body = main.querySelector("tbody");
+        body.replaceChildren();
+        let row = document.createElement("tr");
+        for (let i = 0; i < first.getUTCDay(); i++)
+            row.append(document.createElement("td"));
+        for (let d = 1; d <= days; d++) {
+            const date = utc(year, month, d), key = keyOf(date), cell = document.createElement("td"), b = document.createElement("button");
+            b.type = "button";
+            b.dataset.day = key;
+            b.append(String(d));
+            if (islamicDay) {
+                const h = document.createElement("small");
+                h.textContent = islamicDay.format(date);
+                b.append(h);
+            }
+            let label = long.format(date) + (islamic ? `, ${islamic.format(date)}` : "");
+            if (saved[key]) {
+                b.classList.add("noted");
+                label += `, ${main.dataset.hasNote}`;
+            }
+            if (key === today)
+                b.setAttribute("aria-current", "date");
+            b.setAttribute("aria-label", label);
+            cell.append(b);
+            row.append(cell);
+            if (date.getUTCDay() === 6 || d === days) {
+                body.append(row);
+                row = document.createElement("tr");
+            }
+        }
+        const list = byId("marks"), items = Object.entries(saved).sort((x, y) => y[0].localeCompare(x[0]));
+        list.hidden = items.length === 0;
+        list.querySelector("ul").replaceChildren(...items.map(([key, text]) => {
+            const li = document.createElement("li"), b = document.createElement("button"), p = document.createElement("p");
+            const [y, m, d] = key.split("-").map(Number);
+            b.type = "button";
+            b.dataset.day = key;
+            b.textContent = long.format(utc(y, m - 1, d));
+            p.className = "whitespace-pre-line";
+            p.textContent = text;
+            li.append(b, p);
+            return li;
+        }));
+    }
+    main.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-day]");
+        if (!b)
+            return;
+        open = b.dataset.day;
+        const [y, m, d] = open.split("-").map(Number);
+        byId("day-title").textContent = long.format(utc(y, m - 1, d));
+        byId("day-hijri").textContent = islamic?.format(utc(y, m - 1, d)) ?? "";
+        note.value = marks()[open] ?? "";
+        byId("day-delete").hidden = !note.value;
+        sheet.showModal();
+        note.focus();
+    });
+    sheet.addEventListener("close", () => {
+        const choice = sheet.returnValue;
+        sheet.returnValue = "";
+        if (choice !== "save" && choice !== "delete")
+            return;
+        const all = read("quran_date_marks", isRecord) ?? {};
+        if (choice === "save" && note.value.trim())
+            all[open] = note.value.trim();
+        else
+            delete all[open];
+        store("quran_date_marks", JSON.stringify(all));
+        draw();
+        main.querySelector(`.month [data-day="${open}"]`)?.focus();
+    });
+    const move = (step) => {
+        month += step;
+        year += Math.floor(month / 12);
+        month = ((month % 12) + 12) % 12;
+        draw();
+    };
+    byId("earlier").addEventListener("click", () => move(-1));
+    byId("later").addEventListener("click", () => move(1));
+    byId("today").addEventListener("click", () => {
+        year = now.getFullYear();
+        month = now.getMonth();
+        draw();
+        main.querySelector('[aria-current="date"]')?.focus();
+    });
+    draw();
+}
+setSize(0);
+dialogs();
+const book = byId("book"), main = byId("main");
+if (book)
+    reader(book);
+else if (main?.dataset.calendar !== undefined)
+    calendar(main);
+else if (main)
+    home(main);
+document.documentElement.dataset.ready = "";

@@ -1,0 +1,13 @@
+{
+  "name": "quran-tajweed-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i internal/web/src/app.css -o internal/web/static/app.css --minify && tsc -p internal/web/src"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}

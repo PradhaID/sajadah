@@ -1,0 +1,28 @@
+{{template "head" .}}
+<body class="reader">
+<a class="skip" href="#book">{{.Skip}}</a>
+<header class="bar">
+<a href="{{.Prefix}}/" class="button">{{.Contents}}</a>
+<form action="{{.Prefix}}/go" class="min-w-0 flex-1"><input type="search" name="q" required aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"></form>
+<button type="button" class="button" command="show-modal" commandfor="settings">{{.Settings}}</button>
+</header>
+<main id="book" tabindex="-1" data-page="{{.Data.Number}}" data-last="{{.Data.Last}}" data-ayah="{{.Data.Ayah}}" data-prefix="{{.Prefix}}"
+ data-fragment="/_page/{{.Release}}/{{.Lang}}/{{.Choice.Weight}}/{{.Choice.Translation}}/" data-label="{{.Words.Page}}" data-of="{{.Of}}" data-loading="{{.Loading}}" data-failed="{{.Failed}}" data-retry="{{.Retry}}" data-site="{{.Site}}">
+<div class="track" dir="rtl"><article dir="ltr" class="slide" data-n="{{.Data.Number}}">{{template "page" .Data}}</article></div>
+</main>
+<nav class="bar" aria-label="{{.Words.Page}}">
+{{if .Data.Next}}<a id="next" class="button" href="{{.Data.Next}}" rel="next"><span aria-hidden="true">←</span> {{.Next}}</a>{{else}}<a id="next" class="button" aria-disabled="true"><span aria-hidden="true">←</span> {{.Next}}</a>{{end}}
+<output id="place" aria-live="polite">{{.Words.Page}} {{.Data.Number}} {{.Of}} {{.Data.Last}}</output>
+{{if .Data.Previous}}<a id="previous" class="button" href="{{.Data.Previous}}" rel="prev">{{.Previous}} <span aria-hidden="true">→</span></a>{{else}}<a id="previous" class="button" aria-disabled="true">{{.Previous}} <span aria-hidden="true">→</span></a>{{end}}
+</nav>
+{{template "settings" .}}
+<dialog id="word" class="sheet" aria-labelledby="word-title" closedby="any">
+<h2 id="word-title" class="text-lg font-semibold"></h2>
+<ul class="legend" id="word-rules"></ul>
+<p id="word-none">{{.NoRule}}</p>
+<p class="notice">{{.NotReviewed}}</p>
+<label class="block">{{.Note}}<textarea id="note" rows="4" class="field"></textarea></label>
+<form method="dialog" class="mt-3 flex justify-end"><button class="button primary" autofocus>{{.Close}}</button></form>
+</dialog>
+</body>
+</html>

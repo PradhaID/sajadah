@@ -1,0 +1,7 @@
+{{template "head" .}}
+<body>
+<main id="main" class="home"><h1>{{.NotFound}}</h1><p>{{.NotFoundText}}</p>
+<form action="{{.Prefix}}/go" class="flex gap-2"><input type="search" name="q" required aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"><button class="button primary">{{.Go}}</button></form>
+<p><a class="button" href="{{.Prefix}}/">{{.Home}}</a></p></main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>quran-tajweed: rendering test</title>
+<style>
+@font-face { font-family: madina; src: url(fonts/madina.woff2); font-display: block }
+@font-face { font-family: amiri; src: url(fonts/AmiriQuran.ttf); font-display: block }
+:root {
+  --ghunnah: #e6002e; --ikhfa: #00a03c; --idgham: #e06a00; --silent: #8c8c8c;
+  --iqlab: #0093b0; --qalqalah: #0a5cff; --madd: #b01eff;
+}
+body { margin: 0; font: 15px system-ui; background: #fff; color: #111 }
+form { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: 1rem }
+select { font: inherit }
+main { box-sizing: border-box; width: min(100%, 760px); margin: auto; padding: 1rem 2rem;
+  font-size: 34px; line-height: 2.3; text-align: justify; color: #111 }
+.black { --ghunnah: #111; --ikhfa: #111; --idgham: #111; --silent: #111; --iqlab: #111; --qalqalah: #111; --madd: #111 }
+.shot form, .shot p { display: none }
+p { padding: 0 1rem }
+.word { display: inline-block }
+.black .word { width: 210px; text-align: start }
+.num { font: 16px system-ui; color: #666; unicode-bidi: isolate }
+</style>
+<form>
+  <label>Page <select name="page"></select></label>
+  <label>Font <select name="font"><option value="madina">DigitalKhatt Madina<option value="amiri">Amiri Quran</select></label>
+  <label>Colours <select name="method"><option value="highlight">Highlight API<option value="span">Spans<option value="plain">None</select></label>
+  <label>Layout <select name="layout"><option value="word">Word boxes<option value="flow">Continuous</select></label>
+</form>
+<p>Rendering test only. Tajweed marks have not been reviewed. Text: <a href="https://tanzil.net">Tanzil Project</a>.</p>
+<main dir="rtl" lang="ar"></main>
+<script src="pages.js"></script>
+<script>
+const GROUP = {
+  ghunnah: 'ghunnah', idghaam_shafawi: 'ghunnah', ikhfa: 'ikhfa', ikhfa_shafawi: 'ikhfa', iqlab: 'iqlab', qalqalah: 'qalqalah',
+  idghaam_ghunnah: 'idgham', idghaam_no_ghunnah: 'idgham', idghaam_mutajanisayn: 'idgham', idghaam_mutaqaribayn: 'idgham',
+  hamzat_wasl: 'silent', lam_shamsiyyah: 'silent', silent: 'silent',
+  madd_2: 'madd', madd_246: 'madd', madd_6: 'madd', madd_munfasil: 'madd', madd_muttasil: 'madd'
+};
+const style = document.createElement('style');
+for (const g of new Set(Object.values(GROUP))) style.textContent += `::highlight(${g}){color:var(--${g})} .${g}{color:var(--${g})}\n`;
+document.head.append(style);
+
+const q = new URLSearchParams(location.search), form = document.forms[0], main = document.querySelector('main');
+for (const p of Object.keys(PAGES)) form.page.add(new Option(p, p));
+for (const k of ['page', 'font', 'method', 'layout']) if (q.get(k)) form[k].value = q.get(k);
+document.documentElement.classList.toggle('shot', q.has('shot'));
+document.documentElement.classList.toggle('black', q.has('black'));
+
+async function render() {
+  document.body.dataset.ready = '';
+  const method = form.method.value, ranges = {};
+  main.style.fontFamily = form.font.value;
+  main.replaceChildren();
+  globalThis.CSS?.highlights?.clear();
+  for (const ayah of PAGES[form.page.value]) {
+    // Tanzil writes a space before waqf marks; keep each mark with the word before it.
+    const byWord = form.layout.value === 'word';
+    const parts = byWord ? ayah.t.split(/(?<= )(?![\u06D6-\u06DB])/) : [ayah.t];
+    let at = 0;
+    for (const part of parts) {
+      const text = byWord ? part.trimEnd() : part;
+      let box = main;
+      if (byWord) { box = document.createElement('span'); box.className = 'word'; }
+      const marks = method === 'plain' ? [] : ayah.m
+        .map(([rule, a, b]) => [GROUP[rule], Math.max(a - at, 0), Math.min(b - at, text.length)]).filter(m => m[1] < m[2]);
+      if (method === 'span') {
+        let pos = 0;
+        for (const [group, a, b] of marks) {
+          if (a < pos) continue;
+          const el = document.createElement('span');
+          el.className = group; el.textContent = text.slice(a, b);
+          box.append(text.slice(pos, a), el); pos = b;
+        }
+        box.append(text.slice(pos));
+      } else {
+        const node = document.createTextNode(text);
+        box.append(node);
+        for (const [group, a, b] of marks) {
+          const range = new Range(); range.setStart(node, a); range.setEnd(node, b);
+          (ranges[group] ??= []).push(range);
+        }
+      }
+      if (byWord) main.append(box, part.slice(text.length));
+      at += part.length;
+    }
+    const num = document.createElement('bdi');
+    num.className = 'num'; num.textContent = ` (${ayah.a}) `;
+    main.append(num);
+  }
+  if (method === 'highlight' && globalThis.CSS?.highlights) for (const g in ranges) CSS.highlights.set(g, new Highlight(...ranges[g]));
+  await document.fonts.load(`34px ${form.font.value}`, 'ب');
+  await document.fonts.ready;
+  document.body.dataset.ready = 'yes';
+}
+form.addEventListener('change', render);
+render();
+</script>
+</html>

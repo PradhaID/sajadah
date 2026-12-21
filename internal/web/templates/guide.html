@@ -1,0 +1,9 @@
+{{template "top" .}}{{$t := .}}
+<main id="main" class="home">
+<h1>{{.Guide}}</h1>
+<p>{{.GuideAbout}}</p>
+<p class="notice">{{.GuideNote}} {{.NotReviewed}}</p>
+{{range .Data}}<ul class="cards sm:grid-cols-2 lg:grid-cols-3">{{range .}}<li><a href="{{$t.Prefix}}/tajweed/{{.Slug}}"><span class="r{{.Class}} dot"></span><span class="min-w-0 flex-1"><b>{{.Name}}</b><small>{{.Marks}} {{$t.Marked}}</small></span></a></li>
+{{end}}</ul>
+{{end}}</main>
+{{template "bottom" .}}

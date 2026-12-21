@@ -1,0 +1,11 @@
+{{template "top" .}}{{$t := .}}
+<main id="main" class="home prose-page">
+<h1>{{.Signs}}</h1>
+<p>{{.SignsAbout}}</p>
+<p class="notice">{{.SignsNote}}</p>
+{{range .Data}}<section class="sign"><h2>{{.Name}} <small class="font-normal text-soft">{{.Count}} {{$t.Times}} · {{.Code}}</small></h2>
+{{.Big}}
+{{range .Examples}}<figure class="example">{{.Drawing}}<figcaption><a href="{{$t.Prefix}}/{{.Ayah}}">{{$t.Surah}} {{.Ayah}}, {{$t.Words.Page}} {{.Page}}</a></figcaption></figure>
+{{end}}</section>
+{{end}}</main>
+{{template "bottom" .}}

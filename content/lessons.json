@@ -1,0 +1,358 @@
+[
+ {
+  "slug": "iqra-1",
+  "title": {
+   "en": "Iqra 1: Hijaiyah Letters",
+   "id": "Iqra 1: Huruf Hijaiyah"
+  },
+  "about": {
+   "en": "Introduction to the 29 Arabic letters with the fatha (a) vowel",
+   "id": "Pengenalan 29 huruf Arab dengan harakat fathah (a)"
+  },
+  "lessons": [
+   {
+    "slug": "alif-dzal",
+    "title": {
+     "en": "Alif to Dhal",
+     "id": "Alif sampai Dzal"
+    },
+    "rules": []
+   },
+   {
+    "slug": "ra-ain",
+    "title": {
+     "en": "Ra to 'Ain",
+     "id": "Ra sampai Ain"
+    },
+    "rules": []
+   },
+   {
+    "slug": "ghain-ya",
+    "title": {
+     "en": "Ghain to Ya",
+     "id": "Ghain sampai Ya"
+    },
+    "rules": []
+   },
+   {
+    "slug": "same-letter-pairs",
+    "title": {
+     "en": "Same-Letter Pairs",
+     "id": "Pasangan Huruf Sama"
+    },
+    "rules": []
+   },
+   {
+    "slug": "different-letter-pairs",
+    "title": {
+     "en": "Different-Letter Pairs",
+     "id": "Pasangan Huruf Berbeda"
+    },
+    "rules": []
+   },
+   {
+    "slug": "combining-letters",
+    "title": {
+     "en": "Combining Letters",
+     "id": "Menggabungkan Huruf"
+    },
+    "rules": []
+   },
+   {
+    "slug": "three-letter-combinations",
+    "title": {
+     "en": "Three-Letter Combinations",
+     "id": "Kombinasi Tiga Huruf"
+    },
+    "rules": []
+   }
+  ]
+ },
+ {
+  "slug": "iqra-2",
+  "title": {
+   "en": "Iqra 2: Vowels & Tanwin",
+   "id": "Iqra 2: Harakat & Tanwin"
+  },
+  "about": {
+   "en": "Kasra (i), damma (u), long vowels, and tanwin (double vowels)",
+   "id": "Kasrah (i), dhammah (u), mad thabi'i, dan tanwin"
+  },
+  "lessons": [
+   {
+    "slug": "kasrah-i-sound",
+    "title": {
+     "en": "Kasrah: \"i\" Sound",
+     "id": "Kasrah: Bunyi \"i\""
+    },
+    "rules": []
+   },
+   {
+    "slug": "dhammah-u-sound",
+    "title": {
+     "en": "Dhammah: \"u\" Sound",
+     "id": "Dhammah: Bunyi \"u\""
+    },
+    "rules": []
+   },
+   {
+    "slug": "vowel-comparison",
+    "title": {
+     "en": "Vowel Comparison",
+     "id": "Perbandingan Harakat"
+    },
+    "rules": []
+   },
+   {
+    "slug": "tanwin-double-vowels",
+    "title": {
+     "en": "Tanwin (Double Vowels)",
+     "id": "Tanwin (Vokal Rangkap)"
+    },
+    "rules": []
+   },
+   {
+    "slug": "mad-thabii",
+    "title": {
+     "en": "Mad Thabi'i (Natural Lengthening)",
+     "id": "Mad Thabi'i (Bacaan Panjang)"
+    },
+    "rules": [
+     "madd_2"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "iqra-3",
+  "title": {
+   "en": "Iqra 3: Sukun & Qalqalah",
+   "id": "Iqra 3: Sukun & Qalqalah"
+  },
+  "about": {
+   "en": "Sukun (no vowel), qalqalah letters, and basic tajweed",
+   "id": "Sukun (mati), huruf qalqalah, dan tajwid dasar"
+  },
+  "lessons": [
+   {
+    "slug": "sukun-no-vowel",
+    "title": {
+     "en": "Sukun: No Vowel",
+     "id": "Sukun: Huruf Mati"
+    },
+    "rules": []
+   },
+   {
+    "slug": "words-with-sukun",
+    "title": {
+     "en": "Words with Sukun",
+     "id": "Kata dengan Sukun"
+    },
+    "rules": []
+   },
+   {
+    "slug": "qalqalah-letters",
+    "title": {
+     "en": "Qalqalah Letters",
+     "id": "Huruf Qalqalah"
+    },
+    "rules": [
+     "qalqalah"
+    ]
+   },
+   {
+    "slug": "alif-lam",
+    "title": {
+     "en": "Alif Lam",
+     "id": "Alif Lam"
+    },
+    "rules": []
+   },
+   {
+    "slug": "combined-practice",
+    "title": {
+     "en": "Combined Practice",
+     "id": "Latihan Gabungan"
+    },
+    "rules": []
+   }
+  ]
+ },
+ {
+  "slug": "iqra-4",
+  "title": {
+   "en": "Iqra 4: Tasydid & Lam Jalalah",
+   "id": "Iqra 4: Tasydid & Lam Jalalah"
+  },
+  "about": {
+   "en": "Shadda (doubled letter), lam jalalah, and alif lam rules",
+   "id": "Syaddah (huruf ganda), lam jalalah, dan alif lam"
+  },
+  "lessons": [
+   {
+    "slug": "tasydid-doubled-letter",
+    "title": {
+     "en": "Tasydid: Doubled Letter",
+     "id": "Tasydid: Huruf Ganda"
+    },
+    "rules": []
+   },
+   {
+    "slug": "tasydid-different-vowels",
+    "title": {
+     "en": "Tasydid with Different Vowels",
+     "id": "Tasydid dengan Berbagai Harakat"
+    },
+    "rules": []
+   },
+   {
+    "slug": "lam-jalalah",
+    "title": {
+     "en": "Lam Jalalah",
+     "id": "Lam Jalalah"
+    },
+    "rules": []
+   },
+   {
+    "slug": "alif-lam-qamariyah",
+    "title": {
+     "en": "Alif Lam Qamariyah",
+     "id": "Alif Lam Qamariyah"
+    },
+    "rules": []
+   },
+   {
+    "slug": "alif-lam-syamsiyah",
+    "title": {
+     "en": "Alif Lam Syamsiyah",
+     "id": "Alif Lam Syamsiyah"
+    },
+    "rules": [
+     "lam_shamsiyyah"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "iqra-5",
+  "title": {
+   "en": "Iqra 5: Waqf & Mad",
+   "id": "Iqra 5: Waqaf & Mad"
+  },
+  "about": {
+   "en": "Stopping rules and lengthening (mad) in recitation",
+   "id": "Hukum berhenti dan bacaan panjang (mad) dalam tilawah"
+  },
+  "lessons": [
+   {
+    "slug": "waqf-stopping",
+    "title": {
+     "en": "Waqf: Stopping",
+     "id": "Waqaf: Berhenti"
+    },
+    "rules": []
+   },
+   {
+    "slug": "waqf-stop-signs",
+    "title": {
+     "en": "Waqf Stop Signs",
+     "id": "Tanda-Tanda Waqaf"
+    },
+    "rules": []
+   },
+   {
+    "slug": "mad-lengthening",
+    "title": {
+     "en": "Mad: Lengthening",
+     "id": "Mad: Bacaan Panjang"
+    },
+    "rules": [
+     "madd_2",
+     "madd_246",
+     "madd_6"
+    ]
+   },
+   {
+    "slug": "mad-wajib-munfasil",
+    "title": {
+     "en": "Mad Wajib Munfasil",
+     "id": "Mad Wajib Munfasil"
+    },
+    "rules": [
+     "madd_muttasil",
+     "madd_munfasil"
+    ]
+   },
+   {
+    "slug": "combined-practice",
+    "title": {
+     "en": "Combined Practice",
+     "id": "Latihan Gabungan"
+    },
+    "rules": []
+   }
+  ]
+ },
+ {
+  "slug": "iqra-6",
+  "title": {
+   "en": "Iqra 6: Tajweed Rules",
+   "id": "Iqra 6: Hukum Tajwid"
+  },
+  "about": {
+   "en": "Idzhar, idgham, iqlab, ikhfa — complete nun sakinah & tanwin rules",
+   "id": "Idzhar, idgham, iqlab, ikhfa — lengkap hukum nun mati & tanwin"
+  },
+  "lessons": [
+   {
+    "slug": "idgham-assimilation",
+    "title": {
+     "en": "Idgham: Assimilation",
+     "id": "Idgham: Meleburkan"
+    },
+    "rules": [
+     "idghaam_ghunnah",
+     "idghaam_no_ghunnah"
+    ]
+   },
+   {
+    "slug": "iqlab-conversion",
+    "title": {
+     "en": "Iqlab: Conversion",
+     "id": "Iqlab: Mengubah"
+    },
+    "rules": [
+     "iqlab"
+    ]
+   },
+   {
+    "slug": "ikhfa-hidden",
+    "title": {
+     "en": "Ikhfa: Hidden",
+     "id": "Ikhfa: Menyamar"
+    },
+    "rules": [
+     "ikhfa"
+    ]
+   },
+   {
+    "slug": "ghunnah-nasalization",
+    "title": {
+     "en": "Ghunnah: Nasalization",
+     "id": "Ghunnah: Dengung"
+    },
+    "rules": [
+     "ghunnah"
+    ]
+   },
+   {
+    "slug": "full-verse-recitation",
+    "title": {
+     "en": "Full Verse Recitation",
+     "id": "Bacaan Ayat Penuh"
+    },
+    "rules": []
+   }
+  ]
+ }
+]

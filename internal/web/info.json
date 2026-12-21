@@ -1,0 +1,258 @@
+{
+ "en": {
+  "terms": {
+   "title": "Terms & Conditions",
+   "intro": "Last updated: 22 December 2026",
+   "sections": [
+    {
+     "title": "Using this website",
+     "text": "Quran Digital is a free website, without ads, for reading the Quran and learning tajweed. By using it, you accept these terms."
+    },
+    {
+     "title": "Accuracy",
+     "text": "We take care to show the Quran text and translations exactly as their publishers provide them. The tajweed colours have not been checked by a scholar yet. Mistakes are still possible, so please compare with a printed mushaf and learn recitation with a teacher. If you find a mistake, please tell us."
+    },
+    {
+     "title": "Quran text",
+     "text": "The text is the Tanzil Quran Text (Uthmani, version 1.1) from tanzil.net, under the Creative Commons Attribution 3.0 licence. It may be copied only without changes, and with its source named."
+    },
+    {
+     "title": "Translations",
+     "text": "The translations come from QuranEnc.com and are shown without changes. The Indonesian translation is by the Indonesian Ministry of Religious Affairs. The English translation is by Saheeh International, issued by Noor International Center. QuranEnc.com's terms apply if you reuse them."
+    },
+    {
+     "title": "Tajweed data and letter shapes",
+     "text": "The tajweed marks are based on cpfair/quran-tajweed, under the Creative Commons Attribution 4.0 licence. We moved the marks to match our text version. The letter shapes come from DigitalKhatt fonts, under the SIL Open Font License 1.1. The home page lists all sources and licences."
+    },
+    {
+     "title": "Your data",
+     "text": "You do not need an account.",
+     "items": [
+      "Your notes, last-read page and text size are stored only in your browser. They are not sent to us.",
+      "Your other settings (letter weight, translation, tajweed colours and appearance) are stored in cookies. Your browser sends these cookies to our server so that pages open the way you chose. They do not identify you.",
+      "We do not use advertising or tracking cookies.",
+      "Clearing your browser data deletes your notes and settings. We cannot restore them.",
+      "Like most websites, our server or hosting provider may record technical data such as IP addresses, to keep the site working and safe."
+     ]
+    },
+    {
+     "title": "Fair use",
+     "text": "Please do not disrupt the website, or use it to break the law or present altered Quran text as authentic."
+    },
+    {
+     "title": "No guarantee",
+     "text": "The website is provided as it is. We cannot promise that it will always be available or free of mistakes. As far as the law allows, we are not responsible for loss caused by using it."
+    },
+    {
+     "title": "Other websites",
+     "text": "We link to other websites but do not control them. Their own terms apply."
+    },
+    {
+     "title": "Changes",
+     "text": "We may update these terms. The date at the top shows the latest version."
+    },
+    {
+     "title": "Contact",
+     "text": "Email quran@pradha.id or WhatsApp +62 877-7891-0011."
+    }
+   ]
+  },
+  "about": {
+   "title": "About",
+   "intro": "Quran Digital is a free website, without ads, for reading the Quran and learning tajweed.",
+   "sections": [
+    {
+     "title": "The printed page",
+     "text": "All 604 pages follow the lines of the printed Madinah mushaf. Choose Bold or Light letters."
+    },
+    {
+     "title": "Tajweed colours",
+     "text": "Letters are coloured by tajweed rule. Tap a word to see the names of its rules. These colours have not been checked by a scholar yet."
+    },
+    {
+     "title": "Translations",
+     "text": "Indonesian and English translations from QuranEnc.com, unchanged, with their footnotes."
+    },
+    {
+     "title": "Your notes",
+     "text": "Notes and your last-read page are stored only in this browser. They are not sent to us."
+    },
+    {
+     "title": "Two languages",
+     "text": "Every page is available in English and Indonesian."
+    }
+   ]
+  },
+  "how-to": {
+   "title": "How to Use",
+   "intro": "",
+   "sections": [
+    {
+     "title": "Open a page",
+     "text": "Choose a surah or juz on the home page, or type an ayah such as 2:255, or a page such as page 50."
+    },
+    {
+     "title": "Search",
+     "text": "Type words from the translation, in English or Indonesian, or Arabic words with or without vowel marks. A surah name also works."
+    },
+    {
+     "title": "Turn the page",
+     "text": "Swipe, use the buttons at the bottom, or press the arrow keys: left for the next page, right for the previous page."
+    },
+    {
+     "title": "Read the translation",
+     "text": "The translation is below each page. Open Settings to choose Indonesian, English, both or none."
+    },
+    {
+     "title": "See the tajweed rules",
+     "text": "Tap a word to see its rules. Settings has the full list of colours and can switch them off."
+    },
+    {
+     "title": "Write a note",
+     "text": "Tap a word, or the note button beside an ayah, and type. Notes are saved as you type and listed on the home page. Clearing your browser data deletes them."
+    },
+    {
+     "title": "Continue reading",
+     "text": "The home page has a button to return to the last page you read."
+    },
+    {
+     "title": "Change the look",
+     "text": "Settings has Bold or Light letters, light or dark colours, and text size."
+    }
+   ]
+  },
+  "contact": {
+   "title": "Contact",
+   "intro": "Get in touch with us for questions, complaints, or suggestions.",
+   "sections": []
+  }
+ },
+ "id": {
+  "terms": {
+   "title": "Syarat & Ketentuan",
+   "intro": "Terakhir diperbarui: 22 Desember 2026",
+   "sections": [
+    {
+     "title": "Penggunaan situs",
+     "text": "Al-Quran Digital adalah situs gratis tanpa iklan untuk membaca Al-Quran dan belajar tajwid. Dengan menggunakannya, Anda menerima ketentuan ini."
+    },
+    {
+     "title": "Ketepatan",
+     "text": "Kami berusaha menampilkan teks Al-Quran dan terjemahan persis seperti yang disediakan penerbitnya. Warna tajwid belum diperiksa oleh ustadz. Kesalahan masih mungkin terjadi, jadi bandingkanlah dengan mushaf cetak dan belajarlah membaca bersama guru. Jika Anda menemukan kesalahan, mohon beri tahu kami."
+    },
+    {
+     "title": "Teks Al-Quran",
+     "text": "Teks yang digunakan adalah Tanzil Quran Text (Uthmani, versi 1.1) dari tanzil.net, dengan lisensi Creative Commons Attribution 3.0. Teks ini hanya boleh disalin tanpa perubahan dan dengan menyebutkan sumbernya."
+    },
+    {
+     "title": "Terjemahan",
+     "text": "Terjemahan berasal dari QuranEnc.com dan ditampilkan tanpa perubahan. Terjemahan Indonesia diterbitkan oleh Kementerian Agama Republik Indonesia. Terjemahan Inggris disusun oleh Saheeh International dan diterbitkan oleh Noor International Center. Ketentuan QuranEnc.com berlaku jika Anda menggunakannya kembali."
+    },
+    {
+     "title": "Data tajwid dan bentuk huruf",
+     "text": "Tanda tajwid berasal dari cpfair/quran-tajweed, dengan lisensi Creative Commons Attribution 4.0. Letak tandanya kami sesuaikan dengan versi teks kami. Bentuk huruf berasal dari font DigitalKhatt, dengan lisensi SIL Open Font License 1.1. Semua sumber dan lisensi tercantum di beranda."
+    },
+    {
+     "title": "Data Anda",
+     "text": "Anda tidak perlu membuat akun.",
+     "items": [
+      "Catatan, halaman terakhir dibaca, dan ukuran teks hanya disimpan di browser Anda. Semuanya tidak dikirim kepada kami.",
+      "Pengaturan lain (ketebalan huruf, terjemahan, warna tajwid, dan tampilan) disimpan dalam cookie. Browser Anda mengirim cookie ini ke server kami agar halaman terbuka sesuai pilihan Anda. Cookie ini tidak mengungkap identitas Anda.",
+      "Kami tidak menggunakan cookie iklan atau pelacakan.",
+      "Menghapus data browser juga menghapus catatan dan pengaturan Anda. Kami tidak dapat memulihkannya.",
+      "Seperti kebanyakan situs, server kami atau penyedia hosting dapat mencatat data teknis seperti alamat IP, untuk menjaga situs tetap berjalan dan aman."
+     ]
+    },
+    {
+     "title": "Penggunaan yang wajar",
+     "text": "Mohon tidak mengganggu situs ini, menggunakannya untuk melanggar hukum, atau menampilkan teks Al-Quran yang telah diubah seolah-olah asli."
+    },
+    {
+     "title": "Tanpa jaminan",
+     "text": "Situs ini disediakan apa adanya. Kami tidak dapat menjanjikan situs selalu tersedia atau bebas dari kesalahan. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian akibat penggunaannya."
+    },
+    {
+     "title": "Situs lain",
+     "text": "Kami menautkan ke situs lain tetapi tidak mengendalikannya. Ketentuan situs tersebut berlaku di sana."
+    },
+    {
+     "title": "Perubahan",
+     "text": "Kami dapat memperbarui ketentuan ini. Tanggal di bagian atas menunjukkan versi terbaru."
+    },
+    {
+     "title": "Kontak",
+     "text": "Email quran@pradha.id atau WhatsApp +62 877-7891-0011."
+    }
+   ]
+  },
+  "about": {
+   "title": "Tentang",
+   "intro": "Al-Quran Digital adalah situs gratis tanpa iklan untuk membaca Al-Quran dan belajar tajwid.",
+   "sections": [
+    {
+     "title": "Halaman mushaf cetak",
+     "text": "Semua 604 halaman mengikuti baris mushaf Madinah cetak. Pilih huruf Tebal atau Tipis."
+    },
+    {
+     "title": "Warna tajwid",
+     "text": "Huruf diberi warna sesuai hukum tajwid. Ketuk sebuah kata untuk melihat nama hukumnya. Warna ini belum diperiksa oleh ustadz."
+    },
+    {
+     "title": "Terjemahan",
+     "text": "Terjemahan Indonesia dan Inggris dari QuranEnc.com, tanpa perubahan, lengkap dengan catatan kaki."
+    },
+    {
+     "title": "Catatan Anda",
+     "text": "Catatan dan halaman terakhir dibaca hanya disimpan di browser ini. Keduanya tidak dikirim kepada kami."
+    },
+    {
+     "title": "Dua bahasa",
+     "text": "Semua halaman tersedia dalam bahasa Indonesia dan Inggris."
+    }
+   ]
+  },
+  "how-to": {
+   "title": "Cara Menggunakan",
+   "intro": "",
+   "sections": [
+    {
+     "title": "Membuka halaman",
+     "text": "Pilih surah atau juz di beranda, atau ketik ayat seperti 2:255, atau halaman seperti halaman 50."
+    },
+    {
+     "title": "Mencari",
+     "text": "Ketik kata dari terjemahan, dalam bahasa Indonesia atau Inggris, atau kata Arab dengan atau tanpa harakat. Nama surah juga bisa."
+    },
+    {
+     "title": "Membalik halaman",
+     "text": "Geser layar, gunakan tombol di bagian bawah, atau tekan tombol panah: kiri untuk halaman berikutnya, kanan untuk halaman sebelumnya."
+    },
+    {
+     "title": "Membaca terjemahan",
+     "text": "Terjemahan ada di bawah setiap halaman. Buka Pengaturan untuk memilih Indonesia, Inggris, keduanya, atau tidak ada."
+    },
+    {
+     "title": "Melihat hukum tajwid",
+     "text": "Ketuk sebuah kata untuk melihat hukumnya. Di Pengaturan ada daftar lengkap warna, dan warna bisa dimatikan."
+    },
+    {
+     "title": "Menulis catatan",
+     "text": "Ketuk sebuah kata, atau tombol catatan di samping ayat, lalu ketik. Catatan tersimpan saat Anda mengetik dan muncul di beranda. Menghapus data browser juga menghapus catatan."
+    },
+    {
+     "title": "Melanjutkan membaca",
+     "text": "Di beranda ada tombol untuk kembali ke halaman terakhir yang Anda baca."
+    },
+    {
+     "title": "Mengubah tampilan",
+     "text": "Di Pengaturan ada pilihan huruf Tebal atau Tipis, warna terang atau gelap, dan ukuran teks."
+    }
+   ]
+  },
+  "contact": {
+   "title": "Kontak",
+   "intro": "Hubungi kami untuk pertanyaan, keluhan, atau saran.",
+   "sections": []
+  }
+ }
+}

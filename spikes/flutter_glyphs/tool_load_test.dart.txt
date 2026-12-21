@@ -1,0 +1,112 @@
+import 'dart:convert';
+import 'dart:ffi';
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
+import 'dart:ui' hide Size;
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/widgets.dart' hide Size;
+
+final _json = utf8.decoder.fuse(json.decoder);
+
+/// Limits the calling thread to the cores in [mask]. Returns whether the phone allowed it.
+bool pin(int mask) {
+  final c = DynamicLibrary.process();
+  final malloc = c.lookupFunction<Pointer<Uint64> Function(Size), Pointer<Uint64> Function(int)>('malloc');
+  final set = c.lookupFunction<Int32 Function(Int32, Size, Pointer<Uint64>), int Function(int, int, Pointer<Uint64>)>('sched_setaffinity');
+  final p = malloc(8)..value = mask;
+  return set(0, 8, p) == 0;
+}
+
+Path _path(List<dynamic> ops) {
+  final path = Path();
+  var i = 0;
+  double next() => (ops[i++] as int).toDouble();
+  while (i < ops.length) {
+    switch (ops[i++]) {
+      case 0: path.moveTo(next(), next());
+      case 1: path.lineTo(next(), next());
+      case 2: path.quadraticBezierTo(next(), next(), next(), next());
+      case 3: path.cubicTo(next(), next(), next(), next(), next(), next());
+      case 4: path.close();
+    }
+  }
+  return path;
+}
+
+List<List<dynamic>> _used(Map<String, dynamic> outlines, List<dynamic> page) {
+  final used = <int>{
+    for (final l in page) if (l is List) for (final w in l[2] as List) for (var i = 0; i < (w as List).length; i += 4) w[i] as int,
+  };
+  return [for (final g in used) outlines['$g'] as List];
+}
+
+(List<int>, List<List<dynamic>>) _run(String dir, String kind, int mask) {
+  final ok = pin(mask);
+  final t = Stopwatch()..start();
+  final out = <int>[ok ? 1 : 0];
+  List<List<dynamic>> need;
+  void lap() { out.add(t.elapsedMicroseconds); t.reset(); }
+  final file = File('$dir/$kind.gz').readAsBytesSync(); lap();
+  final plain = gzip.decode(file); lap();
+  if (kind == 'core') { _json.convert(plain); lap(); return (out, []); }
+  if (kind.endsWith('-lines')) {
+    final bytes = plain is Uint8List ? plain : Uint8List.fromList(plain);
+    final at = <int>[0];
+    for (var i = bytes.indexOf(10); i >= 0; i = bytes.indexOf(10, i + 1)) { at.add(i + 1); }
+    Uint8List line(int n) => Uint8List.sublistView(bytes, at[n], at[n + 1] - 1);
+    final head = _json.convert(line(0)) as Map<String, dynamic>;
+    final glyphs = (head['glyphs'] as List).cast<int>(), pages = head['pages'] as int;
+    if (at.length != 2 + pages + glyphs.length) throw StateError('${at.length}');
+    lap();
+    final page = _json.convert(line(300)) as List; lap();
+    final where = {for (var i = 0; i < glyphs.length; i++) glyphs[i]: 1 + pages + i};
+    final used = <int>{
+      for (final l in page) if (l is List) for (final w in l[2] as List) for (var i = 0; i < (w as List).length; i += 4) w[i] as int,
+    };
+    need = [for (final g in used) _json.convert(line(where[g]!)) as List]; lap();
+  } else {
+    final all = _json.convert(plain) as Map<String, dynamic>; lap();
+    lap();
+    need = _used(all['outlines'] as Map<String, dynamic>, (all['pages'] as List)[299] as List); lap();
+  }
+  return (out, need);
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const ColoredBox(color: Color(0xffffffff)));
+  final dir = Directory.systemTemp.path;
+  for (final k in ['core', 'bold', 'light', 'bold-lines', 'light-lines']) {
+    final d = await rootBundle.load('assets/load/$k.gz');
+    File('$dir/$k.gz').writeAsBytesSync(d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes));
+  }
+  await Future<void>.delayed(const Duration(seconds: 2));
+  const slow = int.fromEnvironment('SLOW'), kind = String.fromEnvironment('KIND');
+  for (final mask in [255, slow]) {
+    for (final k in ['core', 'bold', 'bold-lines', 'light', 'light-lines']) {
+      final runs = <List<int>>[];
+      for (var n = 0; n < 7; n++) { 
+        final whole = Stopwatch()..start();
+        final (r, need) = await Isolate.run(() => _run(dir, k, mask));
+        final work = r.skip(1).fold(0, (a, b) => a + b);
+        r.add(whole.elapsedMicroseconds - work); // starting the background thread and handing over
+        pin(mask);
+        final t = Stopwatch()..start();
+        final paths = [for (final o in need) _path(o)];
+        r.add(t.elapsedMicroseconds);
+        pin(255);
+        if (k != 'core' && paths.length < 50) throw StateError('too few shapes');
+        runs.add(r);
+      }
+      String ms(int us) => (us / 1000).toStringAsFixed(1);
+      final parts = [for (var i = 1; i < runs.first.length; i++) (runs.map((r) => r[i]).toList()..sort())[3]];
+      int total(List<int> r) => r.skip(1).fold(0, (a, b) => a + b);
+      final totals = runs.map(total).toList();
+      debugPrint('LOADTEST ${mask == 255 ? 'all cores ' : 'slow cores'} $k pinned=${runs.every((r) => r[0] == 1)} first ${ms(totals.first)} median ${ms((totals.toList()..sort())[3])} worst ${ms((totals..sort()).last)} parts ${parts.map(ms).join(' / ')} rss ${ProcessInfo.currentRss >> 20} MB');
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+  }
+  debugPrint('LOADTEST done $kind');
+}

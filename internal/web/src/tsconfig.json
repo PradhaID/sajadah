@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": [],
+    "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true, "noImplicitReturns": false,
+    "removeComments": true, "rootDir": ".", "outDir": "../static"
+  },
+  "files": ["reader.ts"]
+}

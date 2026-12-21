@@ -1,0 +1,15 @@
+node_modules/
+/build/
+.DS_Store
+*.key
+*.pem
+/release/
+.env
+.env.*
+# Flutter and tool output in the spikes
+.dart_tool/
+spikes/**/build/
+*.apk
+__pycache__/
+.venv/
+venv/

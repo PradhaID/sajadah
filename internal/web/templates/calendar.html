@@ -1,0 +1,26 @@
+{{template "top" .}}
+<main id="main" class="home prose-page" data-calendar data-lang="{{.Lang}}" data-has-note="{{.HasNote}}">
+<h1>{{.Calendar}}</h1>
+<p>{{.CalendarAbout}}</p>
+<p class="notice">{{.HijriNote}}</p>
+<noscript><p>{{.NeedsScript}}</p></noscript>
+<section data-script aria-labelledby="month">
+<div class="flex items-center justify-between gap-2">
+<button type="button" class="button" id="earlier" aria-label="{{.PreviousMonth}}"><span aria-hidden="true">‹</span></button>
+<h2 id="month" class="text-center" aria-live="polite"><span></span><small class="block font-normal text-soft"></small></h2>
+<button type="button" class="button" id="later" aria-label="{{.NextMonth}}"><span aria-hidden="true">›</span></button>
+</div>
+<table class="month"><thead><tr></tr></thead><tbody></tbody></table>
+<p class="text-center"><button type="button" class="button" id="today">{{.Today}}</button></p>
+</section>
+<section data-script id="marks" hidden><h2>{{.YourMarks}}</h2><ul></ul></section>
+</main>
+<dialog id="day" class="sheet" aria-labelledby="day-title" closedby="closerequest">
+<form method="dialog">
+<h2 id="day-title" class="text-lg font-semibold"></h2>
+<p id="day-hijri" class="text-soft"></p>
+<label class="block">{{.DateNote}}<textarea id="day-note" rows="4" class="field"></textarea></label>
+<p class="mt-3 flex justify-between gap-2"><button class="button" value="delete" id="day-delete">{{.Delete}}</button><span class="flex gap-2"><button class="button" value="cancel" formnovalidate>{{.Close}}</button><button class="button primary" value="save">{{.Save}}</button></span></p>
+</form>
+</dialog>
+{{template "bottom" .}}

@@ -1,0 +1,513 @@
+// Package web serves the reader. Pages work without JavaScript; the script adds swiping, notes and last read.
+package web
+
+import (
+	"bytes"
+	"compress/gzip"
+	"embed"
+	"fmt"
+	"html/template"
+	"net/http"
+	"net/url"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+
+	"github.com/PradhaID/quran-tajweed/internal/quran"
+)
+
+//go:embed templates/*.html static
+var files embed.FS
+
+// Origin is the public address, used in links for search engines.
+const Origin = "https://quran.pradha.id"
+
+// Server answers all requests from a release held in memory.
+type Server struct {
+	release  *quran.Release
+	shapes   map[string]map[int]string
+	pages    *template.Template
+	assets   map[string]asset
+	mux      *http.ServeMux
+	examples map[int][]place // by rule
+	lines    map[int]int     // printed lines that hold each rule
+	index    *index
+	version  string // changes with the content and with how a page is written
+}
+
+type asset struct {
+	kind string
+	data []byte
+	url  string
+}
+
+// New prepares a server for a release.
+func New(release *quran.Release) (*Server, error) {
+	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux()}
+	for weight, file := range release.Pages {
+		s.shapes[weight] = makeShapes(file.Outlines)
+	}
+	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml"} {
+		data, err := files.ReadFile("static/" + name)
+		if err != nil {
+			return nil, err
+		}
+		if name == "app.css" {
+			data = append(data, s.ruleColours()...)
+		}
+		s.assets[name] = asset{kind, data, "/static/" + quran.Hash(data)[:12] + "/" + name}
+	}
+	var err error
+	s.pages, err = template.New("").Funcs(template.FuncMap{
+		"asset": func(name string) string { return s.assets[name].url },
+		"plus":  func(a, b int) int { return a + b },
+	}).ParseFS(files, "templates/*.html")
+	if err != nil {
+		return nil, err
+	}
+	// Old copies of a page are kept for a year, so its address must change with anything that changes it.
+	var sample bytes.Buffer
+	for _, lang := range []string{"en", "id"} {
+		for _, weight := range quran.Weights {
+			for _, n := range []int{1, 2, 50} {
+				p, err := s.page(languages[lang], weight, "both", n)
+				if err != nil {
+					return nil, err
+				}
+				if err := s.pages.ExecuteTemplate(&sample, "page", p); err != nil {
+					return nil, err
+				}
+			}
+		}
+	}
+	s.version = release.Version + "-" + quran.Hash(sample.Bytes())[:12]
+	s.index = newIndex(release)
+	texts, err := readInfo()
+	if err != nil {
+		return nil, err
+	}
+	if err := s.findExamples(); err != nil {
+		return nil, err
+	}
+	for _, w := range languages {
+		s.learningRoutes(w, texts[w.Lang])
+		s.mux.HandleFunc("GET "+w.Prefix+"/search", s.search(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/tajweed", s.guide(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/waqf", s.waqf(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/calendar", func(rw http.ResponseWriter, r *http.Request) {
+			s.show(rw, r, "calendar.html", w, "/calendar", view{Title: w.Calendar + " | " + w.Site, Description: w.CalendarAbout})
+		})
+		s.mux.HandleFunc("GET "+w.Prefix+"/tajweed/{rule}", s.rule(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/{$}", s.home(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/{ref}", s.reader(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/go", s.find(w))
+		s.mux.HandleFunc("GET /_page/{version}/"+w.Lang+"/{weight}/{translation}/{page}", s.fragment(w))
+	}
+	s.mux.HandleFunc("GET /id", s.home(languages["id"]))
+	s.mux.HandleFunc("POST /settings", s.settings)
+	s.mux.HandleFunc("GET /static/{hash}/{name}", s.static)
+	// Browsers and old bookmarks ask for icons at fixed addresses; the old site kept them under /img/favicon.
+	for _, path := range []string{"/favicon.ico", "/img/favicon/favicon.ico"} {
+		s.mux.HandleFunc("GET "+path, s.file("favicon.ico", "image/x-icon"))
+	}
+	for path, name := range map[string]string{
+		"/apple-touch-icon.png": "apple-touch-icon.png", "/img/favicon/apple-touch-icon.png": "apple-touch-icon.png",
+		"/img/favicon/favicon-96x96.png": "favicon-96x96.png", "/img/favicon/favicon.svg": "icon.svg",
+		"/img/favicon/web-app-manifest-192x192.png": "icon-192.png", "/img/favicon/web-app-manifest-512x512.png": "icon-512.png",
+	} {
+		kind := "image/png"
+		if strings.HasSuffix(name, ".svg") {
+			kind = "image/svg+xml"
+		}
+		s.mux.HandleFunc("GET "+path, s.file(name, kind))
+	}
+	// Phones that added the old site to the home screen read its manifest at this address.
+	for _, path := range []string{"/img/favicon/site.webmanifest", "/manifest.webmanifest"} {
+		s.mux.HandleFunc("GET "+path, s.file("site.webmanifest", "application/manifest+json"))
+	}
+	// A load balancer can ask whether the content opened.
+	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		fmt.Fprintln(w, s.release.Version)
+	})
+	s.mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, r *http.Request) {
+		send(w, r, http.StatusOK, "text/plain; charset=utf-8", []byte("User-agent: *\nDisallow: /_page/\nSitemap: "+Origin+"/sitemap.xml\n"))
+	})
+	s.mux.HandleFunc("GET /sitemap.xml", s.sitemap)
+	s.mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { s.notFound(w, r) })
+	return s, nil
+}
+
+func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	h := w.Header()
+	h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+	h.Set("X-Content-Type-Options", "nosniff")
+	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
+	s.mux.ServeHTTP(w, r)
+}
+
+// ruleColours writes the reviewed colour choices from the page pack as CSS.
+func (s *Server) ruleColours() []byte {
+	var b []byte
+	file := s.release.Pages[quran.Weights[0]]
+	for n := range file.Colours {
+		b = fmt.Appendf(b, ".r%d{--rule:light-dark(%s,%s)}", n, file.Colours[n], file.Dark[n])
+	}
+	return b
+}
+
+// choice holds a reader's settings, kept in cookies so that the first drawing is already right.
+type choice struct{ Weight, Theme, Tajweed, Translation string }
+
+var allowed = map[string][]string{
+	"weight": {"bold", "light"}, "theme": {"auto", "light", "dark"}, "tajweed": {"on", "off"}, "translation": {"id", "en", "both", "none"},
+}
+
+func choices(r *http.Request, lang string) choice {
+	get := func(name, standard string) string {
+		if c, err := r.Cookie(name); err == nil && slices.Contains(allowed[name], c.Value) {
+			return c.Value
+		}
+		return standard
+	}
+	return choice{get("weight", "bold"), get("theme", "auto"), get("tajweed", "on"), get("translation", lang)}
+}
+
+var ownPath = regexp.MustCompile(`^/(id/?)?(\d{1,3}(:\d{1,3})?|[a-z][a-z0-9-]*(/[a-z0-9-]+){0,2}(\?[A-Za-z0-9%+=&._~*-]*)?)?$`)
+
+func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 4096)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "bad request", http.StatusBadRequest)
+		return
+	}
+	for name, values := range allowed {
+		if v := r.PostForm.Get(name); slices.Contains(values, v) {
+			http.SetCookie(w, &http.Cookie{Name: name, Value: v, Path: "/", MaxAge: 400 * 24 * 3600, HttpOnly: true, SameSite: http.SameSiteLaxMode})
+		}
+	}
+	back := r.PostForm.Get("back")
+	if !ownPath.MatchString(back) {
+		back = "/"
+	}
+	http.Redirect(w, r, back, http.StatusSeeOther)
+}
+
+// view is what every full page needs.
+type view struct {
+	*Words
+	Choice             choice
+	Title, Description string
+	Path, OtherPath    string
+	Status             int
+	NoIndex            bool
+	Query              string // part of the address after the path
+	Data               any
+	Rules              []ruleView
+	Release            string
+}
+
+type ruleView struct {
+	Class      int
+	Name, Slug string
+}
+
+func (s *Server) show(w http.ResponseWriter, r *http.Request, name string, t *Words, path string, v view) {
+	v.Words, v.Choice, v.Release = t, choices(r, t.Lang), s.version
+	v.Path, v.OtherPath = t.Prefix+path, t.OtherPrefix+path
+	if v.Path == "" {
+		v.Path = "/"
+	}
+	if v.OtherPath == "" {
+		v.OtherPath = "/"
+	}
+	v.Path, v.OtherPath = v.Path+v.Query, v.OtherPath+v.Query
+	for i, rule := range s.release.Core.Rules {
+		v.Rules = append(v.Rules, ruleView{i + 1, t.Rules[rule], slugOf(rule)})
+	}
+	var b bytes.Buffer
+	if err := s.pages.ExecuteTemplate(&b, name, v); err != nil {
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Vary", "Cookie")
+	w.Header().Set("Cache-Control", "private, no-cache")
+	send(w, r, max(v.Status, http.StatusOK), "text/html; charset=utf-8", b.Bytes())
+}
+
+func (s *Server) notFound(w http.ResponseWriter, r *http.Request) {
+	t := languages["en"]
+	if strings.HasPrefix(r.URL.Path, "/id/") {
+		t = languages["id"]
+	}
+	s.show(w, r, "missing.html", t, "", view{Title: t.NotFound + " | " + t.Site, Status: http.StatusNotFound})
+}
+
+type juzView struct {
+	Number int
+	Start  quran.Key
+	Name   string
+	Page   int
+}
+
+type surahView struct {
+	quran.Surah
+	Page int
+}
+
+func (s *Server) home(t *Words) http.HandlerFunc {
+	core := s.release.Core
+	var data struct {
+		Surahs       []surahView
+		Juz          []juzView
+		Credits      []quran.Credit
+		Translations []*quran.Translation
+		Notice       string
+	}
+	for _, su := range core.Surahs {
+		data.Surahs = append(data.Surahs, surahView{su, core.PageOf(su.Start)})
+	}
+	for n, i := range core.Juz {
+		k := core.At(i)
+		data.Juz = append(data.Juz, juzView{n + 1, k, core.Surahs[k.Surah-1].Latin, core.PageOf(i)})
+	}
+	data.Credits, data.Notice = core.Credits, core.Text.Notice
+	data.Translations = []*quran.Translation{s.release.Translations["id"], s.release.Translations["en"]}
+	return func(w http.ResponseWriter, r *http.Request) {
+		s.show(w, r, "home.html", t, "", view{Title: t.Site + ": " + t.Tagline, Description: t.Tagline, Data: data})
+	}
+}
+
+// parseRef reads "2" or "2:255". It accepts only the usual way of writing numbers, so each ayah has one address.
+func parseRef(core *quran.Core, ref string) (k quran.Key, i int, ok bool) {
+	first, second, both := strings.Cut(ref, ":")
+	k.Ayah = 1
+	var err1, err2 error
+	k.Surah, err1 = strconv.Atoi(first)
+	if both {
+		k.Ayah, err2 = strconv.Atoi(second)
+	}
+	if err1 != nil || err2 != nil || strconv.Itoa(k.Surah) != first || both && strconv.Itoa(k.Ayah) != second {
+		return k, 0, false
+	}
+	i, ok = core.Index(k)
+	return k, i, ok
+}
+
+type ayahView struct {
+	Key          quran.Key
+	Arabic       string
+	Translations []translated
+}
+
+type translated struct{ Lang, Text, Notes string }
+
+type pageView struct {
+	*Words
+	Number, Juz  int
+	First        quran.Key
+	Name         string
+	Drawing      template.HTML
+	Ayat         []ayahView
+	Translations []*quran.Translation
+	Reviewed     bool
+}
+
+func (s *Server) page(t *Words, weight, translation string, n int) (*pageView, error) {
+	core := s.release.Core
+	name := func(surah int) string { return strconv.Itoa(surah) + ". " + core.Surahs[surah-1].Latin }
+	drawing, err := s.drawPage(weight, n, name)
+	if err != nil {
+		return nil, err
+	}
+	from, to := core.PageAyat(n)
+	k := core.At(from)
+	p := &pageView{Words: t, Number: n, Juz: core.JuzOf(from), First: k, Name: core.Surahs[k.Surah-1].Latin, Drawing: template.HTML(drawing), Reviewed: core.Reviewed}
+	for _, lang := range []string{"id", "en"} {
+		if tr := s.release.Translations[lang]; tr != nil && (translation == lang || translation == "both") {
+			p.Translations = append(p.Translations, tr)
+		}
+	}
+	for i := from; i < to; i++ {
+		k := core.At(i)
+		a := ayahView{Key: k, Arabic: core.AyahText(k.Surah, k.Ayah)}
+		for _, tr := range p.Translations {
+			a.Translations = append(a.Translations, translated{tr.Language, tr.Ayat[i], tr.Notes[i]})
+		}
+		p.Ayat = append(p.Ayat, a)
+	}
+	return p, nil
+}
+
+func (s *Server) reader(t *Words) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		core := s.release.Core
+		k, i, ok := parseRef(core, r.PathValue("ref"))
+		if !ok {
+			s.notFound(w, r)
+			return
+		}
+		c := choices(r, t.Lang)
+		p, err := s.page(t, c.Weight, c.Translation, core.PageOf(i))
+		if err != nil {
+			http.Error(w, "internal error", http.StatusInternalServerError)
+			return
+		}
+		data := struct {
+			*pageView
+			Ayah           quran.Key
+			Next, Previous string
+			Last           int
+		}{pageView: p, Ayah: k, Last: quran.Pages}
+		if p.Number < quran.Pages {
+			data.Next = t.Prefix + "/" + core.At(core.Pages[p.Number]).String()
+		}
+		if p.Number > 1 {
+			data.Previous = t.Prefix + "/" + core.At(core.Pages[p.Number-2]).String()
+		}
+		su, ref := core.Surahs[k.Surah-1], r.PathValue("ref")
+		s.show(w, r, "reader.html", t, "/"+ref, view{
+			Title:       fmt.Sprintf("%s (%s) — %s | %s", su.Latin, su.English, ref, t.Site),
+			Description: fmt.Sprintf("%s %s %s, %s %d. %s.", t.Surah, su.Latin, k, strings.ToLower(t.Page), p.Number, t.Tagline),
+			Data:        data,
+		})
+	}
+}
+
+// fragment sends one page for the script. Its address holds everything it depends on, so it can be kept forever.
+func (s *Server) fragment(t *Words) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		n, err := strconv.Atoi(r.PathValue("page"))
+		weight, translation := r.PathValue("weight"), r.PathValue("translation")
+		if err != nil || n < 1 || n > quran.Pages || r.PathValue("version") != s.version ||
+			!slices.Contains(allowed["weight"], weight) || !slices.Contains(allowed["translation"], translation) {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		p, err := s.page(t, weight, translation, n)
+		var b bytes.Buffer
+		if err == nil {
+			err = s.pages.ExecuteTemplate(&b, "page", p)
+		}
+		if err != nil {
+			http.Error(w, "internal error", http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		w.Header().Set("X-Robots-Tag", "noindex")
+		send(w, r, http.StatusOK, "text/html; charset=utf-8", b.Bytes())
+	}
+}
+
+// find opens what a reader typed: 2, 2:255, "page 50" or "juz 3". Anything else is searched for.
+func (s *Server) find(t *Words) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		core := s.release.Core
+		q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+		target := ""
+		number := func(prefixes ...string) int {
+			for _, p := range prefixes {
+				if rest, ok := strings.CutPrefix(q, p); ok {
+					if n, err := strconv.Atoi(strings.TrimSpace(rest)); err == nil {
+						return n
+					}
+				}
+			}
+			return 0
+		}
+		if _, _, ok := parseRef(core, strings.ReplaceAll(q, " ", "")); ok {
+			target = strings.ReplaceAll(q, " ", "")
+		} else if n := number("page", "halaman", "hal.", "hal", "p"); n >= 1 && n <= quran.Pages {
+			target = core.At(core.Pages[n-1]).String()
+		} else if n := number("juz"); n >= 1 && n <= len(core.Juz) {
+			target = core.At(core.Juz[n-1]).String()
+		}
+		if target == "" {
+			http.Redirect(w, r, t.Prefix+"/search?"+url.Values{"q": {r.URL.Query().Get("q")}}.Encode(), http.StatusSeeOther)
+			return
+		}
+		http.Redirect(w, r, t.Prefix+"/"+url.PathEscape(target), http.StatusSeeOther)
+	}
+}
+
+// plain reduces a surah name so that Al-Faatiha, Al-Fatihah and alfatiha are found alike. Never used on Quran text.
+func plain(name string) string {
+	name = strings.NewReplacer("ee", "i", "oo", "u").Replace(strings.ToLower(name))
+	var b []byte
+	for _, r := range name {
+		if r >= 'a' && r <= 'z' && (len(b) == 0 || b[len(b)-1] != byte(r)) {
+			b = append(b, byte(r))
+		}
+	}
+	return strings.TrimSuffix(string(b), "h")
+}
+
+func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
+	b := []byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
+	paths := []string{"", "/tajweed", "/waqf", "/calendar", "/learning", "/about", "/how-to", "/contact", "/terms"}
+	for _, rule := range s.release.Core.Rules {
+		paths = append(paths, "/tajweed/"+slugOf(rule))
+	}
+	for _, level := range s.release.Lessons {
+		for _, l := range level.Lessons {
+			paths = append(paths, "/learning/"+level.Slug+"/"+l.Slug)
+		}
+	}
+	for n := range s.release.Core.Surahs {
+		paths = append(paths, "/"+strconv.Itoa(n+1))
+	}
+	for _, p := range paths {
+		for _, prefix := range []string{"", "/id"} {
+			b = fmt.Appendf(b, `<url><loc>%s%s%s</loc><xhtml:link rel="alternate" hreflang="en" href="%s%s"/><xhtml:link rel="alternate" hreflang="id" href="%s/id%s"/></url>`+"\n", Origin, prefix, p, Origin, p, Origin, p)
+		}
+	}
+	send(w, r, http.StatusOK, "application/xml; charset=utf-8", append(b, "</urlset>\n"...))
+}
+
+func (s *Server) static(w http.ResponseWriter, r *http.Request) {
+	a, ok := s.assets[r.PathValue("name")]
+	if !ok || a.url != r.URL.Path {
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	send(w, r, http.StatusOK, a.kind, a.data)
+}
+
+var zippers = sync.Pool{New: func() any { z, _ := gzip.NewWriterLevel(nil, 6); return z }}
+
+func send(w http.ResponseWriter, r *http.Request, status int, kind string, data []byte) {
+	h := w.Header()
+	h.Set("Content-Type", kind)
+	h.Add("Vary", "Accept-Encoding")
+	if strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		var b bytes.Buffer
+		z := zippers.Get().(*gzip.Writer)
+		z.Reset(&b)
+		z.Write(data) // writing to memory cannot fail
+		z.Close()
+		zippers.Put(z)
+		h.Set("Content-Encoding", "gzip")
+		data = b.Bytes()
+	}
+	h.Set("Content-Length", strconv.Itoa(len(data)))
+	w.WriteHeader(status)
+	if r.Method != http.MethodHead {
+		w.Write(data)
+	}
+}
+
+// file serves a fixed file from static, cached for a day because its address never changes.
+func (s *Server) file(name, kind string) http.HandlerFunc {
+	b, err := files.ReadFile("static/" + name)
+	if err != nil {
+		panic(err)
+	}
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", kind)
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		w.Write(b)
+	}
+}

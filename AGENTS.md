@@ -1,0 +1,67 @@
+# quran-tajweed: agent guide
+
+Quran reading and tajweed learning: a Go website and a native Flutter app.
+
+**Status:** Phase 2 (web reader) in [docs/PLAN.md](docs/PLAN.md). Built: all Phase 1 content (see [content/README.md](content/README.md)) and the first part of the website: reader, contents, translations, page turning, settings, notes, last read, text search, tajweed and waqf guides without explanations, and date marks ([decision 0006](docs/decisions/0006-web-reader.md)). Not built: lesson explanations. All old addresses open, but the 32 lessons have only a title and, for 9 of them, examples taken from the tajweed marks. Nothing is deployed. The tajweed is **not reviewed**. No app code yet. Read that and [docs/RESEARCH.md](docs/RESEARCH.md) before starting work. The Arabic text is Tanzil Uthmani 1.1 ([decision 0001](docs/decisions/0001-madinah-text.md)). Update this file when commands or status change.
+
+## Quran content: absolute rules
+
+1. **Never type, generate, correct or normalise Quran text.** It comes only from pinned files in `content/sources/`. This includes examples in lessons, tests and UI: reference an ayah (`2:255`) and load it.
+2. Never apply Unicode normalisation or whitespace cleanup to displayed text. Use a separate copy for search.
+3. Never copy text from the old site or MongoDB. Its source is unknown.
+4. Never decide tajweed rules in application code. Use the annotation data.
+5. Never "fix" a tajweed mark from your own knowledge. Record it for the human reviewer.
+6. Tajweed offsets count Unicode code points, not bytes or UTF-16 units. They belong to one exact text version. Convert carefully in Go, TypeScript and Dart.
+7. Show translations unmodified, with source and version.
+8. Add no text, font, audio or translation without recording its source, version, checksum and licence.
+
+9. Do not colour live Quran text with spans or the CSS Highlight API: letters disappeared or were miscoloured in [tests](docs/research/RENDERING.md). Use pre-shaped glyphs ([proposal 0002](docs/decisions/0002-pre-shaped-glyphs.md)).
+10. A missing glyph is a build failure. Never let a fallback font fill it in.
+
+If a content check fails, stop and report it. Do not weaken the check.
+
+## Architecture rules
+
+- No database server in v1. Do not add PostgreSQL unless the plan is changed for accounts or sync.
+- Web: Go standard library first (`net/http`, `html/template`, `embed`), Tailwind CSS v4, small TypeScript modules. No SPA framework.
+- The app is free with no ads. Android (Google Play) ships first.
+- Mobile: Flutter with native-drawn screens. **No WebView, and no wrapper around the website.**
+- The app must work in airplane mode after its first sync. No screen may wait on the network when local content exists.
+- Verify content updates before switching to them, and switch in one step. Never let an update touch user data.
+- Content packs are compressed JSON, shared by web and app ([decision 0005](docs/decisions/0005-content-packs.md)). SQLite is only for user data in the app.
+- Lessons are shared content files, not code in the web or mobile app.
+- Keep public URLs: `/{surah}`, `/{surah}:{ayah}`, `/learning/...`, and the same under `/id`.
+- Keep browser storage keys: `quran_notes`, `lastReadPosition`, `quran_date_marks`, `quran_font_scale`.
+- User-facing text exists in both Indonesian and English.
+
+## Working method
+
+- Work on one phase item at a time and check it against that phase's exit list.
+- Record lasting technical decisions in `docs/decisions/NNNN-title.md`: context, decision, consequences.
+- Prefer the standard library. Explain any new dependency.
+- Do not commit, push or deploy unless asked. Never commit secrets or signing keys.
+- For web UI work, use the `modern-web-guidance` skill.
+
+## Required checks
+
+| Change | Check |
+|---|---|
+| Go | `gofmt`, `go vet ./...`, `go test -race ./...` |
+| Content | Counts (114 / 6,236 / 604), text identical to source, every mark inside its ayah, repeatable build |
+| Flutter | `dart format`, `flutter analyze`, `flutter test` |
+| Arabic rendering | Before/after screenshots on real Android and iOS devices, Chrome and Safari |
+| Sync | Offline restart, interrupted download, corrupt pack, failed update, preserved notes |
+
+Rendering pages to always include: 1, 2, 19, 50, 187, 226, 236, 293, 440, 604, plus any page that previously broke.
+
+Build content: `go run ./cmd/build-content`; after a content change also `python3 content/tools/draw_pages.py`, then build again. Output goes to `build/`, which is generated.
+
+Run the website: `npm install` once, `npm run build` after changing `internal/web/src` or the templates, then `go run ./cmd/server` (http://localhost:8080). `internal/web/static/app.css` and `reader.js` are generated. The web tests need `build/content`.
+
+Release: `scripts/release.sh [GOOS] [GOARCH]` makes `release/` (server binary, content, checksums). Launch steps and open decisions: [docs/LAUNCH.md](docs/LAUNCH.md).
+
+Report what you actually ran. Say plainly when a device or check was unavailable.
+
+## Old project
+
+`git@github.com:PradhaID/quran-next.git` is reference only for features, URLs and design. Do not port `src/lib/tajweed.ts`: it has known errors listed in the research.

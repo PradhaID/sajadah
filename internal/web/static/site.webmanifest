@@ -1,0 +1,28 @@
+{
+ "name": "Al-Quran Digital",
+ "short_name": "Quran",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "theme_color": "#0b6b4f",
+ "background_color": "#ffffff",
+ "icons": [
+  {
+   "src": "/img/favicon/web-app-manifest-192x192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/img/favicon/web-app-manifest-512x512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/img/favicon/favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

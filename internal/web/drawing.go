@@ -1,0 +1,218 @@
+package web
+
+import (
+	"fmt"
+	"html"
+	"math"
+	"slices"
+	"strconv"
+
+	"github.com/PradhaID/quran-tajweed/internal/quran"
+)
+
+// Vertical places on a page, as shares of 992 units of text width. Checked for all 604 pages: no lines touch.
+const (
+	unit      = 992
+	firstLine = 100
+	lineStep  = 132
+	below     = 80
+	coarse    = 3  // font units per drawing unit: under a quarter pixel between letters on a page 704 pixels wide, and a fifth smaller
+	side      = 20 // free space left and right, for marks that reach past the edge
+)
+
+// makeShapes turns outlines into path data, y down.
+func makeShapes(outlines map[int][]int) map[int]string {
+	out := make(map[int]string, len(outlines))
+	for id, ops := range outlines {
+		var b []byte
+		cx, cy, sx, sy := 0, 0, 0, 0 // current point and start of this contour
+		for i := 0; i < len(ops); {
+			op := ops[i]
+			points := make([]int, [...]int{2, 2, 4, 6, 0}[op])
+			for n := range points {
+				points[n] = round(ops[i+1+n]) // the point itself, not the step, so errors do not add up
+			}
+			i += 1 + len(points)
+			b = append(b, "mlqcz"[op])
+			if op == 4 {
+				cx, cy = sx, sy
+				continue
+			}
+			for n := 0; n < len(points); n += 2 {
+				b = number(b, points[n]-cx)
+				b = number(b, -points[n+1]-cy)
+			}
+			cx, cy = points[len(points)-2], -points[len(points)-1]
+			if op == 0 {
+				sx, sy = cx, cy
+			}
+		}
+		out[id] = string(b)
+	}
+	return out
+}
+
+// round turns font units into drawing units.
+func round(n int) int { return int(math.Round(float64(n) / coarse)) }
+
+// number adds n to path data, with a space only where one is needed.
+func number(b []byte, n int) []byte {
+	if last := b[len(b)-1]; n >= 0 && last >= '0' && last <= '9' {
+		b = append(b, ' ')
+	}
+	return strconv.AppendInt(b, int64(n), 10)
+}
+
+// drawPage writes one page as SVG. It is hidden from screen readers, which get the text instead.
+func (s *Server) drawPage(weight string, page int, names func(surah int) string) ([]byte, error) {
+	lines, err := s.release.Pages[weight].Page(page)
+	if err != nil {
+		return nil, err
+	}
+	d := s.newDrawing(weight, strconv.Itoa(page), firstLine+(len(lines)-1)*lineStep+below)
+	for n, line := range lines {
+		y := d.unit(firstLine + n*lineStep)
+		if line.Heading > 0 {
+			d.b = fmt.Appendf(d.b, `<rect class="head" x="0" y="%d" width="%d" height="%d" rx="%d"/><text class="head" x="%d" y="%d" font-size="%d">%s</text>`,
+				y-d.unit(74), round(d.width), d.unit(96), d.unit(12), round(d.width)/2, y-d.unit(14), d.unit(34), html.EscapeString(names(line.Heading)))
+			continue
+		}
+		if err := d.line(line, y, s.release.LineAyat(s.release.Core.Lines[page-1][n], len(line.Words)), 0); err != nil {
+			return nil, fmt.Errorf("page %d: %w", page, err)
+		}
+	}
+	return d.end(), nil
+}
+
+// drawLine writes one printed line, with only one rule coloured (0: all) and a background behind some words.
+func (s *Server) drawLine(weight string, page, n, rule int, words ...int) ([]byte, error) {
+	lines, err := s.release.Pages[weight].Page(page)
+	if err != nil {
+		return nil, err
+	}
+	d := s.newDrawing(weight, fmt.Sprintf("%d-%d-%d", page, n, rule), firstLine+below)
+	if err := d.line(lines[n], d.unit(firstLine), nil, rule, s.behind(weight, lines[n], words)...); err != nil {
+		return nil, fmt.Errorf("page %d: %w", page, err)
+	}
+	return d.end(), nil
+}
+
+// drawWord writes one printed word, as large as it can be.
+func (s *Server) drawWord(weight string, page, n, word int) ([]byte, error) {
+	lines, err := s.release.Pages[weight].Page(page)
+	if err != nil {
+		return nil, err
+	}
+	b := s.behind(weight, lines[n], []int{word})
+	if len(b) == 0 {
+		return nil, fmt.Errorf("page %d line %d has no word %d", page, n+1, word+1)
+	}
+	d := s.newDrawing(weight, fmt.Sprintf("%d-%d-w%d", page, n, word), 0)
+	d.alone = word + 1
+	scale := lines[n].Scale
+	d.b = fmt.Appendf(d.b[:0], `<svg class="mushaf word" viewBox="%d %d %d %d" aria-hidden="true">`, int(float64(b[0].x)*scale)+round(int(lines[n].Left)), b[0].y+d.unit(firstLine), int(float64(b[0].w)*scale), b[0].h)
+	only := quran.DrawnLine{Scale: lines[n].Scale, Left: lines[n].Left, Words: lines[n].Words}
+	if err := d.line(only, d.unit(firstLine), nil, -1); err != nil {
+		return nil, err
+	}
+	return d.end(), nil
+}
+
+// drawing is an SVG being written. Each shape is written once, numbered in order of use.
+type drawing struct {
+	b, defs []byte
+	ids     map[int]int
+	shapes  map[int]string
+	alone   int    // when 1 or more: draw only this word, counted from 1
+	name    string // keeps shape ids apart when a document holds several drawings
+	width   int    // in font units
+}
+
+func (d *drawing) unit(n int) int { return round(n * d.width / unit) }
+
+func (s *Server) newDrawing(weight, name string, height int) *drawing {
+	d := &drawing{b: make([]byte, 0, 200<<10), ids: map[int]int{}, shapes: s.shapes[weight], name: name, width: s.release.Pages[weight].Width}
+	d.b = fmt.Appendf(d.b, `<svg class="mushaf" viewBox="%d 0 %d %d" aria-hidden="true">`, -d.unit(side), round(d.width)+2*d.unit(side), d.unit(height))
+	return d
+}
+
+// line adds a line. ayat names the ayah of each word, if known. only limits the colours to one rule; 0 keeps all.
+func (d *drawing) line(line quran.DrawnLine, y int, ayat []quran.Key, only int, behind ...box) error {
+	d.b = fmt.Appendf(d.b, `<g transform="translate(%d %d)`, round(int(line.Left)), y)
+	if line.Scale != 1 {
+		d.b = fmt.Appendf(d.b, `scale(%g 1)`, line.Scale)
+	}
+	d.b = append(d.b, `">`...)
+	for _, r := range behind {
+		d.b = fmt.Appendf(d.b, `<rect class="mark" x="%d" y="%d" width="%d" height="%d" rx="90"/>`, r.x, r.y, r.w, r.h)
+	}
+	x := 0
+	for w, word := range line.Words {
+		if d.alone > 0 && w+1 != d.alone {
+			for i := 1; i < len(word); i += 4 {
+				x += word[i]
+			}
+			continue
+		}
+		d.b = append(d.b, `<g`...)
+		if ayat != nil {
+			d.b = fmt.Appendf(d.b, ` data-a="%v"`, ayat[w])
+		}
+		d.b = append(d.b, '>')
+		for i := 0; i < len(word); i += 4 {
+			x += word[i+1]
+			id, seen := d.ids[word[i]]
+			if !seen {
+				shape, ok := d.shapes[word[i]]
+				if !ok {
+					return fmt.Errorf("glyph %d has no shape", word[i])
+				}
+				id = len(d.ids)
+				d.ids[word[i]] = id
+				d.defs = fmt.Appendf(d.defs, `<path id="p%s-%d" d="%s"/>`, d.name, id, shape)
+			}
+			d.b = fmt.Appendf(d.b, `<use href="#p%s-%d" x="%d" y="%d"`, d.name, id, round(x), round(-word[i+2]))
+			if rule := word[i+3]; rule > 0 && (only == 0 || rule == only) {
+				d.b = fmt.Appendf(d.b, ` class="r%d"`, rule)
+			}
+			d.b = append(d.b, `/>`...)
+		}
+		d.b = append(d.b, `</g>`...)
+	}
+	d.b = append(d.b, `</g>`...)
+	return nil
+}
+
+func (d *drawing) end() []byte {
+	d.b = append(d.b, `<defs>`...)
+	d.b = append(d.b, d.defs...)
+	return append(d.b, `</defs></svg>`...)
+}
+
+type box struct{ x, y, w, h int }
+
+// behind measures the space that words take on a line.
+func (s *Server) behind(weight string, line quran.DrawnLine, words []int) []box {
+	const pad = 60
+	var out []box
+	x := 0
+	for w, word := range line.Words {
+		left, top, right, bottom := math.MaxInt, math.MaxInt, math.MinInt, math.MinInt
+		for i := 0; i < len(word); i += 4 {
+			x += word[i+1]
+			ops := s.release.Pages[weight].Outlines[word[i]]
+			for n := 0; n < len(ops); {
+				size := [...]int{2, 2, 4, 6, 0}[ops[n]]
+				for p := n + 1; p < n+1+size; p += 2 {
+					left, right = min(left, x+ops[p]), max(right, x+ops[p])
+					top, bottom = min(top, -word[i+2]-ops[p+1]), max(bottom, -word[i+2]-ops[p+1])
+				}
+				n += 1 + size
+			}
+		}
+		if slices.Contains(words, w) && left <= right {
+			out = append(out, box{round(left) - pad, round(top) - pad/2, round(right-left) + 2*pad, round(bottom-top) + pad})
+		}
+	}
+	return out
+}

@@ -1,0 +1,14 @@
+{{template "top" .}}{{$t := .}}
+<main id="main" class="home prose-page">
+<div><p class="text-soft"><a href="{{.Prefix}}/tajweed">{{.Guide}}</a></p>
+<h1 class="legend"><span class="r{{.Data.Class}} dot size-6!"></span>{{.Data.Name}}</h1></div>
+<p>{{.Data.Marks}} {{.Marked}}, {{.Data.Lines}} {{.InLines}}. <span class="text-soft">{{.Data.Colour}} ({{.ColourLight}}), {{.Data.Dark}} ({{.ColourDark}})</span></p>
+{{with .Data.Others}}<p>{{$t.SameColour}}: {{range $i, $o := .}}{{if $i}}, {{end}}<a href="{{$t.Prefix}}/tajweed/{{.Slug}}">{{.Name}}</a>{{end}}</p>{{end}}
+{{with .Data.Lessons}}<p>{{$t.InLessons}}: {{range $i, $l := .}}{{if $i}}, {{end}}<a href="{{.Path}}">{{.Title}}</a>{{end}}</p>{{end}}
+<p class="notice">{{.GuideNote}} {{.NotReviewed}}</p>
+<section><p>{{.ExamplesFrom}}</p>
+{{range .Data.Examples}}<figure class="example">{{.Drawing}}<figcaption><a href="{{$t.Prefix}}/{{.Ayah}}">{{$t.Surah}} {{.Ayah}}, {{$t.Words.Page}} {{.Page}}</a></figcaption></figure>
+{{end}}</section>
+<p><a class="button" href="{{.Prefix}}/tajweed">{{.AllRules}}</a></p>
+</main>
+{{template "bottom" .}}

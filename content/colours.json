@@ -1,0 +1,46 @@
+{
+  "text": "#111111",
+  "rules": {
+    "ghunnah": "#e6002e",
+    "hamzat_wasl": "#8c8c8c",
+    "idghaam_ghunnah": "#e06a00",
+    "idghaam_mutajanisayn": "#e06a00",
+    "idghaam_mutaqaribayn": "#e06a00",
+    "idghaam_no_ghunnah": "#e06a00",
+    "idghaam_shafawi": "#e6002e",
+    "ikhfa": "#00a03c",
+    "ikhfa_shafawi": "#00a03c",
+    "iqlab": "#0093b0",
+    "lam_shamsiyyah": "#8c8c8c",
+    "madd_2": "#b01eff",
+    "madd_246": "#b01eff",
+    "madd_6": "#b01eff",
+    "madd_munfasil": "#b01eff",
+    "madd_muttasil": "#b01eff",
+    "qalqalah": "#0a5cff",
+    "silent": "#8c8c8c"
+  },
+  "dark": {
+    "text": "#ededed",
+    "rules": {
+      "ghunnah": "#ff2e55",
+      "hamzat_wasl": "#7d7d7d",
+      "idghaam_ghunnah": "#ee7000",
+      "idghaam_mutajanisayn": "#ee7000",
+      "idghaam_mutaqaribayn": "#ee7000",
+      "idghaam_no_ghunnah": "#ee7000",
+      "idghaam_shafawi": "#ff2e55",
+      "ikhfa": "#0fae4a",
+      "ikhfa_shafawi": "#0fae4a",
+      "iqlab": "#009dc0",
+      "lam_shamsiyyah": "#7d7d7d",
+      "madd_2": "#b44dff",
+      "madd_246": "#b44dff",
+      "madd_6": "#b44dff",
+      "madd_munfasil": "#b44dff",
+      "madd_muttasil": "#b44dff",
+      "qalqalah": "#3079ff",
+      "silent": "#7d7d7d"
+    }
+  }
+}

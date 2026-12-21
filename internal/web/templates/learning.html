@@ -1,0 +1,10 @@
+{{template "top" .}}{{$t := .}}
+<main id="main" class="home">
+<h1>{{.LearnTitle}}</h1>
+<p>{{.LearnAbout}}</p>
+{{range .Data}}{{$level := .}}<section aria-labelledby="{{.Slug}}"><h2 id="{{.Slug}}">{{index .Title $t.Lang}}</h2>
+<p class="mb-3 text-soft">{{index .About $t.Lang}}</p>
+<ol class="cards">{{range $n, $l := .Lessons}}<li><a href="{{$t.Prefix}}/learning/{{$level.Slug}}/{{.Slug}}"><span class="number">{{plus $n 1}}</span><b>{{index .Title $t.Lang}}</b></a></li>
+{{end}}</ol></section>
+{{end}}</main>
+{{template "bottom" .}}

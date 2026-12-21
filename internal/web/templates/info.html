@@ -1,0 +1,12 @@
+{{template "top" .}}
+<main id="main" class="home prose-page">
+<h1>{{.Data.Title}}</h1>
+{{with .Data.Intro}}<p>{{.}}</p>{{end}}
+{{range .Data.Sections}}<section><h2>{{.Title}}</h2><p>{{.Text}}</p>{{with .Items}}<ul class="mt-2 list-disc space-y-1 ps-5">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}</section>
+{{end}}{{if .Data.Contact}}<ul class="grid gap-3">
+<li>WhatsApp: <a href="https://wa.me/6287778910011">+62 877-7891-0011</a></li>
+<li>Email: <a href="mailto:quran@pradha.id">quran@pradha.id</a></li>
+<li>GitHub: <a href="https://github.com/PradhaID/quran-next">PradhaID/quran-next</a></li>
+</ul>{{end}}
+</main>
+{{template "bottom" .}}

@@ -1,0 +1,14 @@
+{{template "top" .}}{{$t := .}}
+<main id="main" class="home prose-page">
+<h1>{{.Search}}</h1>
+<form action="{{.Prefix}}/search" role="search" class="flex gap-2"><input type="search" name="q" required dir="auto" value="{{.Data.Query}}" aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"><button class="button primary">{{.Search}}</button></form>
+{{with .Data.Surahs}}<section><h2>{{$t.Surahs}}</h2><ul class="cards sm:grid-cols-2 lg:grid-cols-2">{{range .}}<li><a href="{{$t.Prefix}}/{{.Number}}"><span class="number">{{.Number}}</span><span class="min-w-0 flex-1"><b>{{.Latin}}</b><small>{{.English}}</small></span><span lang="ar" dir="rtl">{{.Arabic}}</span></a></li>{{end}}</ul></section>{{end}}
+{{if .Data.Query}}<section aria-labelledby="found"><h2 id="found">{{if .Data.Total}}{{.Data.Total}} {{.Results}}{{else}}{{.NoResults}}{{end}}</h2>
+{{if not .Data.Total}}<p>{{.SearchHelp}}</p>{{end}}
+<ol class="results" start="1">{{range .Data.Results}}<li><h3><a href="{{$t.Prefix}}/{{.Ayah}}">{{.Name}} {{.Ayah}}</a> <span>{{$t.Words.Page}} {{.Page}}</span></h3>
+{{.Drawing}}<p lang="{{.Lang}}">{{.Text}}</p></li>
+{{end}}</ol></section>
+{{if gt .Data.All 1}}<nav class="flex items-center justify-between gap-2" aria-label="{{.Search}}">{{if .Data.Previous}}<a class="button" rel="prev" href="{{.Data.Previous}}">{{.Previous}}</a>{{end}}<span>{{.Words.Page}} {{.Data.Number}} {{.Of}} {{.Data.All}}</span>{{if .Data.Next}}<a class="button" rel="next" href="{{.Data.Next}}">{{.Next}}</a>{{end}}</nav>{{end}}
+{{if .Data.Results}}{{with .Data.Translation}}<p class="text-sm text-soft">{{.Name}}, {{$t.Version}} {{.Version}}, {{$t.From}} <a href="{{.URL}}">QuranEnc.com</a>.</p>{{end}}{{end}}{{end}}
+</main>
+{{template "bottom" .}}
