@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
+	"github.com/PradhaID/sajadah/internal/quran"
 )
 
 //go:embed info.json

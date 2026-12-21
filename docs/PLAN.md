@@ -1,4 +1,4 @@
-# quran-tajweed: project plan
+# Sajadah: project plan
 
 Evidence and sources: [RESEARCH.md](RESEARCH.md). Rules for contributors and agents: [AGENTS.md](../AGENTS.md).
 

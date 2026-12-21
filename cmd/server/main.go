@@ -16,8 +16,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
-	"github.com/PradhaID/quran-tajweed/internal/web"
+	"github.com/PradhaID/sajadah/internal/quran"
+	"github.com/PradhaID/sajadah/internal/web"
 )
 
 func main() {

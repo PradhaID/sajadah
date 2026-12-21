@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
+	"github.com/PradhaID/sajadah/internal/quran"
 )
 
 // Vertical places on a page, as shares of 992 units of text width. Checked for all 604 pages: no lines touch.

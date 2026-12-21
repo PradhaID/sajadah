@@ -1,6 +1,6 @@
-# quran-tajweed: agent guide
+# Sajadah: agent guide
 
-Quran reading and tajweed learning: a Go website and a native Flutter app.
+Sajadah: Quran reading and tajweed learning first, later prayer times, qibla and how to pray. A Go website (quran.pradha.id) and a native Flutter app.
 
 **Status:** Phase 2 (web reader) in [docs/PLAN.md](docs/PLAN.md). Built: all Phase 1 content (see [content/README.md](content/README.md)) and the first part of the website: reader, contents, translations, page turning, settings, notes, last read, text search, tajweed and waqf guides without explanations, and date marks ([decision 0006](docs/decisions/0006-web-reader.md)). Not built: lesson explanations. All old addresses open, but the 32 lessons have only a title and, for 9 of them, examples taken from the tajweed marks. Nothing is deployed. The tajweed is **not reviewed**. No app code yet. Read that and [docs/RESEARCH.md](docs/RESEARCH.md) before starting work. The Arabic text is Tanzil Uthmani 1.1 ([decision 0001](docs/decisions/0001-madinah-text.md)). Update this file when commands or status change.
 
@@ -58,7 +58,7 @@ Build content: `go run ./cmd/build-content`; after a content change also `python
 
 Run the website: `npm install` once, `npm run build` after changing `internal/web/src` or the templates, then `go run ./cmd/server` (http://localhost:8080). `internal/web/static/app.css` and `reader.js` are generated. The web tests need `build/content`.
 
-Release: `scripts/release.sh [GOOS] [GOARCH]` makes `release/` (server binary, content, checksums). Launch steps and open decisions: [docs/LAUNCH.md](docs/LAUNCH.md).
+Release: `scripts/publish.sh vX.Y.Z` builds, tests, tags and puts the Linux release on GitHub; on a server, `scripts/deploy.sh` pulls, downloads, checks and switches. `scripts/release.sh [GOOS] [GOARCH]` only builds `release/`. Launch steps and open decisions: [docs/LAUNCH.md](docs/LAUNCH.md).
 
 Report what you actually ran. Say plainly when a device or check was unavailable.
 

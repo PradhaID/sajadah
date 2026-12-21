@@ -14,7 +14,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
+	"github.com/PradhaID/sajadah/internal/quran"
 )
 
 var server = sync.OnceValues(func() (*Server, error) {

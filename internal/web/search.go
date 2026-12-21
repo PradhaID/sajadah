@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
+	"github.com/PradhaID/sajadah/internal/quran"
 )
 
 // Search works on simplified copies of the texts. What readers see always comes from the untouched originals.

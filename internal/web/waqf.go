@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
+	"github.com/PradhaID/sajadah/internal/quran"
 )
 
 // sign is a mark printed above the text where a reader may stop, or at a sajdah or hizb quarter. Signs are named by the

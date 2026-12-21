@@ -1,4 +1,4 @@
-module github.com/PradhaID/quran-tajweed
+module github.com/PradhaID/sajadah
 
 go 1.27
 

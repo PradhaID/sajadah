@@ -13,3 +13,9 @@ spikes/**/build/
 __pycache__/
 .venv/
 venv/
+/releases/
+/current
+server.pid
+server.log
+*.tar.gz
+*.tar.gz.sha256

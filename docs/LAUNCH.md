@@ -14,21 +14,23 @@ Replacing the old site at https://quran.pradha.id with the Go website. Written 2
 - `/healthz` prints the content version, for a host's health check.
 - The terms (`docs/terms-2026-12-22.md`) say the host may record IP addresses. Nothing else is logged by the server.
 
-## Build a release
+## Release and deploy
+
+On the Mac, after `go run ./cmd/build-content` and committing:
 
 ```bash
-go run ./cmd/build-content
-npm run build
-scripts/release.sh            # linux amd64; or: scripts/release.sh linux arm64
+scripts/publish.sh v0.1.0
 ```
 
-The script rebuilds the CSS and script and runs the Go tests first. `release/` holds one static binary, the content and `SHA256SUMS` (26 MB). Copy it to the host and run:
+It builds and tests the Linux release, tags the commit, pushes, and attaches `sajadah-linux-amd64.tar.gz` and its checksum to a GitHub release.
+
+On a server, the site lives in a clone of the repository. Deploy the newest release with:
 
 ```bash
-PORT=8080 ./quran-server -content content
+ssh SERVER 'cd /app/web/quran.pradha.id-v2 && scripts/deploy.sh'
 ```
 
-Needs about 200 MB of memory and starts in about 1 second. Put a proxy in front that adds HTTPS (Caddy, nginx, or the host's own). Once HTTPS works, the proxy should add `Strict-Transport-Security`.
+`deploy.sh` pulls the code, downloads the release, checks both checksums, switches the `current` link, restarts the site (pm2 if present), and switches back if `/healthz` does not answer within 10 seconds. It keeps the newest three releases. `SAJADAH_ADDR` sets the address (default `127.0.0.1:3022`). The site needs about 200 MB of memory. Put a proxy in front that adds HTTPS; once it works, the proxy should add `Strict-Transport-Security`.
 
 ## Before switching the address
 

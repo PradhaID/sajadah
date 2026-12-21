@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/PradhaID/quran-tajweed/internal/quran"
+	"github.com/PradhaID/sajadah/internal/quran"
 )
 
 // The tajweed guide shows what the data holds: each rule, its colour, how often it is marked, and examples. It explains
