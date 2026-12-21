@@ -314,12 +314,35 @@ function reader(book) {
             return li;
         }));
         byId("word-none").hidden = !word || rules.length > 0;
+        const section = (word ?? track).closest(".slide")?.querySelector(`.ayat section[data-ayah="${open}"]`) ?? track.querySelector(`.ayat section[data-ayah="${open}"]`);
+        byId("word-text").replaceChildren(...[...(section?.querySelectorAll(":scope > p[lang]:not([lang=ar])") ?? [])].map((p) => p.cloneNode(true)));
         const saved = (read("quran_notes", isRecord) ?? {})[open];
         note.value = typeof saved === "string" ? saved : "";
-        sheet.showModal();
-        if (!word)
-            note.focus();
+        hide();
+        if (word && wide.matches) {
+            sheet.setAttribute("popover", "auto");
+            sheet.showPopover();
+            const r = word.getBoundingClientRect(), w = sheet.offsetWidth, h = sheet.offsetHeight;
+            sheet.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8)}px`;
+            sheet.style.top = `${r.bottom + 8 + h < innerHeight ? r.bottom + 8 : Math.max(8, r.top - h - 8)}px`;
+        }
+        else {
+            sheet.removeAttribute("popover");
+            sheet.style.left = sheet.style.top = "";
+            sheet.showModal();
+            if (!word)
+                note.focus();
+        }
     }
+    const wide = matchMedia("(min-width: 48rem)");
+    function hide() {
+        if (sheet.matches(":popover-open"))
+            sheet.hidePopover();
+        else if (sheet.open)
+            sheet.close();
+    }
+    track.addEventListener("scroll", () => sheet.matches(":popover-open") && sheet.hidePopover(), { passive: true, capture: true });
+    addEventListener("resize", () => sheet.matches(":popover-open") && sheet.hidePopover());
     track.addEventListener("click", (e) => {
         const button = e.target.closest("[data-note]");
         if (button)

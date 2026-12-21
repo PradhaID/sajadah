@@ -56,9 +56,10 @@
 {{define "top"}}{{template "head" .}}
 <body>
 <a class="skip" href="#main">{{.Skip}}</a>
-<header class="bar"><a class="flex-1 font-semibold" href="{{.Prefix}}/">{{.Site}}</a>
-<a class="button" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}">{{.OtherName}}</a>
-<button type="button" class="button" command="show-modal" commandfor="settings">{{.Settings}}</button></header>{{end}}
+<header class="topbar"><div class="topbar-in"><a class="brand" href="{{.Prefix}}/"><img src="{{asset "icon.svg"}}" alt="" width="28" height="28">{{.Site}}</a>
+<nav class="toplinks" aria-label="{{.Menu}}"><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/tajweed">{{.Guide}}</a><a href="{{.Prefix}}/waqf">{{.Signs}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a></nav>
+<a class="chip" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}">{{.OtherName}}</a>
+<button type="button" class="chip" command="show-modal" commandfor="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="label">{{.Settings}}</span></button></div></header>{{end}}
 
 {{define "menu"}}<nav class="menu" aria-label="{{.Menu}}"><a href="{{.Prefix}}/">{{.Home}}</a> <a href="{{.Prefix}}/tajweed">{{.Guide}}</a> <a href="{{.Prefix}}/waqf">{{.Signs}}</a> <a href="{{.Prefix}}/calendar">{{.Calendar}}</a> <a href="{{.Prefix}}/learning">{{.Learn}}</a> <a href="{{.Prefix}}/about">{{.About}}</a> <a href="{{.Prefix}}/how-to">{{.HowTo}}</a> <a href="{{.Prefix}}/contact">{{.Contact}}</a> <a href="{{.Prefix}}/terms">{{.Terms}}</a></nav>{{end}}
 

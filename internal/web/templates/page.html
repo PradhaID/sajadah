@@ -1,6 +1,7 @@
-{{define "page"}}{{$p := .}}<div class="leaf">
+{{define "page"}}{{$p := .}}<div class="leaf"><div class="frame">
 <p class="where"><a href="{{.Prefix}}/{{.First}}">{{.Name}}</a><span>{{.Words.Juz}} {{.Juz}}</span><span>{{.Page}} {{.Number}}</span></p>
 {{.Drawing}}
+</div>
 <div class="ayat">{{range .Ayat}}<section data-ayah="{{.Key}}">
 <p class="sr-only" lang="ar" dir="rtl">{{.Arabic}}</p>
 <h3><a href="{{$p.Prefix}}/{{.Key}}">{{.Key}}</a> <button type="button" class="button" data-script data-note="{{.Key}}">{{$p.Note}} <span class="sr-only">{{.Key}}</span></button></h3>

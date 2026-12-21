@@ -1,13 +1,8 @@
-{{template "head" .}}
-<body>
-<a class="skip" href="#main">{{.Skip}}</a>
-<header class="bar"><strong class="flex-1">{{.Site}}</strong>
-<a class="button" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}">{{.OtherName}}</a>
-<button type="button" class="button" command="show-modal" commandfor="settings">{{.Settings}}</button></header>
+{{template "top" .}}
 <main id="main" class="home" data-prefix="{{.Prefix}}" data-label="{{.Words.Page}}">
-<h1>{{.Tagline}}</h1>
+<section class="hero"><h1>{{.Tagline}}</h1>
 <form action="{{.Prefix}}/go" class="flex gap-2"><input type="search" name="q" required aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"><button class="button primary">{{.Go}}</button></form>
-<p id="continue" hidden><a class="button primary">{{.Continue}}: <span></span></a></p>
+<p id="continue" hidden><a class="button">{{.Continue}}: <span></span></a></p></section>
 <section id="notes" hidden><h2>{{.Notes}}</h2><ul></ul></section>
 <section aria-labelledby="surahs"><h2 id="surahs">{{.Surah}}</h2>
 <ol class="cards">{{$t := .}}{{range .Data.Surahs}}<li><a href="{{$t.Prefix}}/{{.Number}}"><span class="number">{{.Number}}</span><span class="min-w-0 flex-1"><b>{{.Latin}}</b><small>{{.English}} · {{.Ayat}} {{$t.Ayat}} · {{$t.Words.Page}} {{.Page}}</small></span><span lang="ar" dir="rtl">{{.Arabic}}</span></a></li>

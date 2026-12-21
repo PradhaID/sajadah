@@ -2,48 +2,75 @@
 @source "../templates";
 
 @theme {
-  --color-paper: light-dark(#ffffff, #15171a);
-  --color-ink: light-dark(#111111, #ededed);
-  --color-soft: light-dark(#555c63, #a9b0b7);
-  --color-line: light-dark(#d5d9dd, #3a4046);
-  --color-control: light-dark(#7b838b, #7b858f);
-  --color-raised: light-dark(#f3f5f6, #22262b);
+  /* Warm paper around the page, as on the old site. The page itself stays nearly white (dark: deep green-grey), because the
+     tajweed colours in content/colours.json were checked for contrast against those. */
+  --color-desk: light-dark(#f5eee0, #101310);
+  --color-paper: light-dark(#fffcf5, #181c18);
+  --color-ink: light-dark(#1d1b16, #ece7da);
+  --color-soft: light-dark(#5d5546, #b0b5a8);
+  --color-line: light-dark(#e6dcc8, #303630);
+  --color-control: light-dark(#8c7b5c, #7d887d);
+  --color-raised: light-dark(#f3ebda, #222822);
   --color-brand: light-dark(#0b6b4f, #6fd3b1);
+  --color-brand-deep: light-dark(#064e3b, #0d2b22);
   --color-on-brand: light-dark(#ffffff, #06281d);
-  --color-chosen: light-dark(#e2f3ec, #1d3a31);
+  --color-gold: light-dark(#9a7421, #d9b55a);
+  --color-chosen: light-dark(#fbf4e2, #2c291c);
+  --shadow-page: 0 1px 2px rgb(60 45 20 / .06), 0 8px 24px -12px rgb(60 45 20 / .18);
 }
 
 @layer base {
-  html { color-scheme: light dark; --scale: 1; }
+  html { color-scheme: light dark; --scale: 1; accent-color: var(--color-brand); -webkit-font-smoothing: antialiased; }
   html[data-theme="light"] { color-scheme: light; }
   html[data-theme="dark"] { color-scheme: dark; }
-  body { @apply bg-paper text-ink; }
+  body { @apply bg-desk text-ink; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
   a { @apply underline-offset-4 hover:underline; }
   :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
   summary { @apply cursor-pointer py-1 text-soft; }
   html:not([data-ready]) [data-script] { display: none; }
+  svg.icon { @apply size-5 flex-none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
 
 @layer components {
-  .bar { @apply flex items-center gap-2 px-3 py-2 bg-paper; }
-  .button { @apply inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border border-control px-3 text-sm no-underline hover:bg-raised hover:no-underline; }
-  .button.primary { @apply border-transparent bg-brand text-on-brand; }
+  .bar { @apply flex items-center gap-2 px-3 py-2; }
+  /* The top bar: a rounded green band, as on the old site. */
+  .topbar { @apply sticky top-0 z-10 px-3 pt-3; }
+  .topbar-in { @apply mx-auto flex max-w-5xl items-center gap-2 rounded-2xl bg-brand-deep py-2 ps-3 pe-2 text-white; box-shadow: var(--shadow-page); }
+  .brand { @apply flex min-h-11 flex-1 items-center gap-2 font-semibold no-underline hover:no-underline; }
+  .brand img { @apply size-7 rounded-lg; }
+  .toplinks { @apply hidden items-center gap-1 text-sm md:flex; }
+  .toplinks a { @apply rounded-lg px-3 py-2 text-white/85 no-underline hover:bg-white/10 hover:text-white hover:no-underline; }
+  .chip { @apply inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-sm text-white no-underline transition-[background-color,scale] hover:bg-white/10 hover:no-underline active:scale-[0.96]; }
+  .label { @apply max-sm:sr-only; }
+  .button { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-control bg-paper px-3 text-sm no-underline transition-[background-color,scale] hover:bg-raised hover:no-underline active:scale-[0.96]; }
+  .button.primary { @apply border-transparent bg-brand text-on-brand hover:bg-brand/90; }
+  .button.round { @apply size-12 rounded-full p-0; }
   .button[aria-disabled="true"] { @apply cursor-default border-line text-soft hover:bg-transparent; }
-  .field { @apply w-full min-h-11 rounded-lg border border-control bg-paper px-3; }
+  .field { @apply w-full min-h-11 rounded-xl border border-control bg-paper px-3; }
   .skip { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:bg-paper focus:p-3; }
-  .notice { @apply my-2 border-s-4 border-soft ps-3 text-sm text-soft; }
+  .notice { @apply my-2 rounded-e-lg border-s-4 border-gold bg-raised/60 py-1.5 ps-3 pe-2 text-sm text-soft; }
 
   /* The reader fills the window. Pages lie side by side, right to left, and each scrolls up and down by itself. */
   .reader { @apply flex h-dvh flex-col; }
   .reader > main { @apply relative min-h-0 flex-1 outline-none; }
-  .reader > .bar:first-of-type { @apply border-b border-line; }
-  .reader > nav { @apply justify-between border-t border-line; }
-  .reader > nav output { @apply text-center text-sm text-soft; }
+  .readerbar { @apply mx-2 mt-2 rounded-2xl bg-brand-deep text-white; box-shadow: var(--shadow-page); }
+  .readerbar .field { @apply min-h-10 border-transparent bg-white/12 text-white placeholder:text-white/70; }
+  .reader > nav { @apply justify-between; }
+  .reader > nav output { @apply text-center text-sm text-soft tabular-nums; }
   .track { @apply flex h-full overflow-x-auto overflow-y-hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .slide { @apply h-full w-full flex-none overflow-y-auto; scroll-snap-align: center; scroll-snap-stop: always; contain: strict; }
   .slide > p { @apply p-8 text-center text-soft; }
-  .leaf { @apply mx-auto px-1 pb-8; max-width: calc(44rem * var(--scale)); }
-  .where { @apply flex justify-between gap-3 px-2 pt-2 text-sm text-soft; }
+  /* The page: a sheet of paper with a thin frame, like a printed mushaf. No shadow on .slide or .mushaf: they move during a turn. */
+  .leaf { @apply mx-auto my-3 px-1 pb-4; max-width: calc(44rem * var(--scale)); }
+  /* On a landscape screen the whole page fits the window height (page drawings are about 0.51 as wide as tall), until the
+     reader makes the text larger. */
+  @media (min-width: 64rem) and (orientation: landscape) { .leaf { max-width: calc(((100dvh - 12rem) * 0.509 + 2rem) * var(--scale)); } }
+  .leaf > .frame { @apply rounded-2xl border border-line bg-paper px-2 pb-3 sm:px-4; box-shadow: var(--shadow-page); }
+  .where { @apply grid grid-cols-3 items-center gap-3 px-1 pt-3 pb-1 text-sm text-soft; }
+  .where > :nth-child(2) { @apply text-center tabular-nums; }
+  .where > :last-child { @apply text-end tabular-nums; }
 
   .mushaf { @apply block w-full h-auto cursor-pointer; fill: var(--color-ink); }
   .mushaf rect.head { fill: none; stroke: var(--color-soft); stroke-width: 8; }
@@ -51,14 +78,23 @@
   .mushaf rect.mark { fill: var(--color-chosen); } /* behind the letters: a colour on a letter always means tajweed */
 
   .ayat { @apply px-3; font-size: calc(1rem * var(--scale)); line-height: 1.6; }
-  .ayat section { @apply rounded-lg border-t border-line px-2 py-3; }
-  .ayat section.chosen { @apply bg-chosen; }
+  .ayat { @apply mt-3; }
+  .ayat section { @apply rounded-xl border-t border-line px-2 py-3; }
+  .ayat section.chosen { @apply border-transparent bg-chosen; box-shadow: inset 3px 0 0 var(--color-gold); }
   .ayat h3 { @apply flex items-center justify-between text-sm text-soft; }
   .source { @apply px-5 pt-4 text-sm text-soft; }
   .source a, .home .source a { @apply underline; }
   .source pre { @apply overflow-x-auto py-2; }
 
-  .sheet { @apply m-auto w-[min(30rem,calc(100vw-1.5rem))] max-h-[85dvh] overflow-y-auto rounded-xl border border-line bg-paper p-5 text-ink; }
+  .sheet { @apply m-auto w-[min(30rem,calc(100vw-1.5rem))] max-h-[85dvh] overflow-y-auto rounded-2xl border border-line bg-paper p-5 text-ink; box-shadow: var(--shadow-page); }
+  /* Word details: a sheet from the bottom on phones, a callout beside the word on wider screens (see reader.ts). */
+  .word-info:modal { @apply mb-0 w-full max-w-none rounded-b-none max-h-[75dvh] sm:mb-auto sm:w-[min(30rem,calc(100vw-1.5rem))] sm:rounded-b-2xl; transition: translate .25s cubic-bezier(.2,0,0,1), display .25s allow-discrete, overlay .25s allow-discrete; }
+  @starting-style { .word-info:modal { translate: 0 100%; } }
+  .word-info:popover-open { position: fixed; inset: auto; margin: 0; width: min(24rem, calc(100vw - 1rem)); max-height: min(28rem, 70dvh); overflow-y: auto; }
+  .word-info:popover-open::backdrop { background: transparent; } /* a callout leaves the page as it is */
+  .word-info .translation { @apply my-3 space-y-2 border-t border-line pt-3 leading-relaxed; font-size: calc(1rem * var(--scale)); }
+  .word-info .translation:empty { @apply hidden; }
+  .close { @apply absolute end-3 top-3; }
   .sheet::backdrop { background: rgb(0 0 0 / .45); overflow: hidden; overscroll-behavior: contain; }
   .sheet:modal { overscroll-behavior: contain; }
   .sheet fieldset { @apply my-4; }
@@ -69,14 +105,21 @@
   .legend li::before { content: ""; background: var(--rule); @apply size-4 flex-none rounded-full; }
 
   .home { @apply mx-auto grid max-w-5xl gap-6 px-4 py-6; }
+  .hero { @apply grid gap-4 rounded-3xl bg-brand-deep p-6 text-white sm:p-8; background-image: radial-gradient(circle at 90% 10%, rgb(217 181 90 / .25), transparent 45%); }
+  .hero h1 { @apply text-3xl sm:text-4xl; }
+  .hero .field { @apply border-transparent bg-white text-[#1d1b16]; }
+  .hero .button.primary { @apply bg-[#d9b55a] text-[#1d1b16] hover:bg-[#e4c46c]; }
+  .hero #continue a { @apply bg-white/12 text-white border-white/30; }
   .home h1 { @apply text-2xl font-semibold text-balance; }
   .home h2 { @apply mb-3 text-lg font-semibold; }
   .cards { @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-3; }
-  .cards a { @apply flex min-h-14 items-center gap-3 rounded-lg border border-line px-3 py-2 no-underline hover:bg-raised hover:no-underline; }
+  .cards a { @apply flex min-h-14 items-center gap-3 rounded-xl border border-line bg-paper px-3 py-2.5 no-underline transition-[background-color,border-color] hover:border-control hover:bg-raised hover:no-underline; }
   .cards b { @apply block font-medium; }
   .cards small { @apply block text-soft; }
-  .cards .number { @apply w-8 text-center text-soft tabular-nums; }
-  .menu { @apply mx-auto flex max-w-5xl flex-wrap gap-x-5 border-t border-line px-4 py-3 text-sm; }
+  /* An eight-pointed frame around the number, as in many printed mushafs. */
+  .cards .number { @apply grid size-9 flex-none place-items-center bg-raised text-sm font-medium text-brand tabular-nums; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+  .cards [lang="ar"] { @apply text-lg text-brand; }
+  .menu { @apply mx-auto flex max-w-5xl flex-wrap gap-x-5 border-t border-line px-4 py-4 text-sm text-soft; }
   .menu a { @apply inline-flex min-h-11 items-center underline; }
   .prose-page { @apply max-w-2xl; }
   .prose-page :is(p, li) a { @apply underline; }
@@ -107,4 +150,4 @@
 
 /* A rule colour is used only while tajweed colours are on. The values follow this file, from the page pack. */
 html:not([data-tajweed="off"]) .mushaf use[class] { fill: var(--rule); }
-@media (forced-colors: active) { .mushaf, .mushaf use[class], .mushaf text.head { fill: CanvasText; } }
+@media (forced-colors: active) { .topbar-in, .readerbar, .hero { border: 1px solid CanvasText; } .mushaf, .mushaf use[class], .mushaf text.head { fill: CanvasText; } }
