@@ -66,8 +66,40 @@
   .leaf { @apply mx-auto my-3 px-1 pb-4; max-width: calc(44rem * var(--scale)); }
   /* On a landscape screen the whole page fits the window height (page drawings are about 0.51 as wide as tall), until the
      reader makes the text larger. */
-  @media (min-width: 64rem) and (orientation: landscape) { .leaf { max-width: calc(((100dvh - 12rem) * 0.509 + 2rem) * var(--scale)); } }
   .leaf > .frame { @apply rounded-2xl border border-line bg-paper px-2 pb-3 sm:px-4; box-shadow: var(--shadow-page); }
+  /* Two facing pages on a wide landscape screen (reader.ts pairs them): each page half the width, the right page odd,
+     the pair meeting at a spine. The page buttons move to the screen edges so the pages can be taller. */
+  @media (min-width: 64rem) and (orientation: landscape) {
+    .reader .slide { width: 50%; }
+    .reader .slide:nth-child(even) { scroll-snap-align: none; }
+    .reader .slide:nth-child(odd) { scroll-snap-align: start; }
+    .reader .leaf { max-width: calc(((100dvh - 8.5rem) * 0.509 + 2rem) * var(--scale)); margin-block: .75rem; }
+    .reader .slide:nth-child(odd) .leaf { margin-left: 0; padding-left: 0; }
+    .reader .slide:nth-child(even) .leaf { margin-right: 0; padding-right: 0; }
+    .reader .slide:nth-child(odd) .frame { border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: inset 18px 0 18px -18px rgb(60 45 20 / .25), var(--shadow-page); }
+    .reader .slide:nth-child(even) .frame { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: 0; box-shadow: inset -18px 0 18px -18px rgb(60 45 20 / .25), var(--shadow-page); }
+    .reader > nav { @apply h-0 p-0; }
+    .reader > nav .button { @apply fixed top-1/2 size-14 -translate-y-1/2 rounded-full p-0 shadow-lg; }
+    .reader > nav #next { @apply left-4; }
+    .reader > nav #previous { @apply right-4; }
+    .reader > nav .button .label { @apply sr-only; }
+    .reader > nav output { @apply fixed bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-paper/90 px-3 py-1; }
+  }
+  /* The side panel, on wide landscape screens only (reader.ts): word details, text size and links, beside the spread. */
+  .side-toggle { @apply hidden; }
+  .side { @apply hidden; }
+  @media (min-width: 64rem) and (orientation: landscape) {
+    .side-toggle { @apply inline-flex; }
+    .side:not([hidden]) { @apply fixed top-[4.75rem] right-2 bottom-2 z-[5] flex w-80 flex-col gap-5 overflow-y-auto rounded-2xl border border-line bg-paper p-5; box-shadow: var(--shadow-page); }
+    .with-side > main { margin-right: 21rem; }
+    .with-side > nav #previous { right: 22.5rem; }
+    .with-side > nav output { left: calc(50% - 10.5rem); }
+    .side .word-body > form { display: none; }
+    .side .word-body h2 { @apply text-lg font-semibold tabular-nums; }
+  }
+  .side-links { @apply grid gap-1 border-t border-line pt-4 text-sm; }
+  .side-links > a:not(.button) { @apply py-1.5 underline; }
+  .side-links > .button { @apply mb-2; }
   .where { @apply grid grid-cols-3 items-center gap-3 px-1 pt-3 pb-1 text-sm text-soft; }
   .where > :nth-child(2) { @apply text-center tabular-nums; }
   .where > :last-child { @apply text-end tabular-nums; }
@@ -119,7 +151,7 @@
   .hero h1 { @apply text-3xl sm:text-4xl; }
   .hero .field { @apply border-transparent bg-white text-[#1d1b16]; }
   .hero .button.primary { @apply bg-[#d9b55a] text-[#1d1b16] hover:bg-[#e4c46c]; }
-  .hero #continue a { @apply bg-white/12 text-white border-white/30; }
+  .hero :is(#continue a, #keep-learning) { @apply bg-white/12 text-white border-white/30; }
   .home h1 { @apply text-2xl font-semibold text-balance; }
   .home h2 { @apply mb-3 text-lg font-semibold; }
   .cards { @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-3; }

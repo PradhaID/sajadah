@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="{{.Lang}}" href="https://quran.pradha.id{{.Path}}">
 <link rel="alternate" hreflang="{{.OtherLang}}" href="https://quran.pradha.id{{.OtherPath}}">{{end}}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="{{asset "icon.svg"}}" type="image/svg+xml">
+<link rel="icon" href="/img/favicon/favicon-96x96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:site_name" content="{{.Site}}">
@@ -56,9 +56,9 @@
 {{define "top"}}{{template "head" .}}
 <body>
 <a class="skip" href="#main">{{.Skip}}</a>
-<header class="topbar"><div class="topbar-in"><a class="brand" href="{{.Prefix}}/"><img src="{{asset "icon.svg"}}" alt="" width="28" height="28">{{.Site}}</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="{{.Prefix}}/"><img src="{{asset "logo.png"}}" alt="" width="28" height="28">{{.Site}}</a>
 <nav class="toplinks" aria-label="{{.Menu}}"><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/tajweed">{{.Guide}}</a><a href="{{.Prefix}}/waqf">{{.Signs}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a></nav>
-<a class="chip" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}">{{.OtherName}}</a>
+<a class="chip" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}" aria-label="{{.OtherName}}"><span aria-hidden="true">{{if eq .OtherLang "en"}}🇬🇧 EN{{else}}🇮🇩 ID{{end}}</span></a>
 <button type="button" class="chip" command="show-modal" commandfor="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="label">{{.Settings}}</span></button></div></header>{{end}}
 
 {{define "menu"}}<nav class="menu" aria-label="{{.Menu}}"><a href="{{.Prefix}}/">{{.Home}}</a> <a href="{{.Prefix}}/tajweed">{{.Guide}}</a> <a href="{{.Prefix}}/waqf">{{.Signs}}</a> <a href="{{.Prefix}}/calendar">{{.Calendar}}</a> <a href="{{.Prefix}}/learning">{{.Learn}}</a> <a href="{{.Prefix}}/about">{{.About}}</a> <a href="{{.Prefix}}/how-to">{{.HowTo}}</a> <a href="{{.Prefix}}/contact">{{.Contact}}</a> <a href="{{.Prefix}}/terms">{{.Terms}}</a></nav>{{end}}

@@ -49,7 +49,7 @@ func New(release *quran.Release) (*Server, error) {
 	for weight, file := range release.Pages {
 		s.shapes[weight] = makeShapes(file.Outlines)
 	}
-	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml"} {
+	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml", "logo.png": "image/png"} {
 		data, err := files.ReadFile("static/" + name)
 		if err != nil {
 			return nil, err
@@ -114,7 +114,7 @@ func New(release *quran.Release) (*Server, error) {
 	}
 	for path, name := range map[string]string{
 		"/apple-touch-icon.png": "apple-touch-icon.png", "/img/favicon/apple-touch-icon.png": "apple-touch-icon.png",
-		"/img/favicon/favicon-96x96.png": "favicon-96x96.png", "/img/favicon/favicon.svg": "icon.svg",
+		"/img/favicon/favicon-96x96.png": "favicon-96x96.png", "/img/favicon/favicon.svg": "favicon-old.svg",
 		"/img/favicon/web-app-manifest-192x192.png": "icon-192.png", "/img/favicon/web-app-manifest-512x512.png": "icon-512.png",
 	} {
 		kind := "image/png"

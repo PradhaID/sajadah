@@ -4,12 +4,21 @@
 <header class="bar readerbar">
 <a href="{{.Prefix}}/" class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="label">{{.Contents}}</span></a>
 <form action="{{.Prefix}}/go" class="min-w-0 flex-1"><input type="search" name="q" required aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"></form>
+<a class="chip" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}" aria-label="{{.OtherName}}"><span aria-hidden="true">{{if eq .OtherLang "en"}}🇬🇧 EN{{else}}🇮🇩 ID{{end}}</span></a>
+<button type="button" class="chip side-toggle" id="side-toggle" data-script aria-controls="side" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span class="label">{{.Panel}}</span></button>
 <button type="button" class="chip" command="show-modal" commandfor="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="label">{{.Settings}}</span></button>
 </header>
 <main id="book" tabindex="-1" data-page="{{.Data.Number}}" data-last="{{.Data.Last}}" data-ayah="{{.Data.Ayah}}" data-prefix="{{.Prefix}}"
  data-fragment="/_page/{{.Release}}/{{.Lang}}/{{.Choice.Weight}}/{{.Choice.Translation}}/" data-label="{{.Words.Page}}" data-of="{{.Of}}" data-loading="{{.Loading}}" data-failed="{{.Failed}}" data-retry="{{.Retry}}" data-site="{{.Site}}">
 <div class="track" dir="rtl"><article dir="ltr" class="slide" data-n="{{.Data.Number}}">{{template "page" .Data}}</article></div>
 </main>
+<aside id="side" class="side" aria-labelledby="side-title" hidden>
+<div class="flex items-center justify-between gap-2"><h2 id="side-title" class="font-semibold">{{.Panel}}</h2><button type="button" id="side-close" class="button round size-10!" aria-label="{{.Close}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<section id="side-word" aria-live="polite"><p id="side-empty" class="text-soft">{{.TapWord}}</p></section>
+<section><h3 class="mb-2 text-sm text-soft">{{.Size}}</h3><p class="flex gap-2"><button type="button" class="button" data-size="-1">{{.Smaller}}</button><button type="button" class="button" data-size="1">{{.Larger}}</button></p></section>
+<section class="flex flex-wrap gap-2"><button type="button" class="button" command="show-modal" commandfor="settings">{{.Settings}}</button><a class="button" href="{{.Prefix}}/tajweed">{{.Guide}}</a><a class="button" href="{{.Prefix}}/waqf">{{.Signs}}</a></section>
+<nav class="side-links" aria-label="{{.Menu}}"><a id="keep-learning" class="button primary" data-script hidden>{{.KeepLearning}}</a><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/how-to">{{.HowTo}}</a><a href="{{.Prefix}}/about">{{.About}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a></nav>
+</aside>
 <nav class="bar" aria-label="{{.Words.Page}}">
 {{if .Data.Next}}<a id="next" class="button round sm:w-auto sm:px-4" href="{{.Data.Next}}" rel="next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="label">{{.Next}}</span></a>{{else}}<a id="next" class="button round sm:w-auto sm:px-4" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="label">{{.Next}}</span></a>{{end}}
 <output id="place" aria-live="polite">{{.Words.Page}} {{.Data.Number}} {{.Of}} {{.Data.Last}}</output>

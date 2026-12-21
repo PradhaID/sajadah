@@ -8,6 +8,7 @@ type Words struct {
 	Theme, Auto, Day, Night, Tajweed, On, Off, Translation      string
 	None, Both, Size, Smaller, Larger, Save, Next, Previous     string
 	Contents, NotReviewed, Footnotes, Note, NoRule, Sources     string
+	Panel, TapWord, KeepLearning                                string
 	NotFound, NotFoundText, Home, Skip, TextFrom, Version, From string
 	Learn, LearnTitle, LearnAbout, Lesson, Rewriting            string
 	ExamplesFrom, About, HowTo, Contact, Terms                  string
@@ -30,7 +31,7 @@ var languages = map[string]*Words{
 		Weight: "Quran text", Bold: "Bold", Light: "Light", Theme: "Appearance", Auto: "Automatic", Day: "Light", Night: "Dark",
 		Tajweed: "Tajweed colours", On: "On", Off: "Off", Translation: "Translation", None: "None", Both: "Both",
 		Size: "Size", Smaller: "Smaller", Larger: "Larger", Save: "Save", Next: "Next page", Previous: "Previous page", Contents: "Contents",
-		NotReviewed: "The tajweed colours have not been checked by a scholar yet.", Footnotes: "Footnotes", Note: "Your note", NoRule: "No tajweed rule marked in this word.",
+		NotReviewed: "The tajweed colours have not been checked by a scholar yet.", Footnotes: "Footnotes", Note: "Your note", Panel: "Side panel", KeepLearning: "Continue learning", TapWord: "Tap a word on the page to see its tajweed and the translation of its ayah.", NoRule: "No tajweed rule marked in this word.",
 		Sources: "Sources and licences", NotFound: "Page not found", NotFoundText: "This surah or ayah does not exist.", Home: "Home", Skip: "Skip to the page",
 		TextFrom: "Quran text", Version: "version", From: "from", Loading: "Loading…", Failed: "This page could not be loaded.", Retry: "Try again",
 		Guide: "Tajweed Guide", GuideAbout: "Every tajweed rule that is coloured in this mushaf, with its colour and examples.",
@@ -63,7 +64,7 @@ var languages = map[string]*Words{
 		Weight: "Tulisan Al-Quran", Bold: "Tebal", Light: "Tipis", Theme: "Tampilan", Auto: "Otomatis", Day: "Terang", Night: "Gelap",
 		Tajweed: "Warna tajwid", On: "Nyala", Off: "Mati", Translation: "Terjemahan", None: "Tidak ada", Both: "Keduanya",
 		Size: "Ukuran", Smaller: "Lebih kecil", Larger: "Lebih besar", Save: "Simpan", Next: "Halaman berikutnya", Previous: "Halaman sebelumnya", Contents: "Daftar isi",
-		NotReviewed: "Warna tajwid belum diperiksa oleh ustadz.", Footnotes: "Catatan kaki", Note: "Catatan Anda", NoRule: "Tidak ada hukum tajwid yang ditandai pada kata ini.",
+		NotReviewed: "Warna tajwid belum diperiksa oleh ustadz.", Footnotes: "Catatan kaki", Note: "Catatan Anda", Panel: "Panel samping", KeepLearning: "Lanjutkan belajar", TapWord: "Ketuk kata di halaman untuk melihat tajwid dan terjemahan ayatnya.", NoRule: "Tidak ada hukum tajwid yang ditandai pada kata ini.",
 		Sources: "Sumber dan lisensi", NotFound: "Halaman tidak ditemukan", NotFoundText: "Surah atau ayat ini tidak ada.", Home: "Beranda", Skip: "Langsung ke halaman",
 		TextFrom: "Teks Al-Quran", Version: "versi", From: "dari", Loading: "Memuat…", Failed: "Halaman ini gagal dimuat.", Retry: "Coba lagi",
 		Guide: "Panduan Tajwid", GuideAbout: "Semua hukum tajwid yang diberi warna di mushaf ini, dengan warna dan contohnya.",

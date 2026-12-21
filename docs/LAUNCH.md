@@ -7,7 +7,7 @@ Replacing the old site at https://quran.pradha.id with the Go website. Written 2
 - Every old address opens: 74 paths from the live sitemap are tested (`TestOldPages`), in both languages.
 - Old browser data is read in its old format: `quran_notes`, `lastReadPosition`, `quran_date_marks`, `quran_font_scale`. It stays only if the new site runs at the same address (`quran.pradha.id`), because browsers keep it per address.
 - The old site had no service worker, so no visitor is stuck on a cached copy.
-- Every icon and file the old site's pages linked still answers, under its old address: `/favicon.ico`, the five files under `/img/favicon/`, and `/img/favicon/site.webmanifest`, so phones that added the old site to the home screen keep working. The icons are drawn from `internal/web/static/icon.svg` by `scripts/icons.mjs` and `scripts/icons.py`.
+- Every icon and file the old site's pages linked still answers, under its old address: `/favicon.ico`, the five files under `/img/favicon/`, and `/img/favicon/site.webmanifest`, so phones that added the old site to the home screen keep working. The icons and logo are the old app's own (from `public/img/favicon` of quran-next); `logo.png` is its 192-pixel icon made smaller.
 - Pages carry Open Graph and Twitter tags (title, description, address, language). There is no preview image yet: see the decisions below.
 - `robots.txt`, `sitemap.xml`, canonical and language links, and a styled 404.
 - Security headers: a strict Content-Security-Policy, `nosniff`, a referrer policy, no framing.

@@ -78,6 +78,12 @@ function reader(book: HTMLElement) {
   const track = book.querySelector<HTMLElement>(".track")!;
   const own = track.querySelector<HTMLElement>(".slide")!;
   let current = Number(data.page), moving = 0, seen = 0, ahead = 1, width = track.clientWidth;
+  // On a wide landscape screen two facing pages show at once, as in a printed mushaf: 1 and 2, 3 and 4, and so on.
+  const two = matchMedia("(min-width: 64rem) and (orientation: landscape)");
+  const first = (n: number) => (two.matches ? n - ((n + 1) % 2) : n);
+  const shown = (n: number) => (two.matches && first(n) < last ? [first(n), first(n) + 1] : [first(n)]);
+  const isOpen = (n: number) => shown(current).includes(n);
+  const pageWidth = () => track.clientWidth / (two.matches ? 2 : 1);
   const slides: HTMLElement[] = [];
   const loading = new Map<number, AbortController>();
 
@@ -102,12 +108,12 @@ function reader(book: HTMLElement) {
       (n < current ? before : after).append(slide);
     }
     slide.setAttribute("aria-label", `${data.label} ${n} ${data.of} ${last}`);
-    active(slide, n === current);
+    active(slide, isOpen(n));
     slides.push(slide);
   }
   track.prepend(before);
   track.append(after);
-  const left = (n: number) => -(n - 1) * track.clientWidth; // right to left: later pages have negative positions
+  const left = (n: number) => -(first(n) - 1) * pageWidth(); // right to left: later pages have negative positions
   const jump = (n: number) => track.scrollTo({ left: left(n), behavior: "instant" });
   jump(current);
 
@@ -122,7 +128,7 @@ function reader(book: HTMLElement) {
       p.append(document.createElement("br"), b);
     }
     slides[n - 1]!.replaceChildren(p);
-    active(slides[n - 1]!, n === current);
+    active(slides[n - 1]!, isOpen(n));
   };
 
   // A page is a lot to take in, so a neighbour waits while the script turns a page. The browser moves a swiped page by
@@ -145,7 +151,7 @@ function reader(book: HTMLElement) {
       if (n !== current) await idle();
       if (stop.signal.aborted) throw new Error("no longer near");
       slide.replaceChildren(page.content);
-      active(slide, n === current);
+      active(slide, isOpen(n));
       if (n === current) opened();
     } catch {
       if (stop.signal.aborted) slide.replaceChildren();
@@ -199,17 +205,19 @@ function reader(book: HTMLElement) {
   const next = byId<HTMLAnchorElement>("next")!, previous = byId<HTMLAnchorElement>("previous")!, place = byId("place")!;
   function settle() {
     if (moving || !track.clientWidth) return;
-    const n = Math.min(last, Math.max(1, Math.round(-track.scrollLeft / track.clientWidth) + 1));
-    if (n === current) return;
+    const n = first(Math.min(last, Math.max(1, Math.round(-track.scrollLeft / pageWidth()) + 1)));
+    if (n === first(current)) return;
     const focused = slides[current - 1]!.contains(document.activeElement);
-    active(slides[current - 1]!, false);
+    for (const m of shown(current)) active(slides[m - 1]!, false);
     current = n;
     const slide = slides[n - 1]!;
-    active(slide, true);
-    slide.scrollTop = 0;
+    for (const m of shown(n)) {
+      active(slides[m - 1]!, true);
+      slides[m - 1]!.scrollTop = 0;
+    }
     if (focused) slide.focus({ preventScroll: true });
-    place.textContent = `${data.label} ${n} ${data.of} ${last}`;
-    for (const [a, off] of [[next, n === last], [previous, n === 1]] as const) {
+    place.textContent = `${data.label} ${shown(n).join("–")} ${data.of} ${last}`;
+    for (const [a, off] of [[next, shown(n).includes(last)], [previous, n === 1]] as const) {
       if (off) a.setAttribute("aria-disabled", "true");
       else a.removeAttribute("aria-disabled");
     }
@@ -220,11 +228,14 @@ function reader(book: HTMLElement) {
     }, 60); // after the turned page is on screen
   }
   let later = 0;
+  const label = () => (place.textContent = `${data.label} ${shown(current).join("–")} ${data.of} ${last}`);
+  label();
+  two.addEventListener("change", label);
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const turnTime = 120; // the whole turn, with drawing, must stay under 200 ms
   function turn(step: number) {
-    const to = current + step;
+    const to = first(current) + step * (two.matches ? 2 : 1);
     if (moving || to < 1 || to > last) return;
     const start = track.scrollLeft, end = left(to), t0 = performance.now();
     const finish = () => {
@@ -267,7 +278,7 @@ function reader(book: HTMLElement) {
   });
   let quiet = 0;
   track.addEventListener("scroll", () => {
-    const n = Math.round(-track.scrollLeft / track.clientWidth) + 1;
+    const n = Math.round(-track.scrollLeft / pageWidth()) + 1;
     if (n !== seen) {
       if (seen) ahead = n > seen ? 1 : -1;
       seen = n;
@@ -280,6 +291,7 @@ function reader(book: HTMLElement) {
   new ResizeObserver(() => {
     if (track.clientWidth === width) return;
     width = track.clientWidth;
+    for (const m of [current - 1, current, current + 1]) if (slides[m - 1]) active(slides[m - 1]!, isOpen(m));
     jump(current);
   }).observe(track);
 
@@ -306,6 +318,12 @@ function reader(book: HTMLElement) {
     const saved = (read("quran_notes", isRecord) ?? {})[open];
     note.value = typeof saved === "string" ? saved : "";
     hide();
+    if (sideOn()) {
+      body.hidden = false;
+      byId("side-empty")!.hidden = true;
+      if (!word) note.focus();
+      return;
+    }
     // Beside the word on wide screens; a sheet from the bottom on phones, and for the note button.
     if (word && wide.matches) {
       sheet.setAttribute("popover", "auto");
@@ -325,6 +343,32 @@ function reader(book: HTMLElement) {
     }
   }
   const wide = matchMedia("(min-width: 48rem)");
+  // On wide screens the word details can live in a side panel instead of a callout. Hidden or shown is remembered.
+  const side = byId("side")!, sideWord = byId("side-word")!, toggle = byId("side-toggle")!, body = sheet.querySelector<HTMLElement>(".word-body")!;
+  const sideOn = () => two.matches && localStorage.getItem("sajadah_side") !== "hidden";
+  function placeSide() {
+    const on = sideOn();
+    side.hidden = !on;
+    document.body.classList.toggle("with-side", on);
+    toggle.setAttribute("aria-expanded", String(on));
+    if (on && body.parentElement !== sideWord) {
+      hide();
+      sideWord.append(body);
+      body.hidden = !open;
+    } else if (!on && body.parentElement !== sheet) {
+      sheet.prepend(body);
+      body.hidden = false;
+    }
+    byId("side-empty")!.hidden = !!open;
+  }
+  for (const [b, value] of [[toggle, null], [byId("side-close")!, "hidden"]] as const) {
+    b.addEventListener("click", () => {
+      store("sajadah_side", value ?? (sideOn() ? "hidden" : "shown"));
+      placeSide();
+    });
+  }
+  two.addEventListener("change", placeSide);
+  placeSide();
   // Close buttons are form method="dialog", which only closes a modal; a callout is a popover, so close it here.
   sheet.addEventListener("submit", (e) => {
     if (!sheet.matches(":popover-open")) return;
@@ -489,6 +533,17 @@ function calendar(main: HTMLElement) {
     main.querySelector<HTMLElement>('[aria-current="date"]')?.focus();
   });
   draw();
+}
+
+// The last lesson opened, so "Continue learning" can take the reader back to it.
+const lesson = document.querySelector<HTMLElement>("main[data-lesson]");
+if (lesson) store("sajadah_lesson", JSON.stringify({ path: location.pathname, title: lesson.dataset.lesson }));
+const kept = read("sajadah_lesson", (v): v is { path: string; title: string } => isRecord(v) && typeof v.path === "string" && /^\/(id\/)?learning\//.test(v.path) && typeof v.title === "string");
+const keep = byId<HTMLAnchorElement>("keep-learning");
+if (kept && keep && !lesson) {
+  keep.href = kept.path;
+  keep.append(`: ${kept.title}`);
+  keep.hidden = false;
 }
 
 setSize(0);

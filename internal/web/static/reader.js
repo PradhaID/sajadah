@@ -72,6 +72,11 @@ function reader(book) {
     const track = book.querySelector(".track");
     const own = track.querySelector(".slide");
     let current = Number(data.page), moving = 0, seen = 0, ahead = 1, width = track.clientWidth;
+    const two = matchMedia("(min-width: 64rem) and (orientation: landscape)");
+    const first = (n) => (two.matches ? n - ((n + 1) % 2) : n);
+    const shown = (n) => (two.matches && first(n) < last ? [first(n), first(n) + 1] : [first(n)]);
+    const isOpen = (n) => shown(current).includes(n);
+    const pageWidth = () => track.clientWidth / (two.matches ? 2 : 1);
     const slides = [];
     const loading = new Map();
     function active(slide, on) {
@@ -94,12 +99,12 @@ function reader(book) {
             (n < current ? before : after).append(slide);
         }
         slide.setAttribute("aria-label", `${data.label} ${n} ${data.of} ${last}`);
-        active(slide, n === current);
+        active(slide, isOpen(n));
         slides.push(slide);
     }
     track.prepend(before);
     track.append(after);
-    const left = (n) => -(n - 1) * track.clientWidth;
+    const left = (n) => -(first(n) - 1) * pageWidth();
     const jump = (n) => track.scrollTo({ left: left(n), behavior: "instant" });
     jump(current);
     const say = (n, text, again = false) => {
@@ -113,7 +118,7 @@ function reader(book) {
             p.append(document.createElement("br"), b);
         }
         slides[n - 1].replaceChildren(p);
-        active(slides[n - 1], n === current);
+        active(slides[n - 1], isOpen(n));
     };
     async function idle() {
         while (moving)
@@ -137,7 +142,7 @@ function reader(book) {
             if (stop.signal.aborted)
                 throw new Error("no longer near");
             slide.replaceChildren(page.content);
-            active(slide, n === current);
+            active(slide, isOpen(n));
             if (n === current)
                 opened();
         }
@@ -200,19 +205,22 @@ function reader(book) {
     function settle() {
         if (moving || !track.clientWidth)
             return;
-        const n = Math.min(last, Math.max(1, Math.round(-track.scrollLeft / track.clientWidth) + 1));
-        if (n === current)
+        const n = first(Math.min(last, Math.max(1, Math.round(-track.scrollLeft / pageWidth()) + 1)));
+        if (n === first(current))
             return;
         const focused = slides[current - 1].contains(document.activeElement);
-        active(slides[current - 1], false);
+        for (const m of shown(current))
+            active(slides[m - 1], false);
         current = n;
         const slide = slides[n - 1];
-        active(slide, true);
-        slide.scrollTop = 0;
+        for (const m of shown(n)) {
+            active(slides[m - 1], true);
+            slides[m - 1].scrollTop = 0;
+        }
         if (focused)
             slide.focus({ preventScroll: true });
-        place.textContent = `${data.label} ${n} ${data.of} ${last}`;
-        for (const [a, off] of [[next, n === last], [previous, n === 1]]) {
+        place.textContent = `${data.label} ${shown(n).join("–")} ${data.of} ${last}`;
+        for (const [a, off] of [[next, shown(n).includes(last)], [previous, n === 1]]) {
             if (off)
                 a.setAttribute("aria-disabled", "true");
             else
@@ -225,10 +233,13 @@ function reader(book) {
         }, 60);
     }
     let later = 0;
+    const label = () => (place.textContent = `${data.label} ${shown(current).join("–")} ${data.of} ${last}`);
+    label();
+    two.addEventListener("change", label);
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const turnTime = 120;
     function turn(step) {
-        const to = current + step;
+        const to = first(current) + step * (two.matches ? 2 : 1);
         if (moving || to < 1 || to > last)
             return;
         const start = track.scrollLeft, end = left(to), t0 = performance.now();
@@ -279,7 +290,7 @@ function reader(book) {
     });
     let quiet = 0;
     track.addEventListener("scroll", () => {
-        const n = Math.round(-track.scrollLeft / track.clientWidth) + 1;
+        const n = Math.round(-track.scrollLeft / pageWidth()) + 1;
         if (n !== seen) {
             if (seen)
                 ahead = n > seen ? 1 : -1;
@@ -295,6 +306,9 @@ function reader(book) {
         if (track.clientWidth === width)
             return;
         width = track.clientWidth;
+        for (const m of [current - 1, current, current + 1])
+            if (slides[m - 1])
+                active(slides[m - 1], isOpen(m));
         jump(current);
     }).observe(track);
     const sheet = byId("word"), note = byId("note");
@@ -319,6 +333,13 @@ function reader(book) {
         const saved = (read("quran_notes", isRecord) ?? {})[open];
         note.value = typeof saved === "string" ? saved : "";
         hide();
+        if (sideOn()) {
+            body.hidden = false;
+            byId("side-empty").hidden = true;
+            if (!word)
+                note.focus();
+            return;
+        }
         if (word && wide.matches) {
             sheet.setAttribute("popover", "auto");
             sheet.showPopover();
@@ -339,6 +360,32 @@ function reader(book) {
         }
     }
     const wide = matchMedia("(min-width: 48rem)");
+    const side = byId("side"), sideWord = byId("side-word"), toggle = byId("side-toggle"), body = sheet.querySelector(".word-body");
+    const sideOn = () => two.matches && localStorage.getItem("sajadah_side") !== "hidden";
+    function placeSide() {
+        const on = sideOn();
+        side.hidden = !on;
+        document.body.classList.toggle("with-side", on);
+        toggle.setAttribute("aria-expanded", String(on));
+        if (on && body.parentElement !== sideWord) {
+            hide();
+            sideWord.append(body);
+            body.hidden = !open;
+        }
+        else if (!on && body.parentElement !== sheet) {
+            sheet.prepend(body);
+            body.hidden = false;
+        }
+        byId("side-empty").hidden = !!open;
+    }
+    for (const [b, value] of [[toggle, null], [byId("side-close"), "hidden"]]) {
+        b.addEventListener("click", () => {
+            store("sajadah_side", value ?? (sideOn() ? "hidden" : "shown"));
+            placeSide();
+        });
+    }
+    two.addEventListener("change", placeSide);
+    placeSide();
     sheet.addEventListener("submit", (e) => {
         if (!sheet.matches(":popover-open"))
             return;
@@ -511,6 +558,16 @@ function calendar(main) {
         main.querySelector('[aria-current="date"]')?.focus();
     });
     draw();
+}
+const lesson = document.querySelector("main[data-lesson]");
+if (lesson)
+    store("sajadah_lesson", JSON.stringify({ path: location.pathname, title: lesson.dataset.lesson }));
+const kept = read("sajadah_lesson", (v) => isRecord(v) && typeof v.path === "string" && /^\/(id\/)?learning\//.test(v.path) && typeof v.title === "string");
+const keep = byId("keep-learning");
+if (kept && keep && !lesson) {
+    keep.href = kept.path;
+    keep.append(`: ${kept.title}`);
+    keep.hidden = false;
 }
 setSize(0);
 dialogs();

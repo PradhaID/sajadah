@@ -1,5 +1,5 @@
 {{template "top" .}}{{$t := .}}
-<main id="main" class="home prose-page">
+<main id="main" class="home prose-page" data-lesson="{{.Data.Lesson}}">
 <div><p class="text-soft"><a href="{{.Prefix}}/learning">{{.Learn}}</a> / {{.Data.Level}} / {{.Words.Lesson}} {{.Data.Number}}</p>
 <h1>{{.Data.Lesson}}</h1></div>
 <p class="notice">{{.Rewriting}}</p>
