@@ -29,6 +29,14 @@
 <dialog id="word" class="sheet word-info" aria-labelledby="word-title" closedby="any"><div class="word-body">
 <form method="dialog"><button class="button round close size-10!" aria-label="{{.Close}}" value="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
 <h2 id="word-title" class="pe-12 text-lg font-semibold tabular-nums"></h2>
+<div class="ayah-tools" data-script data-copied-text="{{.Copied}}" data-failed-text="{{.CopyFailed}}" data-link-text="{{.LinkCopied}}" data-picked-text="{{.Picked}}">
+<button type="button" class="button" id="copy-ayah"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>{{.Copy}}</span></button>
+<button type="button" class="button" id="share-ayah"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>{{.Share}}</span></button>
+<button type="button" class="button round" id="next-ayah" aria-label="{{.NextAyah}}" title="{{.NextAyah}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<span class="tip" role="status"></span>
+</div>
+<p id="picked" class="text-sm text-soft" hidden></p>
+<p class="hint text-xs text-soft">{{.PickHint}}</p>
 <ul class="legend" id="word-rules"></ul>
 <p id="word-none">{{.NoRule}}</p>
 <div id="word-text" class="translation"></div>

@@ -170,14 +170,16 @@ function reader(book: HTMLElement) {
     });
   }
 
-  function choose(key: string) {
+  function choose(keys: string | string[]) {
+    const list = typeof keys === "string" ? [keys] : keys;
     for (const e of track.querySelectorAll(".chosen")) e.classList.remove("chosen");
     for (const e of track.querySelectorAll("rect.mark")) e.remove();
-    const slide = slides[current - 1]!;
-    slide.querySelector(`[data-ayah="${key}"]`)?.classList.add("chosen");
+    // Both open pages: on a spread the ayah may be on either, or run across both.
+    const open = shown(current).map((n) => slides[n - 1]!);
+    for (const slide of open) for (const key of list) slide.querySelector(`[data-ayah="${key}"]`)?.classList.add("chosen");
     // One background per printed line, behind the letters.
-    for (const line of slide.querySelectorAll<SVGGElement>(".mushaf > g")) {
-      const boxes = [...line.querySelectorAll<SVGGElement>(`g[data-a="${key}"]`)].map((g) => g.getBBox());
+    for (const line of open.flatMap((slide) => [...slide.querySelectorAll<SVGGElement>(".mushaf > g")])) {
+      const boxes = [...line.querySelectorAll<SVGGElement>("g[data-a]")].filter((g) => list.includes(g.getAttribute("data-a")!)).map((g) => g.getBBox());
       if (!boxes.length) continue;
       const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect"), pad = 60;
       const x = Math.min(...boxes.map((b) => b.x)) - pad, y = Math.min(...boxes.map((b) => b.y)) - pad / 2;
@@ -300,10 +302,22 @@ function reader(book: HTMLElement) {
 
   // Tapping near a word shows its rules and the note of its ayah.
   const sheet = byId<HTMLDialogElement>("word")!, note = byId<HTMLTextAreaElement>("note")!;
-  let open = "";
-  function show(key: string, word: Element | null) {
+  let open = "", picked: string[] = [];
+  // Every ayah on the open pages, in reading order, for choosing a run of them.
+  const order = () => [...new Set(shown(current).flatMap((n) => [...slides[n - 1]!.querySelectorAll(".ayat section[data-ayah]")].map((s) => s.getAttribute("data-ayah")!)))];
+  function pick(key: string, extend: boolean) {
+    const all = order(), from = all.indexOf(picked[0] ?? ""), to = all.indexOf(key);
+    picked = extend && from >= 0 && to >= 0 ? all.slice(Math.min(from, to), Math.max(from, to) + 1) : [key];
+    const p = byId("picked")!, tools = document.querySelector<HTMLElement>(".ayah-tools")!;
+    p.hidden = picked.length < 2;
+    p.textContent = `${picked[0]}–${picked.at(-1)!.split(":")[1]}: ${picked.length} ${tools.dataset.pickedText}`;
+    const last = all.indexOf(picked.at(-1)!);
+    byId<HTMLButtonElement>("next-ayah")!.hidden = last < 0 || last === all.length - 1;
+  }
+  function show(key: string, word: Element | null, extend = false, quiet = false) {
     open = key;
-    choose(open);
+    pick(key, extend);
+    choose(picked);
     opened(open);
     byId("word-title")!.textContent = open;
     const rules = [...new Set([...(word?.querySelectorAll("use[class]") ?? [])].map((p) => p.getAttribute("class")!))];
@@ -332,7 +346,7 @@ function reader(book: HTMLElement) {
     if (sideOn()) {
       body.hidden = false;
       byId("side-empty")!.hidden = true;
-      if (!word) note.focus();
+      if (!word && !quiet) note.focus();
       return;
     }
     // Beside the word on wide screens; a sheet from the bottom on phones, and for the note button.
@@ -413,7 +427,64 @@ function reader(book: HTMLElement) {
       if (d < distance) [best, distance] = [g, d];
     }
     if (!best) return;
-    show(best.getAttribute("data-a")!, best);
+    show(best.getAttribute("data-a")!, best, e.shiftKey && !!open);
+  });
+
+  // Copy: the ayahs exactly as in the source text, then where they are and where the text comes from.
+  const tools = document.querySelector<HTMLElement>(".ayah-tools")!, tip = tools.querySelector<HTMLElement>(".tip")!;
+  let tipTimer = 0, lastTip = "";
+  function report(text: string) {
+    clearTimeout(tipTimer);
+    if (text === lastTip) text += "\u00A0"; // so a screen reader says it again
+    lastTip = text;
+    tip.textContent = text;
+    tipTimer = window.setTimeout(() => (tip.textContent = ""), 2000);
+  }
+  const address = () => `${location.origin}${data.prefix ?? ""}/${picked[0]}`;
+  function copyText() {
+    const parts: string[] = [];
+    for (const key of picked) {
+      const section = track.querySelector(`.ayat section[data-ayah="${key}"]`);
+      const arabic = section?.querySelector<HTMLElement>(":scope > p[lang=ar]")?.textContent;
+      if (arabic) parts.push(`${arabic} (${key})`);
+    }
+    const translations = picked.map((key) => track.querySelector(`.ayat section[data-ayah="${key}"] > p[lang]:not([lang=ar])`)?.textContent).filter(Boolean);
+    const credit = [...(track.querySelector(".slide:not([aria-hidden]) .tr-credit")?.parentElement?.querySelectorAll(".tr-credit") ?? [])].map((c) => c.textContent).join(" · ");
+    const range = picked.length > 1 ? `${picked[0]}-${picked.at(-1)!.split(":")[1]}` : picked[0];
+    return [...parts, "", ...(translations.length ? [...translations, ""] : []), `${data.site} ${range}: ${address()}`, "Teks Al-Quran / Quran text: Tanzil Project, https://tanzil.net", ...(translations.length && credit ? [credit] : [])].join("\n");
+  }
+  byId("copy-ayah")!.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copyText());
+      report(tools.dataset.copiedText!);
+    } catch {
+      report(tools.dataset.failedText!);
+    }
+  });
+  byId("share-ayah")!.addEventListener("click", async () => {
+    const shared = { title: `${data.site} ${picked[0]}`, text: copyText(), url: address() };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(shared))) {
+      try {
+        await navigator.share(shared);
+      } catch { /* closed by the reader */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(shared.url);
+      report(tools.dataset.linkText!);
+    } catch {
+      report(tools.dataset.failedText!);
+    }
+  });
+  byId("next-ayah")!.addEventListener("click", () => {
+    const all = order(), next = all[all.indexOf(picked.at(-1)!) + 1];
+    if (next) {
+      const first = picked[0]!;
+      open = next;
+      picked = [first];
+      pick(next, true);
+      choose(picked);
+    }
   });
   note.addEventListener("input", () => {
     const notes = read("quran_notes", isRecord) ?? {};
@@ -426,6 +497,7 @@ function reader(book: HTMLElement) {
   opened(asked);
   if (location.pathname.includes(":")) {
     choose(asked);
+    if (sideOn()) show(asked, null, false, true); // an ayah address opens its details in the panel
     // Only this page scrolls, never the row of pages.
     const slide = slides[current - 1]!, mark = slide.querySelector("rect.mark");
     if (mark) {

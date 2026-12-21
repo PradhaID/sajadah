@@ -96,16 +96,22 @@
     .with-side > main { margin-right: 21rem; }
     .reader .chip .label { @apply sr-only; }
     .with-side .slide footer.source { display: none; }
-    .side-source { @apply mt-auto p-0 text-xs; }
+    .side-source { @apply mt-auto p-0! text-xs; }
+    .side-source .notice { @apply mx-0; }
     .with-side > nav #previous { right: 22.5rem; }
     .with-side > nav output { left: calc(50% - 10.5rem); }
-    .side .word-body > form { display: none; }
+    .side .word-body form, .side .word-body > .notice { display: none !important; } /* the panel has its own close and notice */
     .side .word-body h2 { @apply text-lg font-semibold tabular-nums; }
   }
   .side-links { @apply grid gap-1 border-t border-line pt-4 text-sm; }
   .side-links > a:not(.button) { @apply py-1.5 underline; }
   .side-links > .button { @apply mb-2; }
   @media (prefers-reduced-motion: reduce) { .side, .reader > main, .reader > nav * { transition: none !important; } }
+  .ayah-tools { @apply my-2 flex flex-wrap items-center gap-2; }
+  .ayah-tools .button:not([hidden]) { @apply inline-flex min-h-10 items-center gap-1.5 text-sm; }
+  .ayah-tools .tip { @apply text-sm text-brand transition-opacity; }
+  .ayah-tools .tip:empty { opacity: 0; }
+  @media not ((hover: hover) and (pointer: fine)) { .word-body .hint { display: none; } }
   .where { @apply grid grid-cols-3 items-center gap-3 px-1 pt-3 pb-1 text-sm text-soft; }
   .where > :nth-child(2) { @apply text-center tabular-nums; }
   .where > :last-child { @apply text-end tabular-nums; }
