@@ -45,7 +45,7 @@
 <label><input type="radio" name="theme" value="light"{{if eq .Choice.Theme "light"}} checked{{end}}> {{.Day}}</label>
 <label><input type="radio" name="theme" value="dark"{{if eq .Choice.Theme "dark"}} checked{{end}}> {{.Night}}</label></fieldset>
 <fieldset data-script><legend>{{.Size}}</legend>
-<button type="button" class="button" data-size="-1">{{.Smaller}}</button> <button type="button" class="button" data-size="1">{{.Larger}}</button></fieldset>
+<button type="button" class="button round" data-size="-1" aria-label="{{.Smaller}}" title="{{.Smaller}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button> <button type="button" class="button round" data-size="1" aria-label="{{.Larger}}" title="{{.Larger}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></fieldset>
 <p class="flex justify-end gap-2"><button class="button" formmethod="dialog" formnovalidate>{{.Close}}</button><button class="button primary">{{.Save}}</button></p>
 <details><summary>{{.Tajweed}}</summary>
 <p class="notice">{{.NotReviewed}}</p>

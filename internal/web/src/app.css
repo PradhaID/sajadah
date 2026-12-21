@@ -90,8 +90,13 @@
   .side { @apply hidden; }
   @media (min-width: 64rem) and (orientation: landscape) {
     .side-toggle { @apply inline-flex; }
-    .side:not([hidden]) { @apply fixed top-[4.75rem] right-2 bottom-2 z-[5] flex w-80 flex-col gap-5 overflow-y-auto rounded-2xl border border-line bg-paper p-5; box-shadow: var(--shadow-page); }
+    .side:not([hidden]) { transition: translate .25s cubic-bezier(.2,0,0,1), visibility .25s; @apply fixed top-[4.75rem] right-2 bottom-2 z-[5] flex w-80 flex-col gap-5 overflow-y-auto rounded-2xl border border-line bg-paper p-5; box-shadow: var(--shadow-page); }
+    body:not(.with-side) .side { translate: calc(100% + 1rem) 0; visibility: hidden; }
+    .reader > main, .reader > nav .button, .reader > nav output { transition: margin .25s cubic-bezier(.2,0,0,1), right .25s cubic-bezier(.2,0,0,1), left .25s cubic-bezier(.2,0,0,1); }
     .with-side > main { margin-right: 21rem; }
+    .reader .chip .label { @apply sr-only; }
+    .with-side .slide footer.source { display: none; }
+    .side-source { @apply mt-auto p-0 text-xs; }
     .with-side > nav #previous { right: 22.5rem; }
     .with-side > nav output { left: calc(50% - 10.5rem); }
     .side .word-body > form { display: none; }
@@ -100,6 +105,7 @@
   .side-links { @apply grid gap-1 border-t border-line pt-4 text-sm; }
   .side-links > a:not(.button) { @apply py-1.5 underline; }
   .side-links > .button { @apply mb-2; }
+  @media (prefers-reduced-motion: reduce) { .side, .reader > main, .reader > nav * { transition: none !important; } }
   .where { @apply grid grid-cols-3 items-center gap-3 px-1 pt-3 pb-1 text-sm text-soft; }
   .where > :nth-child(2) { @apply text-center tabular-nums; }
   .where > :last-child { @apply text-end tabular-nums; }

@@ -204,7 +204,7 @@ function reader(book: HTMLElement) {
 
   const next = byId<HTMLAnchorElement>("next")!, previous = byId<HTMLAnchorElement>("previous")!, place = byId("place")!;
   function settle() {
-    if (moving || !track.clientWidth) return;
+    if (moving || !track.clientWidth || track.clientWidth !== width) return; // the resize observer puts the page back first
     const n = first(Math.min(last, Math.max(1, Math.round(-track.scrollLeft / pageWidth()) + 1)));
     if (n === first(current)) return;
     const focused = slides[current - 1]!.contains(document.activeElement);
@@ -224,6 +224,7 @@ function reader(book: HTMLElement) {
     clearTimeout(later);
     later = window.setTimeout(() => {
       opened();
+      copySource();
       around();
     }, 60); // after the turned page is on screen
   }
@@ -293,6 +294,8 @@ function reader(book: HTMLElement) {
     width = track.clientWidth;
     for (const m of [current - 1, current, current + 1]) if (slides[m - 1]) active(slides[m - 1]!, isOpen(m));
     jump(current);
+    requestAnimationFrame(() => jump(current)); // again once the new layout and snapping have settled
+    label();
   }).observe(track);
 
   // Tapping near a word shows its rules and the note of its ayah.
@@ -356,7 +359,8 @@ function reader(book: HTMLElement) {
   const sideOn = () => two.matches && localStorage.getItem("sajadah_side") !== "hidden";
   function placeSide() {
     const on = sideOn();
-    side.hidden = !on;
+    side.hidden = !two.matches;
+    side.inert = !on;
     document.body.classList.toggle("with-side", on);
     toggle.setAttribute("aria-expanded", String(on));
     if (on && body.parentElement !== sideWord) {
@@ -368,13 +372,20 @@ function reader(book: HTMLElement) {
       body.hidden = false;
     }
     byId("side-empty")!.hidden = !!open;
+    copySource();
   }
-  for (const [b, value] of [[toggle, null], [byId("side-close")!, "hidden"]] as const) {
-    b.addEventListener("click", () => {
-      store("sajadah_side", value ?? (sideOn() ? "hidden" : "shown"));
-      placeSide();
-    });
+  // With the panel shown, the page's notice and credits move into it, so the pages stay clean.
+  function copySource() {
+    const from = document.querySelector(`.slide[data-n="${current}"] footer.source, .slide:not([aria-hidden]) footer.source`);
+    if (from) byId("side-source")!.replaceChildren(...[...from.children].map((c) => c.cloneNode(true)));
   }
+  document.addEventListener("click", (e) => {
+    const b = e.target instanceof Element && e.target.closest("#side-toggle, #side-close");
+    if (!b) return;
+    store("sajadah_side", b.id === "side-close" || sideOn() ? "hidden" : "shown");
+    placeSide();
+    if (b.id === "side-close") toggle.focus();
+  });
   two.addEventListener("change", placeSide);
   placeSide();
   // Close buttons are form method="dialog", which only closes a modal; a callout is a popover, so close it here.

@@ -203,7 +203,7 @@ function reader(book) {
     }
     const next = byId("next"), previous = byId("previous"), place = byId("place");
     function settle() {
-        if (moving || !track.clientWidth)
+        if (moving || !track.clientWidth || track.clientWidth !== width)
             return;
         const n = first(Math.min(last, Math.max(1, Math.round(-track.scrollLeft / pageWidth()) + 1)));
         if (n === first(current))
@@ -229,6 +229,7 @@ function reader(book) {
         clearTimeout(later);
         later = window.setTimeout(() => {
             opened();
+            copySource();
             around();
         }, 60);
     }
@@ -310,6 +311,8 @@ function reader(book) {
             if (slides[m - 1])
                 active(slides[m - 1], isOpen(m));
         jump(current);
+        requestAnimationFrame(() => jump(current));
+        label();
     }).observe(track);
     const sheet = byId("word"), note = byId("note");
     let open = "";
@@ -371,7 +374,8 @@ function reader(book) {
     const sideOn = () => two.matches && localStorage.getItem("sajadah_side") !== "hidden";
     function placeSide() {
         const on = sideOn();
-        side.hidden = !on;
+        side.hidden = !two.matches;
+        side.inert = !on;
         document.body.classList.toggle("with-side", on);
         toggle.setAttribute("aria-expanded", String(on));
         if (on && body.parentElement !== sideWord) {
@@ -384,13 +388,22 @@ function reader(book) {
             body.hidden = false;
         }
         byId("side-empty").hidden = !!open;
+        copySource();
     }
-    for (const [b, value] of [[toggle, null], [byId("side-close"), "hidden"]]) {
-        b.addEventListener("click", () => {
-            store("sajadah_side", value ?? (sideOn() ? "hidden" : "shown"));
-            placeSide();
-        });
+    function copySource() {
+        const from = document.querySelector(`.slide[data-n="${current}"] footer.source, .slide:not([aria-hidden]) footer.source`);
+        if (from)
+            byId("side-source").replaceChildren(...[...from.children].map((c) => c.cloneNode(true)));
     }
+    document.addEventListener("click", (e) => {
+        const b = e.target instanceof Element && e.target.closest("#side-toggle, #side-close");
+        if (!b)
+            return;
+        store("sajadah_side", b.id === "side-close" || sideOn() ? "hidden" : "shown");
+        placeSide();
+        if (b.id === "side-close")
+            toggle.focus();
+    });
     two.addEventListener("change", placeSide);
     placeSide();
     sheet.addEventListener("submit", (e) => {
