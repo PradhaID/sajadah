@@ -10,11 +10,7 @@
 <section aria-labelledby="juz"><h2 id="juz">{{.Juz}}</h2>
 <ol class="cards">{{range .Data.Juz}}<li><a href="{{$t.Prefix}}/{{.Start}}"><span class="number">{{.Number}}</span><span class="flex-1"><b>{{.Name}} {{.Start}}</b><small>{{$t.Words.Page}} {{.Page}}</small></span></a></li>
 {{end}}</ol></section>
-<details class="source"><summary>{{.Sources}}</summary>
-<p class="notice">{{.NotReviewed}}</p>
-<ul lang="en">{{range .Data.Credits}}<li><a href="{{.URL}}">{{.Name}}</a> {{.Version}}: {{.Licence}}</li>
-{{end}}{{range .Data.Translations}}<li><a href="{{.URL}}">{{.Name}}</a> {{.Version}}, QuranEnc.com. {{.Publisher}}</li>
-{{end}}</ul><pre lang="en">{{.Data.Notice}}</pre></details>
+<p class="source px-0!"><a href="{{.Prefix}}/about#sources">{{.Sources}}</a></p>
 </main>
 {{template "menu" .}}
 {{template "settings" .}}

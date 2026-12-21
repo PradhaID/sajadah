@@ -10,7 +10,6 @@
 {{end}}{{end}}</section>
 {{end}}</div>
 <footer class="source">{{if not .Reviewed}}<p class="notice">{{.NotReviewed}}</p>{{end}}
-<p>{{.TextFrom}}: <a href="https://tanzil.net">Tanzil</a> Uthmani 1.1</p>
-{{range .Translations}}<p>{{.Name}}, {{$p.Version}} {{.Version}}, {{$p.From}} <a href="{{.URL}}">QuranEnc.com</a>. <span lang="en">{{.Publisher}}</span></p>
-{{end}}</footer>
+<p>{{.TextFrom}}: <a href="https://tanzil.net">Tanzil</a> Uthmani 1.1{{range .Translations}} · <span class="tr-credit">{{.Name}}, {{$p.Version}} {{.Version}}, <a href="{{.URL}}">QuranEnc.com</a></span>{{end}} · <a href="{{.Prefix}}/about#sources">{{.Sources}}</a></p>
+</footer>
 </div>{{end}}

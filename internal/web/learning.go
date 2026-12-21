@@ -76,8 +76,11 @@ func (s *Server) learningRoutes(t *Words, pages map[string]info) {
 		s.mux.HandleFunc("GET "+t.Prefix+"/"+name, func(w http.ResponseWriter, r *http.Request) {
 			s.show(w, r, "info.html", t, "/"+name, view{Title: page.Title + " | " + t.Site, Description: page.Intro, Data: struct {
 				info
-				Contact bool
-			}{page, name == "contact"}})
+				Contact, Sources bool
+				Credits          []quran.Credit
+				Translations     []*quran.Translation
+				Notice           string
+			}{page, name == "contact", name == "about", s.release.Core.Credits, []*quran.Translation{s.release.Translations["id"], s.release.Translations["en"]}, s.release.Core.Text.Notice}})
 		})
 	}
 	s.mux.HandleFunc("GET "+t.Prefix+"/learning", func(w http.ResponseWriter, r *http.Request) {

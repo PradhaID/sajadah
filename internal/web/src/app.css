@@ -136,6 +136,8 @@
   .word-info:popover-open::backdrop { background: transparent; } /* a callout leaves the page as it is */
   .word-info .translation { @apply my-3 space-y-2 border-t border-line pt-3 leading-relaxed; font-size: calc(1rem * var(--scale)); }
   .word-info .translation:empty { @apply hidden; }
+  .translation .credit { @apply text-xs text-soft; }
+  .translation .credit a { @apply underline; }
   .close { @apply absolute end-3 top-3; }
   .sheet::backdrop { background: rgb(0 0 0 / .45); overflow: hidden; overscroll-behavior: contain; }
   .sheet:modal { overscroll-behavior: contain; }

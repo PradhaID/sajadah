@@ -330,6 +330,13 @@ function reader(book) {
         byId("word-none").hidden = !word || rules.length > 0;
         const section = (word ?? track).closest(".slide")?.querySelector(`.ayat section[data-ayah="${open}"]`) ?? track.querySelector(`.ayat section[data-ayah="${open}"]`);
         byId("word-text").replaceChildren(...[...(section?.querySelectorAll(":scope > p[lang]:not([lang=ar]), :scope > details") ?? [])].map((p) => p.cloneNode(true)));
+        const credits = [...(section?.closest(".leaf")?.querySelectorAll(".tr-credit") ?? [])];
+        if (section?.querySelector(":scope > p[lang]:not([lang=ar])") && credits.length) {
+            const p = document.createElement("p");
+            p.className = "credit";
+            p.append(...credits.flatMap((c, i) => (i ? [" · ", c.cloneNode(true)] : [c.cloneNode(true)])));
+            byId("word-text").append(p);
+        }
         const saved = (read("quran_notes", isRecord) ?? {})[open];
         note.value = typeof saved === "string" ? saved : "";
         hide();

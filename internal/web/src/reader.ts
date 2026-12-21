@@ -315,6 +315,14 @@ function reader(book: HTMLElement) {
     // The translation already on the page, shown whole; nothing when translations are off.
     const section = (word ?? track).closest(".slide")?.querySelector(`.ayat section[data-ayah="${open}"]`) ?? track.querySelector(`.ayat section[data-ayah="${open}"]`);
     byId("word-text")!.replaceChildren(...[...(section?.querySelectorAll<HTMLElement>(":scope > p[lang]:not([lang=ar]), :scope > details") ?? [])].map((p) => p.cloneNode(true)));
+    // The translation's publisher, version and source go with it wherever it is shown.
+    const credits = [...(section?.closest(".leaf")?.querySelectorAll(".tr-credit") ?? [])];
+    if (section?.querySelector(":scope > p[lang]:not([lang=ar])") && credits.length) {
+      const p = document.createElement("p");
+      p.className = "credit";
+      p.append(...credits.flatMap((c, i) => (i ? [" · ", c.cloneNode(true)] : [c.cloneNode(true)])));
+      byId("word-text")!.append(p);
+    }
     const saved = (read("quran_notes", isRecord) ?? {})[open];
     note.value = typeof saved === "string" ? saved : "";
     hide();

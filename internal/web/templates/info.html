@@ -6,7 +6,12 @@
 {{end}}{{if .Data.Contact}}<ul class="grid gap-3">
 <li>WhatsApp: <a href="https://wa.me/6287778910011">+62 877-7891-0011</a></li>
 <li>Email: <a href="mailto:quran@pradha.id">quran@pradha.id</a></li>
-<li>GitHub: <a href="https://github.com/PradhaID/quran-next">PradhaID/quran-next</a></li>
-</ul>{{end}}
+<li>GitHub: <a href="https://github.com/PradhaID/sajadah">PradhaID/sajadah</a></li>
+</ul>{{end}}{{if .Data.Sources}}
+<section id="sources" class="source px-0!"><h2 class="text-ink">{{.Sources}}</h2>
+<p class="notice">{{.NotReviewed}}</p>
+<ul class="list-disc space-y-1 ps-5" lang="en">{{range .Data.Credits}}<li><a href="{{.URL}}">{{.Name}}</a> {{.Version}}: {{.Licence}}</li>
+{{end}}{{range .Data.Translations}}<li><a href="{{.URL}}">{{.Name}}</a>, {{$.Version}} {{.Version}}, {{$.From}} QuranEnc.com. {{.Publisher}}</li>
+{{end}}</ul><pre lang="en" class="whitespace-pre-wrap">{{.Data.Notice}}</pre></section>{{end}}
 </main>
 {{template "bottom" .}}
