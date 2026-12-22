@@ -61,7 +61,7 @@
 <body>
 <a class="skip" href="#main">{{.Skip}}</a>
 <header class="topbar"><div class="topbar-in"><a class="brand" href="{{.Prefix}}/"><img src="{{asset "logo.png"}}" alt="" width="28" height="28">{{.Site}}</a>
-<nav class="toplinks" aria-label="{{.Menu}}"><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/tajweed">{{.Guide}}</a><a href="{{.Prefix}}/waqf">{{.Signs}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a><a href="{{.Prefix}}/notes">{{.Notes}}</a></nav>
+<nav class="toplinks" aria-label="{{.Menu}}"><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/tajweed">{{.Guide}}</a><a href="{{.Prefix}}/waqf">{{.Signs}}</a><a class="iconlink" href="{{.Prefix}}/calendar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>{{.Calendar}}</span></a><a class="iconlink" href="{{.Prefix}}/notes" data-notes aria-controls="notes-drawer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><span>{{.Notes}}</span></a></nav>
 <a class="chip" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}" aria-label="{{.OtherName}}"><span aria-hidden="true">{{if eq .OtherLang "en"}}🇬🇧 EN{{else}}🇮🇩 ID{{end}}</span></a>
 <button type="button" class="chip" command="show-modal" commandfor="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="label">{{.Settings}}</span></button></div></header>{{end}}
 
@@ -69,6 +69,14 @@
 
 {{define "bottom"}}{{template "menu" .}}
 {{template "settings" .}}
+{{template "notes" .}}
 </body>
 </html>
 {{end}}
+
+{{define "notes"}}<dialog class="drawer" id="notes-drawer" aria-labelledby="notes-title"><div class="drawer-scroller"><nav class="drawer-sheet" aria-labelledby="notes-title">
+<div class="flex items-center justify-between gap-2"><h2 id="notes-title" class="text-lg font-semibold">{{.Notes}}</h2><button type="button" id="notes-close" class="button round close-x" aria-label="{{.Close}}" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p id="notes-empty" class="text-sm text-soft" hidden>{{.NoNotes}}</p>
+<ol id="notes-list" class="notes-list"></ol>
+<p class="mt-auto pt-4"><a class="button" href="{{.Prefix}}/notes">{{.AllNotes}}</a></p>
+</nav></div></dialog>{{end}}

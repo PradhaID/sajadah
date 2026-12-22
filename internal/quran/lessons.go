@@ -26,6 +26,88 @@ type Lesson struct {
 	Explain []Explanation `json:"explain,omitempty"`
 	// Signs shows the waqf signs printed in the text, each with examples, as on the waqf page.
 	Signs bool `json:"signs,omitempty"`
+	// Drills are reading practice with letters (Iqra 1): never Quran text. See content/tools/iqra1.py.
+	Drills []Drill `json:"drills,omitempty"`
+}
+
+// Drill is a block of reading practice. Rows hold items, and an item is letters numbered as in content/hijaiyah.json.
+// Kind is "new" (letters met for the first time, with their names), "read" (items to read) or "apart" (letters shown
+// apart, then joined). Lines is filled in when the content is built: each item's letters with fathah and its reading.
+type Drill struct {
+	Kind  string     `json:"kind"`
+	Rows  [][][]int  `json:"rows"`
+	Lines [][]Spoken `json:"lines,omitempty"`
+}
+
+// Spoken is one drill item: its Arabic, the letters apart, how it is read, and for a single letter its name.
+type Spoken struct {
+	Text  string            `json:"text"`
+	Apart string            `json:"apart,omitempty"`
+	Say   map[string]string `json:"say"`
+	Name  map[string]string `json:"name,omitempty"`
+}
+
+// Letter is one of the 29 hijaiyah letters, with its name and its sound with fathah in each language.
+type Letter struct {
+	Char string            `json:"char"`
+	Name map[string]string `json:"name"`
+	Say  map[string]string `json:"say"`
+}
+
+const fathah = "\u064E"
+
+// FillDrills writes out each drill item from the letter table, and refuses a drill it cannot read.
+func FillDrills(levels []Level, table []byte) error {
+	var letters []Letter
+	if err := json.Unmarshal(table, &letters); err != nil {
+		return fmt.Errorf("hijaiyah: %w", err)
+	}
+	if len(letters) != 29 {
+		return fmt.Errorf("hijaiyah: %d letters, want 29", len(letters))
+	}
+	for _, level := range levels {
+		for _, l := range level.Lessons {
+			for i := range l.Drills {
+				d := &l.Drills[i]
+				if d.Kind != "new" && d.Kind != "read" && d.Kind != "apart" {
+					return fmt.Errorf("lessons: %s has a drill of kind %q", l.Slug, d.Kind)
+				}
+				d.Lines = nil
+				for _, row := range d.Rows {
+					var line []Spoken
+					for _, item := range row {
+						if len(item) == 0 || len(item) > 4 {
+							return fmt.Errorf("lessons: %s has a drill item of %d letters", l.Slug, len(item))
+						}
+						s := Spoken{Say: map[string]string{}}
+						var apart []string
+						for _, n := range item {
+							if n < 1 || n > len(letters) {
+								return fmt.Errorf("lessons: %s names letter %d", l.Slug, n)
+							}
+							s.Text += letters[n-1].Char + fathah
+							apart = append(apart, letters[n-1].Char+fathah)
+							for _, lang := range []string{"id", "en"} {
+								if s.Say[lang] != "" {
+									s.Say[lang] += "-"
+								}
+								s.Say[lang] += letters[n-1].Say[lang]
+							}
+						}
+						if len(item) == 1 && d.Kind == "new" {
+							s.Name = letters[item[0]-1].Name
+						}
+						if d.Kind == "apart" {
+							s.Apart = strings.Join(apart, " ")
+						}
+						line = append(line, s)
+					}
+					d.Lines = append(d.Lines, line)
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // Explanation is one block of a lesson's explanation in both languages, with the recorded sources it is adapted

@@ -81,9 +81,11 @@ function home(main: HTMLElement) {
 // The notes drawer slides in from the left over the reader; it is a modal dialog whose open and closed states are two
 // scroll-snap stops, so a swipe closes it natively. Notes are read fresh each time it opens.
 function notesDrawer(prefix: string) {
-  const found = byId<HTMLDialogElement>("notes-drawer"), open = byId("notes-open");
-  if (!found || !open) return;
+  const found = byId<HTMLDialogElement>("notes-drawer");
+  const openers = [...document.querySelectorAll<HTMLElement>("#notes-open, [data-notes]")];
+  if (!found || !openers.length) return;
   const drawer = found;
+  const open = { setAttribute: (k: string, v: string) => openers.forEach((o) => o.setAttribute(k, v)) };
   const scroller = drawer.querySelector<HTMLElement>(".drawer-scroller")!, sheet = drawer.querySelector<HTMLElement>(".drawer-sheet")!;
   const list = byId("notes-list")!, empty = byId("notes-empty")!;
   const order = (k: string) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
@@ -126,7 +128,12 @@ function notesDrawer(prefix: string) {
     },
     { root: drawer, threshold: [seen, 1] },
   ).observe(sheet);
-  open.addEventListener("click", show);
+  openers.forEach((o) =>
+    o.addEventListener("click", (e) => {
+      e.preventDefault();
+      show();
+    }),
+  );
   byId("notes-close")!.addEventListener("click", hide);
   drawer.addEventListener("click", (e) => !sheet.contains(e.target as Node) && hide());
   drawer.addEventListener("cancel", (e) => {
@@ -141,7 +148,6 @@ function notesDrawer(prefix: string) {
 }
 
 function reader(book: HTMLElement) {
-  notesDrawer(book.dataset.prefix ?? "");
   const data = book.dataset, last = Number(data.last);
   const track = book.querySelector<HTMLElement>(".track")!;
   const own = track.querySelector<HTMLElement>(".slide")!;
@@ -748,6 +754,7 @@ if (kept && keep && !lesson) {
 
 setSize(0);
 dialogs();
+notesDrawer(document.documentElement.lang === "id" ? "/id" : "");
 const book = byId("book"), main = byId("main");
 if (book) reader(book);
 else if (main?.dataset.calendar !== undefined) calendar(main!);

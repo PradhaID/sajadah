@@ -145,6 +145,7 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 			Credits        []quran.Credit
 			Translated     bool // some of this language's text is translated from the other language's sources
 			Signs          []signView
+			Drills         []quran.Drill
 			Next, Previous *link
 		}{Level: e.level.Title[t.Lang], Lesson: e.lesson.Title[t.Lang], Number: e.number, Next: e.next, Previous: e.previous}
 		seen := map[string]bool{}
@@ -158,6 +159,7 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 				}
 			}
 		}
+		data.Drills = e.lesson.Drills
 		weight := choices(r, t.Lang).Weight
 		if e.lesson.Signs {
 			var err error

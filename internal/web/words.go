@@ -14,6 +14,7 @@ type Words struct {
 	NotFound, NotFoundText, Home, Skip, TextFrom, Version, From             string
 	Learn, LearnTitle, LearnAbout, Lesson, Rewriting                        string
 	LessonUnchecked, AdaptedFrom, AdaptedNote, TranslatedNote               string
+	DrillAbout, NewLetters, ReadAloud, JoinLetters                          string
 	ExamplesFrom, About, HowTo, Contact, Terms                              string
 	Guide, GuideAbout, GuideNote, Marked, InLines, SameColour               string
 	ColourLight, ColourDark, InLessons, AllRules                            string
@@ -51,6 +52,10 @@ var languages = map[string]*Words{
 		Learn:      "Learn", LearnTitle: "Learn to Read the Quran", LearnAbout: "Lessons from the first letters to the tajweed rules, in six levels.", Lesson: "Lesson",
 		Rewriting:       "The explanation for this lesson is being rewritten and will be checked by a teacher before it is published.",
 		LessonUnchecked: "This explanation has not been checked by a teacher (ustadz) yet.",
+		DrillAbout:      "Read from right to left. Every letter here has a fathah, so it is read with an a sound: ba, ta, tha. Read each one aloud, then check the reading below it.",
+		NewLetters:      "New letters",
+		ReadAloud:       "Read aloud",
+		JoinLetters:     "Apart, then joined",
 		AdaptedFrom:     "Adapted from",
 		AdaptedNote:     "Shortened and reworded; the articles' Arabic examples are not used. This explanation is under the same licence, CC BY-SA 4.0.",
 		TranslatedNote:  "Part of this English text is translated from the Indonesian article.",
@@ -88,6 +93,10 @@ var languages = map[string]*Words{
 		Learn:      "Belajar", LearnTitle: "Belajar Membaca Al-Quran", LearnAbout: "Pelajaran dari huruf pertama sampai hukum tajwid, dalam enam level.", Lesson: "Pelajaran",
 		Rewriting:       "Penjelasan pelajaran ini sedang ditulis ulang dan akan diperiksa oleh guru sebelum diterbitkan.",
 		LessonUnchecked: "Penjelasan ini belum diperiksa oleh ustadz.",
+		DrillAbout:      "Bacalah dari kanan ke kiri. Setiap huruf di sini berharakat fathah, jadi dibaca dengan bunyi a: ba, ta, tsa. Bacalah satu per satu dengan suara, lalu cocokkan dengan bacaan di bawahnya.",
+		NewLetters:      "Huruf baru",
+		ReadAloud:       "Bacalah",
+		JoinLetters:     "Terpisah, lalu bersambung",
 		AdaptedFrom:     "Diadaptasi dari",
 		AdaptedNote:     "Diringkas dan diubah kata-katanya; contoh berbahasa Arab dari artikel tidak dipakai. Penjelasan ini memakai lisensi yang sama, CC BY-SA 4.0.",
 		TranslatedNote:  "Sebagian teks bahasa Indonesia ini diterjemahkan dari artikel bahasa Inggris.",

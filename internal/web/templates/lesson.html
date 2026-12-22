@@ -5,7 +5,11 @@
 {{if .Data.Explain}}<p class="notice">{{.LessonUnchecked}}</p>
 <section class="explain">{{range .Data.Explain}}<p>{{.}}</p>{{end}}</section>
 <p class="credit">{{.AdaptedFrom}} {{range $i, $c := .Data.Credits}}{{if $i}}; {{end}}<a href="{{$c.URL}}">{{$c.Name}}</a> ({{$c.Version}}, {{$c.Licence}}){{end}}. {{.AdaptedNote}}{{if .Data.Translated}} {{.TranslatedNote}}{{end}}</p>
+{{else if .Data.Drills}}<p>{{.DrillAbout}}</p>
 {{else}}<p class="notice">{{.Rewriting}}</p>{{end}}
+{{range .Data.Drills}}<section class="drill"><h2>{{if eq .Kind "new"}}{{$t.NewLetters}}{{else if eq .Kind "apart"}}{{$t.JoinLetters}}{{else}}{{$t.ReadAloud}}{{end}}</h2>
+<ol class="drill-row" dir="rtl">{{range .Lines}}{{range .}}<li><span class="drill-ar" lang="ar">{{.Text}}</span>{{with .Apart}}<span class="drill-apart" lang="ar">{{.}}</span>{{end}}<span class="drill-say" dir="ltr">{{index .Say $t.Lang}}</span>{{with .Name}}<span class="drill-name" dir="ltr">{{index . $t.Lang}}</span>{{end}}</li>{{end}}{{end}}</ol></section>
+{{end}}
 {{with .Data.Signs}}<h2>{{$t.Signs}}</h2><p>{{$t.SignsAbout}} <a href="{{$t.Prefix}}/waqf">{{$t.Signs}} →</a></p>
 {{range .}}<section class="sign"><h3>{{.Name}} <small class="font-normal text-soft">{{.Count}} {{$t.Times}} · {{.Code}}</small></h3>
 {{.Big}}

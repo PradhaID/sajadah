@@ -104,6 +104,13 @@ func run(in, out string) error {
 	if err := quran.CreditLessons(lessons, src.List); err != nil {
 		return err
 	}
+	table, err := os.ReadFile(filepath.Join(in, "hijaiyah.json"))
+	if err != nil {
+		return err
+	}
+	if err := quran.FillDrills(lessons, table); err != nil {
+		return err
+	}
 	if plain, err = quran.Encode(lessons); err != nil {
 		return err
 	}

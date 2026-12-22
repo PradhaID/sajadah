@@ -268,3 +268,14 @@ html:not([data-tajweed="off"]) .mushaf use[class] { fill: var(--rule); }
   @property --drawer-backdrop { syntax: "<number>"; inherits: true; initial-value: 0; }
   @keyframes fade-drawer-backdrop { 0% { --drawer-backdrop: 1 } 100% { --drawer-backdrop: 0 } }
 }
+/* Iqra 1 reading drills: big letters in the Madina font, read from right to left, with the reading under each. */
+.drill { margin-block: 1.5rem; }
+.drill h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; }
+.drill-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; list-style: none; padding: 0; }
+.drill-row li { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.75rem 0.5rem; border-radius: 1rem; background: var(--color-raised); }
+.drill-ar { font-family: Madina, serif; font-size: 2.75rem; line-height: 1.9; color: var(--color-ink); }
+.drill-apart { font-family: Madina, serif; font-size: 1.5rem; line-height: 1.8; color: var(--color-soft); word-spacing: 0.5em; order: -1; }
+.drill-say { font-size: 0.95rem; font-weight: 600; color: var(--color-brand); }
+.drill-name { font-size: 0.8rem; color: var(--color-soft); }
+.iconlink { display: inline-flex; align-items: center; gap: 0.375rem; }
+.iconlink .icon { width: 1.1em; height: 1.1em; }

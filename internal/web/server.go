@@ -61,6 +61,13 @@ func New(release *quran.Release) (*Server, error) {
 	for weight, file := range release.Pages {
 		s.shapes[weight] = makeShapes(file.Outlines)
 	}
+	// The Madina font (DigitalKhatt, SIL OFL 1.1, the same file as content/sources/fonts/madina.woff2) sets single
+	// letters in reading drills. Quran text is never set in a font: it is drawn from pre-shaped glyphs.
+	font, err := files.ReadFile("static/madina.woff2")
+	if err != nil {
+		return nil, err
+	}
+	s.assets["madina.woff2"] = asset{"font/woff2", font, "/static/" + quran.Hash(font)[:12] + "/madina.woff2"}
 	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml", "logo.png": "image/png"} {
 		data, err := files.ReadFile("static/" + name)
 		if err != nil {
@@ -68,10 +75,10 @@ func New(release *quran.Release) (*Server, error) {
 		}
 		if name == "app.css" {
 			data = append(data, s.ruleColours()...)
+			data = fmt.Appendf(data, "@font-face{font-family:Madina;src:url(%s) format(\"woff2\");font-display:swap}\n", s.assets["madina.woff2"].url)
 		}
 		s.assets[name] = asset{kind, data, "/static/" + quran.Hash(data)[:12] + "/" + name}
 	}
-	var err error
 	s.pages, err = template.New("").Funcs(template.FuncMap{
 		"asset": func(name string) string { return s.assets[name].url },
 		"plus":  func(a, b int) int { return a + b },
@@ -159,7 +166,7 @@ func New(release *quran.Release) (*Server, error) {
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
-	h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+	h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	s.mux.ServeHTTP(w, r)

@@ -26,12 +26,7 @@
 {{if .Data.Previous}}<a id="previous" class="button round sm:w-auto sm:px-4" href="{{.Data.Previous}}" rel="prev"><span class="label">{{.Previous}}</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>{{else}}<a id="previous" class="button round sm:w-auto sm:px-4" aria-disabled="true"><span class="label">{{.Previous}}</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>{{end}}
 </nav>
 {{template "settings" .}}
-<dialog class="drawer" id="notes-drawer" aria-labelledby="notes-title"><div class="drawer-scroller"><nav class="drawer-sheet" aria-labelledby="notes-title">
-<div class="flex items-center justify-between gap-2"><h2 id="notes-title" class="text-lg font-semibold">{{.Notes}}</h2><button type="button" id="notes-close" class="button round close-x" aria-label="{{.Close}}" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<p id="notes-empty" class="text-sm text-soft" hidden>{{.NoNotes}}</p>
-<ol id="notes-list" class="notes-list"></ol>
-<p class="mt-auto pt-4"><a class="button" href="{{.Prefix}}/notes">{{.AllNotes}}</a></p>
-</nav></div></dialog>
+{{template "notes" .}}
 <dialog id="word" class="sheet word-info" aria-labelledby="word-title" closedby="any"><div class="word-body">
 <form method="dialog"><button class="button round close close-x" aria-label="{{.Close}}" value="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
 <h2 id="word-title" class="pe-12 text-lg font-semibold tabular-nums"></h2>

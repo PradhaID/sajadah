@@ -74,10 +74,12 @@ function home(main) {
     list.hidden = false;
 }
 function notesDrawer(prefix) {
-    const found = byId("notes-drawer"), open = byId("notes-open");
-    if (!found || !open)
+    const found = byId("notes-drawer");
+    const openers = [...document.querySelectorAll("#notes-open, [data-notes]")];
+    if (!found || !openers.length)
         return;
     const drawer = found;
+    const open = { setAttribute: (k, v) => openers.forEach((o) => o.setAttribute(k, v)) };
     const scroller = drawer.querySelector(".drawer-scroller"), sheet = drawer.querySelector(".drawer-sheet");
     const list = byId("notes-list"), empty = byId("notes-empty");
     const order = (k) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
@@ -116,7 +118,10 @@ function notesDrawer(prefix) {
         if (r === 1)
             open.setAttribute("aria-expanded", "true");
     }, { root: drawer, threshold: [seen, 1] }).observe(sheet);
-    open.addEventListener("click", show);
+    openers.forEach((o) => o.addEventListener("click", (e) => {
+        e.preventDefault();
+        show();
+    }));
     byId("notes-close").addEventListener("click", hide);
     drawer.addEventListener("click", (e) => !sheet.contains(e.target) && hide());
     drawer.addEventListener("cancel", (e) => {
@@ -130,7 +135,6 @@ function notesDrawer(prefix) {
     }
 }
 function reader(book) {
-    notesDrawer(book.dataset.prefix ?? "");
     const data = book.dataset, last = Number(data.last);
     const track = book.querySelector(".track");
     const own = track.querySelector(".slide");
@@ -769,6 +773,7 @@ if (kept && keep && !lesson) {
 }
 setSize(0);
 dialogs();
+notesDrawer(document.documentElement.lang === "id" ? "/id" : "");
 const book = byId("book"), main = byId("main");
 if (book)
     reader(book);
