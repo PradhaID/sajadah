@@ -5,6 +5,8 @@ import android.icu.util.Calendar
 import android.icu.util.IslamicCalendar
 import android.icu.util.TimeZone
 import android.icu.util.ULocale
+import android.content.Intent
+import android.net.Uri
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -35,6 +37,23 @@ class MainActivity : FlutterActivity() {
                 day.add(Calendar.DAY_OF_MONTH, 1)
             }
             result.success(mapOf("days" to days, "labels" to labels, "title" to heads.joinToString(" – ")))
+        }
+        // Opens our own web pages (privacy, terms) in the phone's browser, and gives the app's version for About.
+        MethodChannel(engine.dartExecutor.binaryMessenger, "sajadah/system").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "open" -> {
+                    val url = call.argument<String>("url")!!
+                    if (!url.startsWith("https://quran.pradha.id/")) return@setMethodCallHandler result.error("url", "not our site", null)
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        result.success(true)
+                    } catch (e: Exception) {
+                        result.success(false)
+                    }
+                }
+                "version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName)
+                else -> result.notImplemented()
+            }
         }
     }
 }

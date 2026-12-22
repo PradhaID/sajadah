@@ -42,7 +42,8 @@
   .topbar-in { @apply mx-auto flex max-w-5xl items-center gap-2 rounded-2xl bg-brand-deep py-2 ps-3 pe-2 text-white; box-shadow: var(--shadow-page); }
   .brand { @apply flex min-h-11 flex-1 items-center gap-2 font-semibold no-underline hover:no-underline; }
   .brand img { @apply size-7 rounded-lg; }
-  .toplinks { @apply hidden items-center gap-1 text-sm md:flex; }
+  .toplinks { @apply flex items-center gap-1 text-sm; }
+  .menu-open { @apply px-2 lg:hidden!; }
   .toplinks a { @apply rounded-lg px-3 py-2 text-white/85 no-underline hover:bg-white/10 hover:text-white hover:no-underline; }
   .chip { @apply inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-sm text-white no-underline transition-[background-color,scale] hover:bg-white/10 hover:no-underline active:scale-[0.96]; }
   .label { @apply max-sm:sr-only; }
@@ -205,8 +206,19 @@
   .cards .number { @apply grid size-9 flex-none place-items-center bg-raised text-sm font-medium text-brand tabular-nums; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
   .cards [lang="ar"] { @apply text-lg text-brand; }
   .menu { @apply mx-auto flex max-w-5xl flex-wrap gap-x-5 border-t border-line px-4 py-4 text-sm text-soft; }
+  /* Main pages: a sidebar beside the content on wide screens, the menu drawer on narrow ones. */
+  .shell { @apply mx-auto lg:grid lg:w-[min(64rem,calc(100%-1.5rem))] lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-2; }
+  .shell > main { @apply w-full; }
+  .sidebar { @apply hidden px-3 pt-4 target:block lg:sticky lg:top-24 lg:block lg:self-start lg:px-0 lg:pt-6; }
+  :is(.sidebar, .sidelinks) ul { @apply grid gap-1; }
+  :is(.sidebar, .sidelinks) a { @apply flex min-h-11 items-center gap-3 rounded-xl px-3 text-soft no-underline hover:bg-raised hover:text-ink hover:no-underline; }
+  :is(.sidebar, .sidelinks) a[aria-current="page"] { @apply bg-chosen font-semibold text-ink; box-shadow: inset 3px 0 0 var(--color-brand); }
+  :is(.sidebar, .sidelinks) .icon { @apply size-5 shrink-0; }
+  .drawer-more { @apply mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm text-soft; }
+  .drawer-more a { @apply underline; }
+  .copyright { @apply mx-auto max-w-5xl px-4 pb-6 text-xs text-soft; }
   .menu a { @apply inline-flex min-h-11 items-center underline; }
-  .prose-page { @apply max-w-2xl; }
+  .prose-page :is(p, li) { @apply max-w-prose; } /* the page is as wide as the header; long lines stay readable */
   .prose-page :is(p, li) a { @apply underline; }
   .prose-page .legend { @apply flex items-center gap-2; }
   .dot { background: var(--rule); @apply size-4 flex-none rounded-full; }
@@ -219,7 +231,7 @@
   .month { @apply mt-3 w-full table-fixed border-collapse text-center; }
   .month th { @apply py-1 text-xs font-normal text-soft; }
   .month td { @apply p-0.5; }
-  .month button { @apply relative flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-lg leading-tight hover:bg-raised; }
+  .month button { @apply relative flex aspect-square w-full sm:aspect-[3/2] lg:aspect-[2/1] cursor-pointer flex-col items-center justify-center rounded-lg leading-tight hover:bg-raised; }
   .month button small { @apply text-[0.7em] text-soft; }
   .month button[aria-current="date"] { @apply bg-chosen font-semibold; }
   .month button.noted::after { content: ""; @apply absolute bottom-1 size-1.5 rounded-full bg-brand; }
@@ -281,3 +293,4 @@ html:not([data-tajweed="off"]) .mushaf use[class] { fill: var(--rule); }
 .iconlink .icon { width: 1.25rem; height: 1.25rem; }
 /* Hijri day numbers in Arabic digits, which read smaller than Latin ones at the same size. */
 small.hijri { font-size: 0.95rem; line-height: 1.2; }
+@media (forced-colors: active) { :is(.sidebar, .sidelinks) a[aria-current="page"] { border-inline-start: 3px solid CanvasText; } }

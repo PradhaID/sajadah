@@ -15,7 +15,7 @@ type Words struct {
 	Learn, LearnTitle, LearnAbout, Lesson, Rewriting                        string
 	LessonUnchecked, AdaptedFrom, AdaptedNote, TranslatedNote               string
 	DrillAbout, NewLetters, ReadAloud, JoinLetters                          string
-	ExamplesFrom, About, HowTo, Contact, Terms                              string
+	ExamplesFrom, About, HowTo, Contact, Terms, Privacy                     string
 	Guide, GuideAbout, GuideNote, Marked, InLines, SameColour               string
 	ColourLight, ColourDark, InLessons, AllRules                            string
 	Signs, SignsAbout, SignsNote, Times                                     string
@@ -60,7 +60,7 @@ var languages = map[string]*Words{
 		AdaptedNote:     "Shortened and reworded; the articles' Arabic examples are not used. This explanation is under the same licence, CC BY-SA 4.0.",
 		TranslatedNote:  "Part of this English text is translated from the Indonesian article.",
 		ExamplesFrom:    "Examples from the Quran. Only the letters of this rule are coloured.",
-		About:           "About", HowTo: "How to Use", Contact: "Contact", Terms: "Terms & Conditions", NextLesson: "Next lesson", PreviousLesson: "Previous lesson", Menu: "More pages",
+		About:           "About", HowTo: "How to Use", Contact: "Contact", Privacy: "Privacy", Terms: "Terms & Conditions", NextLesson: "Next lesson", PreviousLesson: "Previous lesson", Menu: "More pages",
 		Rules: map[string]string{
 			"ghunnah": "Ghunnah", "hamzat_wasl": "Hamzat wasl", "idghaam_ghunnah": "Idgham with ghunnah", "idghaam_mutajanisayn": "Idgham mutajanisayn",
 			"idghaam_mutaqaribayn": "Idgham mutaqaribayn", "idghaam_no_ghunnah": "Idgham without ghunnah", "idghaam_shafawi": "Idgham shafawi",
@@ -101,7 +101,7 @@ var languages = map[string]*Words{
 		AdaptedNote:     "Diringkas dan diubah kata-katanya; contoh berbahasa Arab dari artikel tidak dipakai. Penjelasan ini memakai lisensi yang sama, CC BY-SA 4.0.",
 		TranslatedNote:  "Sebagian teks bahasa Indonesia ini diterjemahkan dari artikel bahasa Inggris.",
 		ExamplesFrom:    "Contoh dari Al-Quran. Hanya huruf yang terkena hukum ini yang diberi warna.",
-		About:           "Tentang", HowTo: "Cara Menggunakan", Contact: "Kontak", Terms: "Syarat & Ketentuan", NextLesson: "Pelajaran berikutnya", PreviousLesson: "Pelajaran sebelumnya", Menu: "Halaman lain",
+		About:           "Tentang", HowTo: "Cara Menggunakan", Contact: "Kontak", Privacy: "Privasi", Terms: "Syarat & Ketentuan", NextLesson: "Pelajaran berikutnya", PreviousLesson: "Pelajaran sebelumnya", Menu: "Halaman lain",
 		Rules: map[string]string{
 			"ghunnah": "Ghunnah", "hamzat_wasl": "Hamzah washal", "idghaam_ghunnah": "Idgham bighunnah", "idghaam_mutajanisayn": "Idgham mutajanisain",
 			"idghaam_mutaqaribayn": "Idgham mutaqaribain", "idghaam_no_ghunnah": "Idgham bilaghunnah", "idghaam_shafawi": "Idgham syafawi (mimi)",

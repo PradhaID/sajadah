@@ -78,18 +78,60 @@ function home(main: HTMLElement) {
   list.hidden = false;
 }
 
-// The notes drawer slides in from the left over the reader; it is a modal dialog whose open and closed states are two
-// scroll-snap stops, so a swipe closes it natively. Notes are read fresh each time it opens.
-function notesDrawer(prefix: string) {
-  const found = byId<HTMLDialogElement>("notes-drawer");
-  const openers = [...document.querySelectorAll<HTMLElement>("#notes-open, [data-notes]")];
-  if (!found || !openers.length) return;
-  const drawer = found;
-  const open = { setAttribute: (k: string, v: string) => openers.forEach((o) => o.setAttribute(k, v)) };
+// A drawer slides in from the left over the page; it is a modal dialog whose open and closed states are two scroll-snap
+// stops, so a swipe closes it natively. `before` runs each time it opens.
+function slideDrawer(drawer: HTMLDialogElement, openers: HTMLElement[], close: HTMLElement, before = () => {}) {
   const scroller = drawer.querySelector<HTMLElement>(".drawer-scroller")!, sheet = drawer.querySelector<HTMLElement>(".drawer-sheet")!;
+  const expanded = (v: string) => openers.forEach((o) => o.setAttribute("aria-expanded", v));
+  async function show() {
+    before();
+    drawer.showModal();
+    if (!CSS.supports("scroll-initial-target", "nearest")) {
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+    scroller.scrollTo({ left: 0, behavior: "auto" });
+  }
+  const hide = () => scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
+  const seen = 1 / innerWidth;
+  new IntersectionObserver(
+    (entries) => {
+      const r = entries.at(-1)!.intersectionRatio;
+      if (r < seen && drawer.open) {
+        drawer.close();
+        expanded("false");
+      }
+      if (r === 1) expanded("true");
+    },
+    { root: drawer, threshold: [seen, 1] },
+  ).observe(sheet);
+  openers.forEach((o) =>
+    o.addEventListener("click", (e) => {
+      e.preventDefault();
+      show();
+    }),
+  );
+  close.addEventListener("click", hide);
+  drawer.addEventListener("click", (e) => !sheet.contains(e.target as Node) && hide());
+  drawer.addEventListener("cancel", (e) => {
+    if (e.cancelable) {
+      e.preventDefault();
+      hide();
+    }
+  });
+  if (!CSS.supports("animation-timeline: scroll()")) {
+    scroller.addEventListener("scroll", () => drawer.style.setProperty("--drawer-backdrop", String(1 - scroller.scrollLeft / sheet.offsetWidth)));
+  }
+}
+
+// The notes drawer lists every note; notes are read fresh each time it opens.
+function notesDrawer(prefix: string) {
+  const drawer = byId<HTMLDialogElement>("notes-drawer");
+  const openers = [...document.querySelectorAll<HTMLElement>("#notes-open, [data-notes]")];
+  if (!drawer || !openers.length) return;
   const list = byId("notes-list")!, empty = byId("notes-empty")!;
   const order = (k: string) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
-  function fill() {
+  slideDrawer(drawer, openers, byId("notes-close")!, () => {
     const notes = Object.entries(read("quran_notes", isRecord) ?? {})
       .filter((e): e is [string, string] => ayahKey.test(e[0]) && typeof e[1] === "string" && e[1] !== "")
       .sort((a, b) => order(a[0]) - order(b[0]));
@@ -105,46 +147,14 @@ function notesDrawer(prefix: string) {
       }),
     );
     empty.hidden = notes.length > 0;
-  }
-  async function show() {
-    fill();
-    drawer.showModal();
-    if (!CSS.supports("scroll-initial-target", "nearest")) {
-      scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    }
-    scroller.scrollTo({ left: 0, behavior: "auto" });
-  }
-  const hide = () => scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
-  const seen = 1 / innerWidth;
-  new IntersectionObserver(
-    (entries) => {
-      const r = entries.at(-1)!.intersectionRatio;
-      if (r < seen && drawer.open) {
-        drawer.close();
-        open.setAttribute("aria-expanded", "false");
-      }
-      if (r === 1) open.setAttribute("aria-expanded", "true");
-    },
-    { root: drawer, threshold: [seen, 1] },
-  ).observe(sheet);
-  openers.forEach((o) =>
-    o.addEventListener("click", (e) => {
-      e.preventDefault();
-      show();
-    }),
-  );
-  byId("notes-close")!.addEventListener("click", hide);
-  drawer.addEventListener("click", (e) => !sheet.contains(e.target as Node) && hide());
-  drawer.addEventListener("cancel", (e) => {
-    if (e.cancelable) {
-      e.preventDefault();
-      hide();
-    }
   });
-  if (!CSS.supports("animation-timeline: scroll()")) {
-    scroller.addEventListener("scroll", () => drawer.style.setProperty("--drawer-backdrop", String(1 - scroller.scrollLeft / sheet.offsetWidth)));
-  }
+}
+
+// The menu drawer holds the main pages on narrow screens, where the sidebar is hidden.
+function menuDrawer() {
+  const drawer = byId<HTMLDialogElement>("menu-drawer");
+  const openers = [...document.querySelectorAll<HTMLElement>("[data-menu]")];
+  if (drawer && openers.length) slideDrawer(drawer, openers, byId("menu-close")!);
 }
 
 function reader(book: HTMLElement) {
@@ -757,6 +767,7 @@ if (kept && keep && !lesson) {
 setSize(0);
 dialogs();
 notesDrawer(document.documentElement.lang === "id" ? "/id" : "");
+menuDrawer();
 const book = byId("book"), main = byId("main");
 if (book) reader(book);
 else if (main?.dataset.calendar !== undefined) calendar(main!);

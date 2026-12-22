@@ -16,6 +16,7 @@ import 'ui/calendar.dart';
 import 'ui/contents.dart';
 import 'ui/guide.dart';
 import 'ui/learn.dart';
+import 'ui/about.dart';
 import 'ui/page_painter.dart';
 import 'ui/palette.dart';
 import 'ui/settings.dart';
@@ -522,6 +523,11 @@ class _ReaderState extends State<Reader> {
           leading: const Icon(Icons.draw),
           title: Text(t.writing),
           onTap: () => push(() => TracingPage(user: widget.user)),
+        ),
+        ListTile(
+          leading: const Icon(Icons.info_outline),
+          title: Text(t.about),
+          onTap: () => push(() => const AboutPage()),
         ),
       ],
     );

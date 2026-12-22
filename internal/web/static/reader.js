@@ -73,33 +73,11 @@ function home(main) {
     }
     list.hidden = false;
 }
-function notesDrawer(prefix) {
-    const found = byId("notes-drawer");
-    const openers = [...document.querySelectorAll("#notes-open, [data-notes]")];
-    if (!found || !openers.length)
-        return;
-    const drawer = found;
-    const open = { setAttribute: (k, v) => openers.forEach((o) => o.setAttribute(k, v)) };
+function slideDrawer(drawer, openers, close, before = () => { }) {
     const scroller = drawer.querySelector(".drawer-scroller"), sheet = drawer.querySelector(".drawer-sheet");
-    const list = byId("notes-list"), empty = byId("notes-empty");
-    const order = (k) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
-    function fill() {
-        const notes = Object.entries(read("quran_notes", isRecord) ?? {})
-            .filter((e) => ayahKey.test(e[0]) && typeof e[1] === "string" && e[1] !== "")
-            .sort((a, b) => order(a[0]) - order(b[0]));
-        list.replaceChildren(...notes.map(([key, text]) => {
-            const item = document.createElement("li"), link = document.createElement("a"), b = document.createElement("b"), p = document.createElement("span");
-            link.href = `${prefix}/${key}`;
-            b.textContent = key;
-            p.textContent = text;
-            link.append(b, p);
-            item.append(link);
-            return item;
-        }));
-        empty.hidden = notes.length > 0;
-    }
+    const expanded = (v) => openers.forEach((o) => o.setAttribute("aria-expanded", v));
     async function show() {
-        fill();
+        before();
         drawer.showModal();
         if (!CSS.supports("scroll-initial-target", "nearest")) {
             scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
@@ -113,16 +91,16 @@ function notesDrawer(prefix) {
         const r = entries.at(-1).intersectionRatio;
         if (r < seen && drawer.open) {
             drawer.close();
-            open.setAttribute("aria-expanded", "false");
+            expanded("false");
         }
         if (r === 1)
-            open.setAttribute("aria-expanded", "true");
+            expanded("true");
     }, { root: drawer, threshold: [seen, 1] }).observe(sheet);
     openers.forEach((o) => o.addEventListener("click", (e) => {
         e.preventDefault();
         show();
     }));
-    byId("notes-close").addEventListener("click", hide);
+    close.addEventListener("click", hide);
     drawer.addEventListener("click", (e) => !sheet.contains(e.target) && hide());
     drawer.addEventListener("cancel", (e) => {
         if (e.cancelable) {
@@ -133,6 +111,35 @@ function notesDrawer(prefix) {
     if (!CSS.supports("animation-timeline: scroll()")) {
         scroller.addEventListener("scroll", () => drawer.style.setProperty("--drawer-backdrop", String(1 - scroller.scrollLeft / sheet.offsetWidth)));
     }
+}
+function notesDrawer(prefix) {
+    const drawer = byId("notes-drawer");
+    const openers = [...document.querySelectorAll("#notes-open, [data-notes]")];
+    if (!drawer || !openers.length)
+        return;
+    const list = byId("notes-list"), empty = byId("notes-empty");
+    const order = (k) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
+    slideDrawer(drawer, openers, byId("notes-close"), () => {
+        const notes = Object.entries(read("quran_notes", isRecord) ?? {})
+            .filter((e) => ayahKey.test(e[0]) && typeof e[1] === "string" && e[1] !== "")
+            .sort((a, b) => order(a[0]) - order(b[0]));
+        list.replaceChildren(...notes.map(([key, text]) => {
+            const item = document.createElement("li"), link = document.createElement("a"), b = document.createElement("b"), p = document.createElement("span");
+            link.href = `${prefix}/${key}`;
+            b.textContent = key;
+            p.textContent = text;
+            link.append(b, p);
+            item.append(link);
+            return item;
+        }));
+        empty.hidden = notes.length > 0;
+    });
+}
+function menuDrawer() {
+    const drawer = byId("menu-drawer");
+    const openers = [...document.querySelectorAll("[data-menu]")];
+    if (drawer && openers.length)
+        slideDrawer(drawer, openers, byId("menu-close"));
 }
 function reader(book) {
     const data = book.dataset, last = Number(data.last);
@@ -776,6 +783,7 @@ if (kept && keep && !lesson) {
 setSize(0);
 dialogs();
 notesDrawer(document.documentElement.lang === "id" ? "/id" : "");
+menuDrawer();
 const book = byId("book"), main = byId("main");
 if (book)
     reader(book);

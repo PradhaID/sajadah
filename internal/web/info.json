@@ -5,8 +5,8 @@
    "intro": "Last updated: 22 December 2026",
    "sections": [
     {
-     "title": "Using this website",
-     "text": "Quran Digital is a free website, without ads, for reading the Quran and learning tajweed. By using it, you accept these terms."
+     "title": "Using this website and app",
+     "text": "Quran Digital is a free website, and Sajadah a free Android app, without ads, for reading the Quran and learning tajweed. By using either, you accept these terms."
     },
     {
      "title": "Accuracy",
@@ -26,14 +26,7 @@
     },
     {
      "title": "Your data",
-     "text": "You do not need an account.",
-     "items": [
-      "Your notes, last-read page and text size are stored only in your browser. They are not sent to us.",
-      "Your other settings (letter weight, translation, tajweed colours and appearance) are stored in cookies. Your browser sends these cookies to our server so that pages open the way you chose. They do not identify you.",
-      "We do not use advertising or tracking cookies.",
-      "Clearing your browser data deletes your notes and settings. We cannot restore them.",
-      "Like most websites, our server or hosting provider may record technical data such as IP addresses, to keep the site working and safe."
-     ]
+     "text": "You do not need an account. Your notes and settings stay in your browser or on your phone and are not sent to us. The Privacy Policy explains this in full."
     },
     {
      "title": "Fair use",
@@ -41,7 +34,7 @@
     },
     {
      "title": "No guarantee",
-     "text": "The website is provided as it is. We cannot promise that it will always be available or free of mistakes. As far as the law allows, we are not responsible for loss caused by using it."
+     "text": "The website and app are provided as it is. We cannot promise that they will always be available or free of mistakes. As far as the law allows, we are not responsible for loss caused by using them."
     },
     {
      "title": "Other websites",
@@ -80,6 +73,10 @@
     {
      "title": "Two languages",
      "text": "Every page is available in English and Indonesian."
+    },
+    {
+     "title": "The Android app",
+     "text": "Sajadah, the app for Android, has the same pages, colours, translations and lessons. After the first download it works without internet."
     }
    ]
   },
@@ -125,6 +122,56 @@
    "title": "Contact",
    "intro": "Get in touch with us for questions, complaints, or suggestions.",
    "sections": []
+  },
+  "privacy": {
+   "title": "Privacy Policy",
+   "intro": "Last updated: 22 December 2026. This policy covers the Quran Digital website (quran.pradha.id) and the Sajadah app for Android. Both are free, have no ads and need no account.",
+   "sections": [
+    {
+     "title": "What we collect",
+     "text": "We do not collect personal information. There are no accounts, no advertising, no analytics and no tracking."
+    },
+    {
+     "title": "On the website",
+     "text": "What you save stays with you:",
+     "items": [
+      "Your notes, calendar notes, last-read page and text size are stored only in your browser. They are not sent to us.",
+      "Your other settings (letter weight, translation, tajweed colours and appearance) are stored in cookies. Your browser sends them to our server so that pages open the way you chose. They do not identify you.",
+      "Clearing your browser data deletes your notes and settings. We cannot restore them."
+     ]
+    },
+    {
+     "title": "In the app",
+     "text": "What you save stays on your phone:",
+     "items": [
+      "Your notes, bookmarks, calendar notes, last-read page and settings are stored only on your device. They are not sent to us.",
+      "The app connects to quran.pradha.id only to download the Quran pages, translations and lessons, and to check for updates to them. It sends nothing about you or what you read.",
+      "The app asks for no permissions other than internet access. It does not use your location, contacts, camera, microphone or files.",
+      "If Android backup is turned on for your Google account, Android may include the app's data in that backup. This is controlled by your phone settings and Google, not by us.",
+      "Uninstalling the app, or clearing its storage, deletes all your data from the device."
+     ]
+    },
+    {
+     "title": "Server records",
+     "text": "Like most websites, our server and hosting provider may record technical data, such as IP addresses, the time and the page or file requested, to keep the service working and safe. We do not use these records to identify you, and we do not sell or share them except where the law requires."
+    },
+    {
+     "title": "Children",
+     "text": "The app includes letter-writing practice for children. It collects no information from anyone, children included."
+    },
+    {
+     "title": "Other websites",
+     "text": "Links to other websites, such as the sources of our texts, open in your browser. Their own privacy policies apply there."
+    },
+    {
+     "title": "Changes",
+     "text": "We may update this policy. The date at the top shows the latest version."
+    },
+    {
+     "title": "Contact",
+     "text": "Questions about privacy: email quran@pradha.id or WhatsApp +62 877-7891-0011."
+    }
+   ]
   }
  },
  "id": {
@@ -133,8 +180,8 @@
    "intro": "Terakhir diperbarui: 22 Desember 2026",
    "sections": [
     {
-     "title": "Penggunaan situs",
-     "text": "Al-Quran Digital adalah situs gratis tanpa iklan untuk membaca Al-Quran dan belajar tajwid. Dengan menggunakannya, Anda menerima ketentuan ini."
+     "title": "Penggunaan situs dan aplikasi",
+     "text": "Al-Quran Digital adalah situs gratis, dan Sajadah aplikasi Android gratis, tanpa iklan untuk membaca Al-Quran dan belajar tajwid. Dengan menggunakan salah satunya, Anda menerima ketentuan ini."
     },
     {
      "title": "Ketepatan",
@@ -154,14 +201,7 @@
     },
     {
      "title": "Data Anda",
-     "text": "Anda tidak perlu membuat akun.",
-     "items": [
-      "Catatan, halaman terakhir dibaca, dan ukuran teks hanya disimpan di browser Anda. Semuanya tidak dikirim kepada kami.",
-      "Pengaturan lain (ketebalan huruf, terjemahan, warna tajwid, dan tampilan) disimpan dalam cookie. Browser Anda mengirim cookie ini ke server kami agar halaman terbuka sesuai pilihan Anda. Cookie ini tidak mengungkap identitas Anda.",
-      "Kami tidak menggunakan cookie iklan atau pelacakan.",
-      "Menghapus data browser juga menghapus catatan dan pengaturan Anda. Kami tidak dapat memulihkannya.",
-      "Seperti kebanyakan situs, server kami atau penyedia hosting dapat mencatat data teknis seperti alamat IP, untuk menjaga situs tetap berjalan dan aman."
-     ]
+     "text": "Anda tidak perlu membuat akun. Catatan dan pengaturan Anda tetap di browser atau ponsel Anda dan tidak dikirim kepada kami. Kebijakan Privasi menjelaskannya secara lengkap."
     },
     {
      "title": "Penggunaan yang wajar",
@@ -169,7 +209,7 @@
     },
     {
      "title": "Tanpa jaminan",
-     "text": "Situs ini disediakan apa adanya. Kami tidak dapat menjanjikan situs selalu tersedia atau bebas dari kesalahan. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian akibat penggunaannya."
+     "text": "Situs dan aplikasi ini disediakan apa adanya. Kami tidak dapat menjanjikan keduanya selalu tersedia atau bebas dari kesalahan. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian akibat penggunaannya."
     },
     {
      "title": "Situs lain",
@@ -208,6 +248,10 @@
     {
      "title": "Dua bahasa",
      "text": "Semua halaman tersedia dalam bahasa Indonesia dan Inggris."
+    },
+    {
+     "title": "Aplikasi Android",
+     "text": "Sajadah, aplikasi untuk Android, memiliki halaman, warna, terjemahan, dan pelajaran yang sama. Setelah unduhan pertama, aplikasi bisa digunakan tanpa internet."
     }
    ]
   },
@@ -253,6 +297,56 @@
    "title": "Kontak",
    "intro": "Hubungi kami untuk pertanyaan, keluhan, atau saran.",
    "sections": []
+  },
+  "privacy": {
+   "title": "Kebijakan Privasi",
+   "intro": "Terakhir diperbarui: 22 Desember 2026. Kebijakan ini berlaku untuk situs Al-Quran Digital (quran.pradha.id) dan aplikasi Sajadah untuk Android. Keduanya gratis, tanpa iklan, dan tidak memerlukan akun.",
+   "sections": [
+    {
+     "title": "Data yang kami kumpulkan",
+     "text": "Kami tidak mengumpulkan informasi pribadi. Tidak ada akun, iklan, analitik, maupun pelacakan."
+    },
+    {
+     "title": "Di situs",
+     "text": "Yang Anda simpan tetap ada pada Anda:",
+     "items": [
+      "Catatan, catatan kalender, halaman terakhir dibaca, dan ukuran teks hanya disimpan di browser Anda. Semuanya tidak dikirim kepada kami.",
+      "Pengaturan lain (ketebalan huruf, terjemahan, warna tajwid, dan tampilan) disimpan dalam cookie. Browser Anda mengirimnya ke server kami agar halaman terbuka sesuai pilihan Anda. Cookie ini tidak mengungkap identitas Anda.",
+      "Menghapus data browser juga menghapus catatan dan pengaturan Anda. Kami tidak dapat memulihkannya."
+     ]
+    },
+    {
+     "title": "Di aplikasi",
+     "text": "Yang Anda simpan tetap ada di ponsel Anda:",
+     "items": [
+      "Catatan, penanda, catatan kalender, halaman terakhir dibaca, dan pengaturan hanya disimpan di perangkat Anda. Semuanya tidak dikirim kepada kami.",
+      "Aplikasi terhubung ke quran.pradha.id hanya untuk mengunduh halaman Al-Quran, terjemahan, dan pelajaran, serta memeriksa pembaruannya. Aplikasi tidak mengirim apa pun tentang Anda atau bacaan Anda.",
+      "Aplikasi tidak meminta izin selain akses internet. Aplikasi tidak menggunakan lokasi, kontak, kamera, mikrofon, atau file Anda.",
+      "Jika cadangan Android aktif untuk akun Google Anda, Android dapat menyertakan data aplikasi dalam cadangan tersebut. Hal ini diatur oleh pengaturan ponsel Anda dan Google, bukan oleh kami.",
+      "Menghapus aplikasi, atau menghapus penyimpanannya, menghapus semua data Anda dari perangkat."
+     ]
+    },
+    {
+     "title": "Catatan server",
+     "text": "Seperti kebanyakan situs, server kami dan penyedia hosting dapat mencatat data teknis, seperti alamat IP, waktu, dan halaman atau file yang diminta, untuk menjaga layanan tetap berjalan dan aman. Kami tidak menggunakan catatan ini untuk mengenali Anda, dan tidak menjual atau membagikannya kecuali jika diwajibkan hukum."
+    },
+    {
+     "title": "Anak-anak",
+     "text": "Aplikasi ini memiliki latihan menulis huruf untuk anak-anak. Aplikasi tidak mengumpulkan informasi dari siapa pun, termasuk anak-anak."
+    },
+    {
+     "title": "Situs lain",
+     "text": "Tautan ke situs lain, seperti sumber teks kami, dibuka di browser Anda. Kebijakan privasi situs tersebut berlaku di sana."
+    },
+    {
+     "title": "Perubahan",
+     "text": "Kami dapat memperbarui kebijakan ini. Tanggal di bagian atas menunjukkan versi terbaru."
+    },
+    {
+     "title": "Kontak",
+     "text": "Pertanyaan tentang privasi: email quran@pradha.id atau WhatsApp +62 877-7891-0011."
+    }
+   ]
   }
  }
 }

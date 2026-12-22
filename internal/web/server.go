@@ -273,6 +273,7 @@ type view struct {
 	Release            string
 	Image              string // the share image's address, from the site root
 	Choices            []choiceGroup
+	Section            string // the first part of the path, e.g. learning; home for /; marks the sidebar link
 }
 
 type ruleView struct {
@@ -298,6 +299,9 @@ func (s *Server) show(w http.ResponseWriter, r *http.Request, name string, t *Wo
 			}
 		}
 		v.Choices = append(v.Choices, g)
+	}
+	if v.Section, _, _ = strings.Cut(strings.TrimPrefix(path, "/"), "/"); v.Section == "" {
+		v.Section = "home"
 	}
 	v.Path, v.OtherPath = t.Prefix+path, t.OtherPrefix+path
 	if v.Path == "" {
@@ -528,7 +532,7 @@ func plain(name string) string {
 
 func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 	b := []byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
-	paths := []string{"", "/tajweed", "/waqf", "/calendar", "/learning", "/about", "/how-to", "/contact", "/terms"}
+	paths := []string{"", "/tajweed", "/waqf", "/calendar", "/learning", "/about", "/how-to", "/contact", "/terms", "/privacy"}
 	for _, rule := range s.release.Core.Rules {
 		paths = append(paths, "/tajweed/"+slugOf(rule))
 	}

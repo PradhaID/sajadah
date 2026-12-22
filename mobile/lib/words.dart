@@ -89,6 +89,19 @@ class Words {
   String times(int n) => id ? '$n kali' : '$n times';
   String examples(int n) => id ? '$n ayat' : '$n ayat';
   String get calendar => id ? 'Kalender' : 'Calendar';
+  String get about => id ? 'Tentang' : 'About';
+  String get aboutText => id
+      ? 'Sajadah adalah aplikasi gratis tanpa iklan untuk membaca Al-Quran dan belajar tajwid, dengan halaman, warna, terjemahan, dan pelajaran yang sama dengan situs quran.pradha.id. Setelah unduhan pertama, aplikasi bisa digunakan tanpa internet.'
+      : 'Sajadah is a free app without ads for reading the Quran and learning tajweed, with the same pages, colours, translations and lessons as the quran.pradha.id website. After the first download it works without internet.';
+  String get aboutData => id
+      ? 'Tidak ada akun, iklan, maupun pelacakan. Catatan dan pengaturan Anda hanya disimpan di ponsel ini.'
+      : 'No account, ads or tracking. Your notes and settings are stored only on this phone.';
+  String get privacy => id ? 'Kebijakan Privasi' : 'Privacy Policy';
+  String get terms => id ? 'Syarat & Ketentuan' : 'Terms & Conditions';
+  String get contact => id ? 'Kontak' : 'Contact';
+  String get opensBrowser => id ? 'Dibuka di browser' : 'Opens in your browser';
+  String get cannotOpen => id ? 'Tidak bisa membuka browser.' : 'Could not open the browser.';
+  String version(String v) => id ? 'Versi $v' : 'Version $v';
   String get hijriNote => id
       ? 'Tanggal Hijriah mengikuti kalender Umm al-Qura dan bisa berbeda satu hari dari tanggal yang diumumkan di Indonesia.'
       : 'Hijri dates follow the Umm al-Qura calendar and can differ by a day from the dates announced in Indonesia.';
