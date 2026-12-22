@@ -3,7 +3,6 @@
 <section class="hero"><h1>{{.Tagline}}</h1>
 <form action="{{.Prefix}}/go" class="flex gap-2"><input type="search" name="q" required aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"><button class="button primary">{{.Go}}</button></form>
 <p class="flex flex-wrap gap-2"><span id="continue" hidden><a class="button">{{.Continue}}: <span></span></a></span><a id="keep-learning" class="button" data-script hidden>{{.KeepLearning}}</a></p></section>
-<section id="notes" hidden><h2>{{.Notes}}</h2><ul></ul></section>
 <section aria-labelledby="surahs"><h2 id="surahs">{{.Surah}}</h2>
 <ol class="cards">{{$t := .}}{{range .Data.Surahs}}<li><a href="{{$t.Prefix}}/{{.Number}}"><span class="number">{{.Number}}</span><span class="min-w-0 flex-1"><b>{{.Latin}}</b><small>{{if eq $t.Lang "id"}}{{.Indonesian}}{{else}}{{.English}}{{end}} · {{.Ayat}} {{$t.Ayat}} · {{$t.Words.Page}} {{.Page}}</small></span><span lang="ar" dir="rtl">{{.Arabic}}</span></a></li>
 {{end}}</ol></section>
