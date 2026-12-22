@@ -6,6 +6,12 @@
 <section class="explain">{{range .Data.Explain}}<p>{{.}}</p>{{end}}</section>
 <p class="credit">{{.AdaptedFrom}} {{range $i, $c := .Data.Credits}}{{if $i}}; {{end}}<a href="{{$c.URL}}">{{$c.Name}}</a> ({{$c.Version}}, {{$c.Licence}}){{end}}. {{.AdaptedNote}}{{if .Data.Translated}} {{.TranslatedNote}}{{end}}</p>
 {{else}}<p class="notice">{{.Rewriting}}</p>{{end}}
+{{with .Data.Signs}}<h2>{{$t.Signs}}</h2><p>{{$t.SignsAbout}} <a href="{{$t.Prefix}}/waqf">{{$t.Signs}} →</a></p>
+{{range .}}<section class="sign"><h3>{{.Name}} <small class="font-normal text-soft">{{.Count}} {{$t.Times}} · {{.Code}}</small></h3>
+{{.Big}}
+{{range .Examples}}<figure class="example">{{.Drawing}}<figcaption><a href="{{$t.Prefix}}/{{.Ayah}}">{{$t.Surah}} {{.Ayah}}, {{$t.Words.Page}} {{.Page}}</a></figcaption></figure>
+{{end}}</section>
+{{end}}{{end}}
 {{if .Data.Groups}}<p>{{.ExamplesFrom}}</p>
 {{range .Data.Groups}}<section><h2 class="legend"><span class="r{{.Rule.Class}} dot"></span>{{.Rule.Name}}</h2>
 {{range .Examples}}<figure class="example">{{.Drawing}}<figcaption><a href="{{$t.Prefix}}/{{.Ayah}}">{{$t.Surah}} {{.Ayah}}, {{$t.Words.Page}} {{.Page}}</a></figcaption></figure>

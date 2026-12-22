@@ -118,7 +118,7 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 		number         int
 		next, previous *link
 	}
-	lessons, last := map[string]*entry{}, (*entry)(nil)
+	lessons, last, places := map[string]*entry{}, (*entry)(nil), s.signPlaces()
 	for _, level := range s.release.Lessons {
 		for n, l := range level.Lessons {
 			e := &entry{level: level, lesson: l, number: n + 1}
@@ -144,6 +144,7 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 			Explain        []string
 			Credits        []quran.Credit
 			Translated     bool // some of this language's text is translated from the other language's sources
+			Signs          []signView
 			Next, Previous *link
 		}{Level: e.level.Title[t.Lang], Lesson: e.lesson.Title[t.Lang], Number: e.number, Next: e.next, Previous: e.previous}
 		seen := map[string]bool{}
@@ -158,6 +159,13 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 			}
 		}
 		weight := choices(r, t.Lang).Weight
+		if e.lesson.Signs {
+			var err error
+			if data.Signs, err = s.signViews(t, weight, places, true); err != nil {
+				http.Error(w, "internal error", http.StatusInternalServerError)
+				return
+			}
+		}
 		for _, name := range e.lesson.Rules {
 			rule := slices.Index(s.release.Core.Rules, name) + 1
 			g := exampleGroup{Rule: ruleView{rule, t.Rules[name], slugOf(name)}}

@@ -24,6 +24,8 @@ type Lesson struct {
 	Rules []string          `json:"rules"`
 	// Explain is the lesson's explanation, adapted from pinned articles and not yet reviewed by a teacher.
 	Explain []Explanation `json:"explain,omitempty"`
+	// Signs shows the waqf signs printed in the text, each with examples, as on the waqf page.
+	Signs bool `json:"signs,omitempty"`
 }
 
 // Explanation is one block of a lesson's explanation in both languages, with the recorded sources it is adapted
