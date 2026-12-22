@@ -72,4 +72,138 @@ class Words {
   String get next => id ? 'Berikutnya' : 'Next';
   String get sources => id ? 'Sumber dan lisensi' : 'Sources and licences';
   String get credit => 'Tanzil Uthmani 1.1 · tanzil.net';
+
+  String get menu => id ? 'Menu' : 'Menu';
+  String get learn => id ? 'Belajar' : 'Learn';
+  String get learnAbout => id
+      ? 'Pelajaran dari huruf pertama sampai hukum tajwid, dalam enam level.'
+      : 'Lessons from the first letters to the tajweed rules, in six levels.';
+  String get guide => id ? 'Panduan Tajwid' : 'Tajweed Guide';
+  String get guideAbout => id
+      ? 'Semua hukum tajwid yang diberi warna di mushaf ini. Ketuk contoh untuk melihatnya berwarna di halaman.'
+      : 'Every tajweed rule coloured in this mushaf. Tap an example to see it coloured on its page.';
+  String get signs => id ? 'Tanda Waqaf' : 'Waqf Signs';
+  String get signsAbout => id
+      ? 'Tanda-tanda yang tercetak di atas teks. Ketuk contoh untuk melihat tandanya di halaman.'
+      : 'The signs printed above the text. Tap an example to see the sign on its page.';
+  String times(int n) => id ? '$n kali' : '$n times';
+  String examples(int n) => id ? '$n ayat' : '$n ayat';
+  String get calendar => id ? 'Kalender' : 'Calendar';
+  String get hijriNote => id
+      ? 'Tanggal Hijriah mengikuti kalender Umm al-Qura dan bisa berbeda satu hari dari tanggal yang diumumkan di Indonesia.'
+      : 'Hijri dates follow the Umm al-Qura calendar and can differ by a day from the dates announced in Indonesia.';
+  String get dateNote => id ? 'Catatan untuk hari ini' : 'Note for this day';
+  String get today => id ? 'Hari ini' : 'Today';
+  String get save => id ? 'Simpan' : 'Save';
+  String get close => id ? 'Tutup' : 'Close';
+  String get lessonsLoading => id
+      ? 'Pelajaran sedang diunduh. Sambungkan ke internet sekali, lalu buka lagi.'
+      : 'The lessons are downloading. Connect to the internet once, then open this again.';
+  String get rewriting => id
+      ? 'Penjelasan pelajaran ini sedang ditulis ulang dan akan diperiksa oleh guru sebelum diterbitkan.'
+      : 'The explanation for this lesson is being rewritten and will be checked by a teacher before it is published.';
+  String get lessonUnchecked => id
+      ? 'Penjelasan ini belum diperiksa oleh ustadz.'
+      : 'This explanation has not been checked by a teacher (ustadz) yet.';
+  String get adaptedFrom => id ? 'Diadaptasi dari' : 'Adapted from';
+  String get adaptedNote => id
+      ? 'Diringkas dan diubah kata-katanya; contoh berbahasa Arab dari artikel tidak dipakai. Penjelasan ini memakai lisensi yang sama, CC BY-SA 4.0.'
+      : "Shortened and reworded; the articles' Arabic examples are not used. This explanation is under the same licence, CC BY-SA 4.0.";
+  String translatedNote(String from) => id
+      ? 'Sebagian teks bahasa Indonesia ini diterjemahkan dari artikel bahasa Inggris.'
+      : 'Part of this English text is translated from the Indonesian article.';
+  String get drillAbout => id
+      ? 'Bacalah dari kanan ke kiri. Setiap huruf di sini berharakat fathah, jadi dibaca dengan bunyi a. Bacalah satu per satu dengan suara, lalu cocokkan dengan bacaan di bawahnya.'
+      : 'Read from right to left. Every letter here has a fathah, so it is read with an a sound. Read each one aloud, then check the reading below it.';
+  String get newLetters => id ? 'Huruf baru' : 'New letters';
+  String get readAloud => id ? 'Bacalah' : 'Read aloud';
+  String get joinLetters => id ? 'Terpisah, lalu bersambung' : 'Apart, then joined';
+  String get inQuran => id ? 'Contoh di Al-Quran' : 'Examples in the Quran';
+  String lesson(int n) => id ? 'Pelajaran $n' : 'Lesson $n';
+  String rule(String r) => (id ? _rulesId : _rulesEn)[r] ?? r;
+  static const _rulesEn = {
+    'ghunnah': 'Ghunnah',
+    'hamzat_wasl': 'Hamzat wasl',
+    'idghaam_ghunnah': 'Idgham with ghunnah',
+    'idghaam_mutajanisayn': 'Idgham mutajanisayn',
+    'idghaam_mutaqaribayn': 'Idgham mutaqaribayn',
+    'idghaam_no_ghunnah': 'Idgham without ghunnah',
+    'idghaam_shafawi': 'Idgham shafawi',
+    'ikhfa': 'Ikhfa',
+    'ikhfa_shafawi': 'Ikhfa shafawi',
+    'iqlab': 'Iqlab',
+    'lam_shamsiyyah': 'Lam shamsiyyah',
+    'madd_2': 'Madd, 2 counts',
+    'madd_246': 'Madd, 2, 4 or 6 counts',
+    'madd_6': 'Madd, 6 counts',
+    'madd_munfasil': 'Madd munfasil',
+    'madd_muttasil': 'Madd muttasil',
+    'qalqalah': 'Qalqalah',
+    'silent': 'Silent letter',
+  };
+  static const _rulesId = {
+    'ghunnah': 'Ghunnah',
+    'hamzat_wasl': 'Hamzah washal',
+    'idghaam_ghunnah': 'Idgham bighunnah',
+    'idghaam_mutajanisayn': 'Idgham mutajanisain',
+    'idghaam_mutaqaribayn': 'Idgham mutaqaribain',
+    'idghaam_no_ghunnah': 'Idgham bilaghunnah',
+    'idghaam_shafawi': 'Idgham syafawi (mimi)',
+    'ikhfa': 'Ikhfa',
+    'ikhfa_shafawi': 'Ikhfa syafawi',
+    'iqlab': 'Iqlab',
+    'lam_shamsiyyah': 'Lam syamsiyah',
+    'madd_2': 'Mad 2 harakat',
+    'madd_246': 'Mad 2, 4 atau 6 harakat',
+    'madd_6': 'Mad 6 harakat',
+    'madd_munfasil': 'Mad munfashil',
+    'madd_muttasil': 'Mad muttashil',
+    'qalqalah': 'Qalqalah',
+    'silent': 'Huruf yang tidak dibaca',
+  };
+
+  List<String> get months => id
+      ? const [
+          'Januari',
+          'Februari',
+          'Maret',
+          'April',
+          'Mei',
+          'Juni',
+          'Juli',
+          'Agustus',
+          'September',
+          'Oktober',
+          'November',
+          'Desember',
+        ]
+      : const [
+          'January',
+          'February',
+          'March',
+          'April',
+          'May',
+          'June',
+          'July',
+          'August',
+          'September',
+          'October',
+          'November',
+          'December',
+        ];
+
+  /// Sunday first.
+  List<String> get weekdays => id
+      ? const ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
+      : const ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  List<String> get shortWeekdays => id
+      ? const ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
+      : const ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  String fullDate(DateTime d) => id
+      ? '${weekdays[d.weekday % 7]}, ${d.day} ${months[d.month - 1]} ${d.year}'
+      : '${weekdays[d.weekday % 7]}, ${d.day} ${months[d.month - 1]} ${d.year}';
+  String get pageSize => id ? 'Ukuran halaman' : 'Page size';
+  String get pageSizeNote => id
+      ? 'Halaman memenuhi lebar layar. Saat ponsel diputar, halaman menjadi besar dan bisa digulir ke bawah.'
+      : 'Pages fill the width of the screen. With the phone turned sideways, pages are larger and scroll down.';
 }

@@ -54,12 +54,6 @@ class _ContentsState extends State<Contents> {
   Widget build(BuildContext context) {
     final t = words;
     final text = Theme.of(context).textTheme;
-    Widget empty(String s) => Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Text(s, textAlign: TextAlign.center),
-      ),
-    );
     Widget ayahTile(String key, String body) => ListTile(
       title: Text('${core.surahs[int.parse(key.split(':')[0]) - 1].latin} · $key'),
       subtitle: Text(body, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -103,7 +97,7 @@ class _ContentsState extends State<Contents> {
     }
 
     return DefaultTabController(
-      length: 4,
+      length: 2,
       child: Scaffold(
         appBar: AppBar(
           title: Text(t.contents),
@@ -121,8 +115,6 @@ class _ContentsState extends State<Contents> {
             tabs: [
               Tab(text: t.surah),
               Tab(text: t.search),
-              Tab(text: t.bookmarks),
-              Tab(text: t.notes),
             ],
           ),
         ),
@@ -161,21 +153,6 @@ class _ContentsState extends State<Contents> {
                 ),
               ],
             ),
-            widget.bookmarks.isEmpty
-                ? empty(t.noBookmarks)
-                : ListView(
-                    children: [for (final k in widget.bookmarks) ayahTile(k, widget.translation.ayat[indexOfKey(k)])],
-                  ),
-            widget.notes.isEmpty
-                ? empty(t.noNotes)
-                : ListView(
-                    children: [
-                      for (final e
-                          in widget.notes.entries.toList()
-                            ..sort((a, b) => indexOfKey(a.key).compareTo(indexOfKey(b.key))))
-                        ayahTile(e.key, e.value),
-                    ],
-                  ),
           ],
         ),
       ),

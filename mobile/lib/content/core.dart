@@ -27,7 +27,24 @@ class PrintedLine {
 
 /// The parts of the core pack the reader uses. Ayah text is kept exactly as stored, never changed.
 class Core {
-  Core._(this.surahs, this.ayat, this.basmala, this.pages, this.juz, this.lines, this._words, this.credits);
+  Core._(
+    this.surahs,
+    this.ayat,
+    this.basmala,
+    this.pages,
+    this.juz,
+    this.lines,
+    this._words,
+    this.credits,
+    this.rules,
+    this.ruleAyat,
+  );
+
+  /// Tajweed rule names, in the order the annotations number them.
+  final List<String> rules;
+
+  /// For each rule, the ayat (by index) its annotation data marks. Read from the data, never decided here.
+  final List<List<int>> ruleAyat;
 
   /// Every source the core pack credits, with its version and licence.
   final List<Credit> credits;
@@ -58,6 +75,15 @@ class Core {
                 : PrintedLine('T', (l as List)[0] as int, l[1] as int, l[2] as int),
         ],
     ];
+    final rules = (j['rules'] as List? ?? const []).cast<String>();
+    final ruleAyat = [for (final _ in rules) <int>[]];
+    final marks = j['tajweed'] as List? ?? const [];
+    for (var i = 0; i < marks.length; i++) {
+      for (final m in marks[i] as List) {
+        final r = (m as List)[0] as int;
+        if (r >= 0 && r < rules.length && (ruleAyat[r].isEmpty || ruleAyat[r].last != i)) ruleAyat[r].add(i);
+      }
+    }
     final words = <int>[];
     for (final s in surahs) {
       for (var a = 1; a <= s.ayat; a++) {
@@ -78,6 +104,8 @@ class Core {
         for (final c in j['credits'] as List? ?? const [])
           Credit(c['name'] as String, c['version'] as String, c['url'] as String, c['licence'] as String),
       ],
+      rules,
+      ruleAyat,
     );
   }
 

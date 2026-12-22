@@ -6,14 +6,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'content/core.dart';
+import 'content/lessons.dart';
 import 'content/manifest.dart';
 import 'content/pages.dart';
 import 'content/search.dart';
 import 'content/store.dart';
 import 'content/translation.dart';
+import 'ui/calendar.dart';
 import 'ui/contents.dart';
+import 'ui/guide.dart';
+import 'ui/learn.dart';
 import 'ui/page_painter.dart';
+import 'ui/palette.dart';
 import 'ui/settings.dart';
+import 'ui/tracing.dart';
+import 'ui/web_icons.dart';
 import 'words.dart';
 
 /// Where packs are downloaded from. A debug build can point at a computer: --dart-define=CONTENT_URL=http://127.0.0.1:8765/packs/
@@ -35,11 +42,7 @@ class SajadahApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ThemeData theme(Brightness b) => ThemeData(
-      brightness: b,
-      colorSchemeSeed: const Color(0xff0b6b3a),
-      scaffoldBackgroundColor: b == Brightness.dark ? const Color(0xff121411) : const Color(0xfff4ecdd),
-    );
+    ThemeData theme(Brightness b) => Palette.of(b).theme();
     return ListenableBuilder(
       listenable: Listenable.merge([themeChoice, languageChoice]),
       builder: (context, _) => MaterialApp(
@@ -70,6 +73,13 @@ class Settings {
 
   int get page => (values['page'] as int?)?.clamp(1, 604) ?? 1;
   String get weight => values['weight'] == 'light' ? 'light' : 'bold';
+
+  /// How much of the screen's width a page takes: 0.7, 0.85 or 1 (the default).
+  double get size => switch (values['size']) {
+    0.7 => 0.7,
+    0.85 => 0.85,
+    _ => 1.0,
+  };
 
   /// The chosen translation, or the standard one of the phone's language.
   String get translation => values['translation'] as String? ?? standardTranslation(appLanguage());
@@ -148,6 +158,7 @@ class _StartState extends State<Start> {
   Core? core;
   PageFile? pages;
   Translation? translation;
+  final lessons = ValueNotifier<Lessons?>(null);
   String? error;
   double? progress;
 
@@ -205,7 +216,7 @@ class _StartState extends State<Start> {
     settings!.set(key, value);
     themeChoice.value = themeOf(settings!.values['theme']);
     languageChoice.value = settings!.values['language'] as String?;
-    if (key == 'theme' || key == 'tajweed') {
+    if (key == 'theme' || key == 'tajweed' || key == 'size') {
       setState(() {});
       return true;
     }
@@ -242,8 +253,26 @@ class _StartState extends State<Start> {
       pages = p;
       translation = t;
     });
+    unawaited(_lessons(m));
     unawaited(store!.clean());
     if (!_checked) unawaited(_update(m));
+  }
+
+  /// Opens the lessons pack when it is on the phone; otherwise fetches it in the background. Reading never waits.
+  Future<void> _lessons(Manifest m) async {
+    try {
+      var here = m;
+      final p = m.pack('lessons');
+      if (p == null) return;
+      if (!store!.file(p).existsSync() || store!.file(p).lengthSync() != p.size) {
+        await store!.sync(Uri.parse(contentUrl), m, [...needed, 'lessons']);
+        here = store!.installed(needed) ?? m;
+      }
+      final q = here.pack('lessons')!;
+      lessons.value = await Lessons.open(store!.file(q).path);
+    } on Object {
+      // Offline or damaged: the Learn screen says so, and the next launch tries again.
+    }
   }
 
   bool _checked = false;
@@ -255,7 +284,7 @@ class _StartState extends State<Start> {
     try {
       final m = await ContentStore.fetchManifest(Uri.parse(contentUrl));
       if (m.version == now.version) return;
-      await store!.sync(Uri.parse(contentUrl), m, needed);
+      await store!.sync(Uri.parse(contentUrl), m, [...needed, if (m.pack('lessons') != null) 'lessons']);
       final here = store!.installed(needed);
       if (here != null && mounted) await _open(here);
     } on Object {
@@ -276,6 +305,8 @@ class _StartState extends State<Start> {
         settings: settings!,
         notes: Notes.open(store!.user),
         bookmarks: Bookmarks.open(store!.user),
+        lessons: lessons,
+        user: store!.user,
       );
     }
     final m = remote;
@@ -324,7 +355,11 @@ class Reader extends StatefulWidget {
     required this.notes,
     required this.bookmarks,
     required this.onSettings,
+    required this.lessons,
+    required this.user,
   });
+  final ValueNotifier<Lessons?> lessons;
+  final Directory user;
   final Future<bool> Function(String key, Object value) onSettings;
   final Core core;
   final PageFile pages;
@@ -379,6 +414,157 @@ class _ReaderState extends State<Reader> {
     if (key != null) goTo(key);
   }
 
+  /// Goes back to the reader from any screen and opens an ayah there.
+  void openAyah(String key) {
+    Navigator.popUntil(context, (r) => r.isFirst);
+    goTo(key);
+  }
+
+  void push(Widget Function() page) {
+    Navigator.pop(context); // the menu
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page()));
+  }
+
+  Widget menu() {
+    final t = words;
+    final colours = widget.pages.colours, dark = widget.pages.dark;
+    return NavigationDrawer(
+      onDestinationSelected: (_) {},
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
+          child: Text(t.title, style: Theme.of(context).textTheme.titleMedium),
+        ),
+        ListTile(
+          leading: const Icon(Icons.menu_book),
+          title: Text(t.contents),
+          onTap: () {
+            Navigator.pop(context);
+            openContents();
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.bookmark_border),
+          title: Text(t.bookmarks),
+          onTap: () => push(
+            () => Scaffold(
+              appBar: AppBar(title: Text(t.bookmarks)),
+              body: widget.bookmarks.keys.isEmpty
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Text(t.noBookmarks, textAlign: TextAlign.center),
+                      ),
+                    )
+                  : ListView(
+                      children: [
+                        for (final k in widget.bookmarks.keys)
+                          ListTile(
+                            leading: const Icon(Icons.bookmark),
+                            title: Text('${widget.core.surahs[int.parse(k.split(':')[0]) - 1].latin} $k'),
+                            subtitle: Text(
+                              widget.translation.ayat[widget.core.indexOf(
+                                int.parse(k.split(':')[0]),
+                                int.parse(k.split(':')[1]),
+                              )],
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            onTap: () => openAyah(k),
+                          ),
+                      ],
+                    ),
+            ),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.school),
+          title: Text(t.learn),
+          onTap: () => push(
+            () => ValueListenableBuilder(
+              valueListenable: widget.lessons,
+              builder: (_, l, _) => LearnPage(
+                lessons: l,
+                core: widget.core,
+                translation: widget.translation,
+                colours: colours,
+                dark: dark,
+                open: openAyah,
+              ),
+            ),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.palette_outlined),
+          title: Text(t.guide),
+          onTap: () => push(
+            () => TajweedGuidePage(
+              core: widget.core,
+              translation: widget.translation,
+              colours: colours,
+              dark: dark,
+              open: openAyah,
+            ),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.pause_circle_outline),
+          title: Text(t.signs),
+          onTap: () => push(() => WaqfPage(core: widget.core, translation: widget.translation, open: openAyah)),
+        ),
+        ListTile(
+          leading: const WebIconView(WebIcon.calendar),
+          title: Text(t.calendar),
+          onTap: () => push(() => CalendarPage(user: widget.user)),
+        ),
+        const Divider(indent: 16, endIndent: 16),
+        ListTile(
+          leading: const Icon(Icons.draw),
+          title: Text(t.writing),
+          onTap: () => push(() => TracingPage(user: widget.user)),
+        ),
+      ],
+    );
+  }
+
+  /// The notes, by ayah; one opens its ayah in the reader.
+  void openNotes() {
+    final t = words;
+    final notes = widget.notes.values.entries.toList()
+      ..sort(
+        (a, b) => widget.core
+            .indexOf(a.key.split(':').map(int.parse).first, a.key.split(':').map(int.parse).last)
+            .compareTo(
+              widget.core.indexOf(b.key.split(':').map(int.parse).first, b.key.split(':').map(int.parse).last),
+            ),
+      );
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(t.notes)),
+          body: notes.isEmpty
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Text(t.noNotes, textAlign: TextAlign.center),
+                  ),
+                )
+              : ListView(
+                  children: [
+                    for (final e in notes)
+                      ListTile(
+                        title: Text('${widget.core.surahs[int.parse(e.key.split(':')[0]) - 1].latin} ${e.key}'),
+                        subtitle: Text(e.value, maxLines: 3, overflow: TextOverflow.ellipsis),
+                        onTap: () => openAyah(e.key),
+                      ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
   /// The chosen ayah, highlighted on its pages.
   String? chosen;
 
@@ -423,55 +609,87 @@ class _ReaderState extends State<Reader> {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final count = widget.pages.pageCount;
     return Scaffold(
+      drawer: menu(),
+      drawerEnableOpenDragGesture: false, // an edge drag turns pages and goes back
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-              child: Row(
-                children: [
-                  IconButton(icon: const Icon(Icons.menu), tooltip: t.contents, onPressed: openContents),
-                  Text(surahOf(current).latin, style: Theme.of(context).textTheme.titleSmall),
-                  const SizedBox(width: 8),
-                  // The surah's Arabic name is its title, not Quran text.
-                  Text(
-                    surahOf(current).arabic,
-                    textDirection: TextDirection.rtl,
-                    style: Theme.of(context).textTheme.titleSmall
-                        ?.copyWith(color: Theme.of(context).colorScheme.primary),
-                  ),
-                  const Spacer(),
-                  Text('$current', style: Theme.of(context).textTheme.titleSmall),
-                  // The language to switch to, as a flag, like the website's chip.
-                  IconButton(
-                    tooltip: t.switchLanguage,
-                    onPressed: () async {
-                      final ok = await widget.onSettings('language', appLanguage() == 'id' ? 'en' : 'id');
-                      if (!ok && context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(words.offline)));
-                      }
-                    },
-                    icon: Text(appLanguage() == 'id' ? '🇬🇧' : '🇮🇩', style: const TextStyle(fontSize: 20)),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.tune),
-                    tooltip: t.settings,
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => SettingsPage(
-                          values: widget.settings.values,
-                          credits: widget.core.credits,
-                          onChange: (k, v) async {
-                            final ok = await widget.onSettings(k, v);
-                            if (mounted) setState(() {});
-                            return ok;
-                          },
+            // The website's reader bar: deep green with white icons and text, in light and dark themes.
+            Container(
+              margin: const EdgeInsets.fromLTRB(8, 6, 8, 2),
+              decoration: BoxDecoration(
+                color: Palette.of(Theme.of(context).brightness).brandDeep,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: IconTheme.merge(
+                data: const IconThemeData(color: Colors.white),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                  child: Row(
+                    children: [
+                      Builder(
+                        builder: (context) => IconButton(
+                          icon: const WebIconView(WebIcon.menu),
+                          tooltip: t.menu,
+                          onPressed: () => Scaffold.of(context).openDrawer(),
                         ),
                       ),
-                    ),
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                surahOf(current).latin,
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            // The surah's Arabic name is its title, not Quran text.
+                            Text(
+                              surahOf(current).arabic,
+                              textDirection: TextDirection.rtl,
+                              style: Theme.of(context).textTheme.titleSmall
+                                  ?.copyWith(color: const Color(0xff9be3c6)), // brand on the deep green bar,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text('$current', style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white)),
+                      // The language to switch to, as a flag, like the website's chip.
+                      IconButton(
+                        tooltip: t.switchLanguage,
+                        onPressed: () async {
+                          final ok = await widget.onSettings('language', appLanguage() == 'id' ? 'en' : 'id');
+                          if (!ok && context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(words.offline)));
+                          }
+                        },
+                        icon: Text(appLanguage() == 'id' ? '🇬🇧' : '🇮🇩', style: const TextStyle(fontSize: 20)),
+                      ),
+                      IconButton(icon: const WebIconView(WebIcon.notes), tooltip: t.notes, onPressed: openNotes),
+                      IconButton(
+                        icon: const WebIconView(WebIcon.settings),
+                        tooltip: t.settings,
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => SettingsPage(
+                              values: widget.settings.values,
+                              credits: widget.core.credits,
+                              onChange: (k, v) async {
+                                final ok = await widget.onSettings(k, v);
+                                if (mounted) setState(() {});
+                                return ok;
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
             Expanded(
@@ -489,27 +707,35 @@ class _ReaderState extends State<Reader> {
                     margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
                     decoration: BoxDecoration(
-                      color: dark ? const Color(0xff1b1d19) : const Color(0xfffffdf6),
+                      color: Palette.of(Theme.of(context).brightness).paper,
                       borderRadius: BorderRadius.circular(16),
                     ),
+                    // The page fills the width times the chosen size, and scrolls when that is taller than the
+                    // screen, as in landscape. It is never shrunk to fit the height.
                     child: LayoutBuilder(
-                      builder: (context, box) => GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTapUp: (d) => tapped(i + 1, d.localPosition, box.biggest),
-                        child: RepaintBoundary(
-                          child: CustomPaint(
-                            painter: PagePainter(
-                              lines: lines(i + 1),
-                              paths: paths,
-                              dark: dark,
-                              tajweed: widget.settings.values['tajweed'] as bool? ?? true,
-                              heading: (s) => (widget.core.surahs[s - 1].latin, widget.core.surahs[s - 1].arabic),
-                              marked: chosen == null ? const [] : bands(boxesOf(i + 1), chosen!),
+                      builder: (context, box) {
+                        final full = pageSize(widget.pages, lines(i + 1).length);
+                        final size = Size(box.maxWidth, box.maxWidth * widget.settings.size * full.height / full.width);
+                        return SingleChildScrollView(
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTapUp: (d) => tapped(i + 1, d.localPosition, size),
+                            child: RepaintBoundary(
+                              child: CustomPaint(
+                                painter: PagePainter(
+                                  lines: lines(i + 1),
+                                  paths: paths,
+                                  dark: dark,
+                                  tajweed: widget.settings.values['tajweed'] as bool? ?? true,
+                                  heading: (s) => (widget.core.surahs[s - 1].latin, widget.core.surahs[s - 1].arabic),
+                                  marked: chosen == null ? const [] : bands(boxesOf(i + 1), chosen!),
+                                ),
+                                size: size,
+                              ),
                             ),
-                            size: Size.infinite,
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ),
                 ),

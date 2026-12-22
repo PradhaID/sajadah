@@ -92,6 +92,29 @@ class _SettingsPageState extends State<SettingsPage> {
                 onSelectionChanged: (s) => set('theme', s.first),
               ),
             ),
+            heading(t.pageSize),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SegmentedButton<double>(
+                segments: const [
+                  ButtonSegment(value: 0.7, label: Text('70%')),
+                  ButtonSegment(value: 0.85, label: Text('85%')),
+                  ButtonSegment(value: 1.0, label: Text('100%')),
+                ],
+                selected: {
+                  switch (v['size']) {
+                    0.7 => 0.7,
+                    0.85 => 0.85,
+                    _ => 1.0,
+                  },
+                },
+                onSelectionChanged: (s) => set('size', s.first),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+              child: Text(t.pageSizeNote, style: Theme.of(context).textTheme.bodySmall),
+            ),
             const SizedBox(height: 8),
             SwitchListTile(
               title: Text(t.tajweedColours),

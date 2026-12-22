@@ -145,7 +145,7 @@
   .mushaf circle.head-dot { fill: var(--color-gold); }
   .mushaf text.head { fill: var(--color-soft); text-anchor: middle; }
   .mushaf text.head-ar { fill: var(--color-brand); text-anchor: middle; font-weight: 600; }
-  .mushaf rect.mark { fill: var(--color-chosen); } /* behind the letters: a colour on a letter always means tajweed */
+  .mushaf rect.mark { fill: color-mix(in oklab, var(--color-gold) 18%, transparent); } /* behind the letters: a colour on a letter always means tajweed */
 
   .ayat { @apply px-3; font-size: calc(1rem * var(--scale)); line-height: 1.6; }
   .ayat { @apply mt-3; }
@@ -278,4 +278,6 @@ html:not([data-tajweed="off"]) .mushaf use[class] { fill: var(--rule); }
 .drill-say { font-size: 0.95rem; font-weight: 600; color: var(--color-brand); }
 .drill-name { font-size: 0.8rem; color: var(--color-soft); }
 .iconlink { display: inline-flex; align-items: center; gap: 0.375rem; }
-.iconlink .icon { width: 1.1em; height: 1.1em; }
+.iconlink .icon { width: 1.25rem; height: 1.25rem; }
+/* Hijri day numbers in Arabic digits, which read smaller than Latin ones at the same size. */
+small.hijri { font-size: 0.95rem; line-height: 1.2; }

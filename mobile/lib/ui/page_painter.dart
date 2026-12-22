@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 
 import '../content/pages.dart';
+import 'palette.dart';
 
 // The same layout as internal/web/drawing.go, in shares of 992 units of text width.
 const _unit = 992, _firstLine = 100, _lineStep = 132, _below = 80, _side = 20;
@@ -62,6 +63,7 @@ class PagePainter extends CustomPainter {
   final List<DrawnLine> lines;
   final GlyphPaths paths;
   final bool dark, tajweed;
+  Palette get _p => Palette.of(dark ? Brightness.dark : Brightness.light);
 
   /// Latin and Arabic names of a surah, for its heading.
   final (String, String) Function(int surah) heading;
@@ -74,7 +76,7 @@ class PagePainter extends CustomPainter {
     final (scale, dx) = fit(full, size);
     canvas.translate(dx, 0);
     canvas.scale(scale);
-    final mark = Paint()..color = dark ? const Color(0x3384c9a0) : const Color(0x330b6b3a);
+    final mark = Paint()..color = _p.gold.withValues(alpha: dark ? .22 : .18); // warm, behind the letters
     for (final r in marked) {
       canvas.drawRRect(RRect.fromRectAndRadius(r.inflate(unit(6)), Radius.circular(unit(10))), mark);
     }
@@ -107,10 +109,10 @@ class PagePainter extends CustomPainter {
 
   // A surah's opening band, as on the website: a gold double frame, a star at each end, the Arabic and Latin names.
   void _heading(Canvas canvas, double y, double w, double Function(num) unit, (String, String) names, Color ink) {
-    const gold = Color(0xffb8902f);
+    final gold = _p.gold;
     final top = y - unit(74), h = unit(96), mid = top + h / 2;
     final band = RRect.fromRectAndRadius(Rect.fromLTWH(0, top, w, h), Radius.circular(unit(14)));
-    canvas.drawRRect(band, Paint()..color = (dark ? const Color(0xff2a2a22) : const Color(0xfffbf3dc)));
+    canvas.drawRRect(band, Paint()..color = _p.chosen);
     canvas.drawRRect(
       band,
       Paint()
@@ -130,7 +132,7 @@ class PagePainter extends CustomPainter {
     );
     for (final cx in [unit(52), w - unit(52)]) {
       final r = unit(30), sq = Rect.fromCircle(center: Offset(cx, mid), radius: r);
-      final fill = Paint()..color = dark ? const Color(0xff1b1d19) : const Color(0xfffffdf6);
+      final fill = Paint()..color = _p.paper;
       final line = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = unit(2)
@@ -157,14 +159,7 @@ class PagePainter extends CustomPainter {
       tp.paint(canvas, Offset(cx - tp.width / 2, mid - tp.height / 2));
     }
 
-    text(
-      names.$2,
-      unit(44),
-      dark ? const Color(0xff6fcf97) : const Color(0xff0b6b3a),
-      w * .62,
-      TextDirection.rtl,
-      FontWeight.w600,
-    );
+    text(names.$2, unit(44), _p.brand, w * .62, TextDirection.rtl, FontWeight.w600);
     text(names.$1, unit(30), ink.withValues(alpha: .65), w * .35, TextDirection.ltr, FontWeight.w400);
   }
 

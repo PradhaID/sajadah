@@ -634,7 +634,7 @@ function calendar(main: HTMLElement) {
     }
     return null;
   })();
-  const islamicDay = islamic && new Intl.DateTimeFormat(`${lang}-u-ca-${islamic.resolvedOptions().calendar}`, { day: "numeric", timeZone: "UTC" });
+  const islamicDay = islamic && new Intl.DateTimeFormat(`${lang}-u-ca-${islamic.resolvedOptions().calendar}-nu-arab`, { day: "numeric", timeZone: "UTC" });
   const islamicMonth = islamic && new Intl.DateTimeFormat(`${lang}-u-ca-${islamic.resolvedOptions().calendar}`, { month: "long", year: "numeric", timeZone: "UTC" });
   const utc = (y: number, m: number, d: number) => new Date(Date.UTC(y, m, d));
   const keyOf = (d: Date) => d.toISOString().slice(0, 10);
@@ -670,6 +670,8 @@ function calendar(main: HTMLElement) {
       if (islamicDay) {
         const h = document.createElement("small");
         h.textContent = islamicDay.format(date);
+        h.lang = "ar";
+        h.className = "hijri";
         b.append(h);
       }
       let label = long.format(date) + (islamic ? `, ${islamic.format(date)}` : "");
