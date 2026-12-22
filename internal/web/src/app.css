@@ -28,6 +28,8 @@
   p { text-wrap: pretty; }
   a { @apply underline-offset-4 hover:underline; }
   :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+  /* The panels themselves take focus only so keys work inside them; their buttons and fields keep the ring. */
+  dialog.sheet:focus-visible { outline: none; }
   summary { @apply cursor-pointer py-1 text-soft; }
   html:not([data-ready]) [data-script] { display: none; }
   svg.icon { @apply size-5 flex-none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
