@@ -202,6 +202,9 @@ function reader(book) {
             history.replaceState(null, "", link.pathname);
             document.title = `${name} — ${ref} | ${data.site}`;
         }
+        const prefix = data.prefix ?? "";
+        for (const other of document.querySelectorAll("a[hreflang]"))
+            other.pathname = `${prefix ? "" : "/id"}/${ref}`;
         store("lastReadPosition", JSON.stringify({ surah, surahName: name, ayah, page: current }));
     }
     const next = byId("next"), previous = byId("previous"), place = byId("place");

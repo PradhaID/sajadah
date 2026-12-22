@@ -201,6 +201,9 @@ function reader(book: HTMLElement) {
       history.replaceState(null, "", link.pathname);
       document.title = `${name} — ${ref} | ${data.site}`;
     }
+    // The language link opens the same page and ayah in the other language.
+    const prefix = data.prefix ?? "";
+    for (const other of document.querySelectorAll<HTMLAnchorElement>("a[hreflang]")) other.pathname = `${prefix ? "" : "/id"}/${ref}`;
     store("lastReadPosition", JSON.stringify({ surah, surahName: name, ayah, page: current } satisfies LastRead));
   }
 
