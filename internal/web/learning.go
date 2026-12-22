@@ -80,7 +80,7 @@ func (s *Server) learningRoutes(t *Words, pages map[string]info) {
 				Credits          []quran.Credit
 				Translations     []*quran.Translation
 				Notice           string
-			}{page, name == "contact", name == "about", s.release.Core.Credits, []*quran.Translation{s.release.Translations["id"], s.release.Translations["en"]}, s.release.Core.Text.Notice}})
+			}{page, name == "contact", name == "about", s.release.Core.Credits, s.release.All, s.release.Core.Text.Notice}})
 		})
 	}
 	s.mux.HandleFunc("GET "+t.Prefix+"/learning", func(w http.ResponseWriter, r *http.Request) {

@@ -19,7 +19,11 @@
 <meta property="og:url" content="https://quran.pradha.id{{.Path}}">
 <meta property="og:locale" content="{{if eq .Lang "id"}}id_ID{{else}}en_US{{end}}">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://quran.pradha.id{{or .Image (print "/share/" .Release "/site.png")}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{{asset "app.css"}}">
 <script type="module" src="{{asset "reader.js"}}"></script>
 </head>{{end}}
@@ -33,9 +37,9 @@
 <label><input type="radio" name="weight" value="bold"{{if eq .Choice.Weight "bold"}} checked{{end}}> {{.Bold}}</label>
 <label><input type="radio" name="weight" value="light"{{if eq .Choice.Weight "light"}} checked{{end}}> {{.Light}}</label></fieldset>
 <fieldset><legend>{{.Translation}}</legend>
-<label><input type="radio" name="translation" value="id"{{if eq .Choice.Translation "id"}} checked{{end}}> Indonesia</label>
-<label><input type="radio" name="translation" value="en"{{if eq .Choice.Translation "en"}} checked{{end}}> English</label>
-<label><input type="radio" name="translation" value="both"{{if eq .Choice.Translation "both"}} checked{{end}}> {{.Both}}</label>
+{{range .Choices}}<p class="choice-group" lang="{{.Lang}}">{{.Title}}</p>
+{{range .Items}}<label lang="en"><input type="radio" name="translation" value="{{.ID}}"{{if eq $.Choice.Translation .ID}} checked{{end}}> {{.Label}}</label>
+{{end}}{{end}}<label><input type="radio" name="translation" value="both"{{if eq .Choice.Translation "both"}} checked{{end}}> {{.Both}}</label>
 <label><input type="radio" name="translation" value="none"{{if eq .Choice.Translation "none"}} checked{{end}}> {{.None}}</label></fieldset>
 <fieldset><legend>{{.Tajweed}}</legend>
 <label><input type="radio" name="tajweed" value="on"{{if eq .Choice.Tajweed "on"}} checked{{end}}> {{.On}}</label>

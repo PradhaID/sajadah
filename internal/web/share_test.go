@@ -1,0 +1,65 @@
+package web
+
+import (
+	"bytes"
+	"image/png"
+	"net/http"
+	"strings"
+	"testing"
+
+	"github.com/PradhaID/sajadah/internal/quran"
+)
+
+func TestShareImages(t *testing.T) {
+	s := open(t)
+	base := "/share/" + s.version + "/"
+	for _, name := range []string{"1-1", "2-255", "114-6", "site"} {
+		w := get(s, base+name+".png")
+		if w.Code != http.StatusOK || w.Header().Get("Content-Type") != "image/png" || !strings.Contains(w.Header().Get("Cache-Control"), "immutable") {
+			t.Fatalf("%s: %d %v", name, w.Code, w.Header())
+		}
+		img, err := png.Decode(bytes.NewReader(w.Body.Bytes()))
+		if err != nil || img.Bounds().Dx() != 1200 || img.Bounds().Dy() != 630 || w.Body.Len() > 300<<10 {
+			t.Fatalf("%s: %v %v %d bytes", name, err, img.Bounds(), w.Body.Len())
+		}
+		// Not blank: the middle of the image holds dark letters (or the logo).
+		dark := 0
+		for y := 150; y < 450; y += 3 {
+			for x := 200; x < 1000; x += 3 {
+				if r, g, b, _ := img.At(x, y).RGBA(); r+g+b < 3*0x6000 {
+					dark++
+				}
+			}
+		}
+		if dark < 200 {
+			t.Errorf("%s: only %d dark points", name, dark)
+		}
+	}
+	for _, bad := range []string{"0-1", "2-287", "2-01", "1-1.svg", "x"} {
+		if w := get(s, base+bad+".png"); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d", bad, w.Code)
+		}
+	}
+	if w := get(s, "/share/old/1-1.png"); w.Code != http.StatusNotFound {
+		t.Errorf("old version: %d", w.Code)
+	}
+	// A long ayah is never cut short: its page names the site image instead.
+	if _, fits := s.shareRows(quran.Key{Surah: 2, Ayah: 282}); fits {
+		t.Error("2:282 should not fit")
+	}
+	body := get(s, "/2:282").Body.String()
+	if !strings.Contains(body, base+"site.png") {
+		t.Error("2:282 should use the site image")
+	}
+	if body := get(s, "/id/2:255").Body.String(); !strings.Contains(body, `content="https://quran.pradha.id`+base+`2-255.png"`) || !strings.Contains(body, "summary_large_image") {
+		t.Error("2:255 has no image of its own")
+	}
+	// Every ayah either fits or falls back, without errors; count the fallbacks.
+	fall := 0
+	for i := range s.release.Core.Ayat {
+		if _, fits := s.shareRows(s.release.Core.At(i)); !fits {
+			fall++
+		}
+	}
+	t.Logf("%d of %d ayat use the site image", fall, len(s.release.Core.Ayat))
+}

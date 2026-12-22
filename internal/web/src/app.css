@@ -100,7 +100,7 @@
     .side-source .notice { @apply mx-0; }
     .with-side > nav #previous { right: 22.5rem; }
     .with-side > nav output { left: calc(50% - 10.5rem); }
-    .side .word-body form, .side .word-body > .notice { display: none !important; } /* the panel has its own close and notice */
+    .side .word-body form, .side .word-body > .notice, .side .translation .credit { display: none !important; } /* the panel has its own close, notice and credits */ /* the panel has its own close and notice */
     .side .word-body h2 { @apply text-lg font-semibold tabular-nums; }
   }
   .side-links { @apply grid gap-1 border-t border-line pt-4 text-sm; }
@@ -112,6 +112,7 @@
   .ayah-tools .tip { @apply text-sm text-brand transition-opacity; }
   .ayah-tools .tip:empty { opacity: 0; }
   @media not ((hover: hover) and (pointer: fine)) { .word-body .hint { display: none; } }
+  .choice-group { @apply mt-2 text-xs font-semibold tracking-wide text-soft uppercase; }
   .where { @apply grid grid-cols-3 items-center gap-3 px-1 pt-3 pb-1 text-sm text-soft; }
   .where > :nth-child(2) { @apply text-center tabular-nums; }
   .where > :last-child { @apply text-end tabular-nums; }

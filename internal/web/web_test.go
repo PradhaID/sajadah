@@ -191,6 +191,29 @@ func TestSettings(t *testing.T) {
 			t.Errorf("cookies %v", c)
 		}
 	}
+	// The translation is kept per language: an Indonesian choice leaves the English site in English.
+	r := httptest.NewRequest("POST", "/settings", strings.NewReader(url.Values{"translation": {"id"}, "back": {"/id/2:255"}}.Encode()))
+	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	w := httptest.NewRecorder()
+	s.ServeHTTP(w, r)
+	if c := w.Result().Cookies(); len(c) != 1 || c[0].Name != "translation_id" {
+		t.Errorf("translation cookie %v", c)
+	}
+	for _, c := range []*http.Cookie{{Name: "translation_id", Value: "id"}, {Name: "translation", Value: "id"}} {
+		if page := get(s, "/2:255", c).Body.String(); !strings.Contains(page, `value="english_saheeh" checked`) {
+			t.Errorf("%s=id changes the English site", c.Name)
+		}
+	}
+	if page := get(s, "/id/2:255", &http.Cookie{Name: "translation_id", Value: "en"}).Body.String(); !strings.Contains(page, `value="english_saheeh" checked`) {
+		t.Error("the Indonesian site ignores its own choice")
+	}
+	// Each translation can be chosen by its id, and shows with its own credit.
+	for _, tr := range s.release.All {
+		page := get(s, "/id/2:255", &http.Cookie{Name: "translation_id", Value: tr.ID}).Body.String()
+		if !strings.Contains(page, `value="`+tr.ID+`" checked`) || !strings.Contains(page, tr.Name+", versi "+tr.Version) {
+			t.Errorf("%s is not shown when chosen", tr.ID)
+		}
+	}
 	bold, light := get(s, "/2").Body.String(), get(s, "/2", &http.Cookie{Name: "weight", Value: "light"}, &http.Cookie{Name: "theme", Value: "dark"}).Body.String()
 	if bold == light || !strings.Contains(light, `data-theme="dark"`) {
 		t.Error("the settings do not change the page")

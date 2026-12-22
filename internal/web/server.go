@@ -35,6 +35,8 @@ type Server struct {
 	lines    map[int]int     // printed lines that hold each rule
 	index    *index
 	version  string // changes with the content and with how a page is written
+	share    *shareImages
+	fits     sync.Map // quran.Key: whether its share image can show it
 }
 
 type asset struct {
@@ -45,7 +47,12 @@ type asset struct {
 
 // New prepares a server for a release.
 func New(release *quran.Release) (*Server, error) {
-	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux()}
+	for _, t := range release.All {
+		if !slices.Contains(allowed["translation"], t.ID) {
+			allowed["translation"] = append(allowed["translation"], t.ID)
+		}
+	}
+	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux(), share: newShareImages()}
 	for weight, file := range release.Pages {
 		s.shapes[weight] = makeShapes(file.Outlines)
 	}
@@ -128,6 +135,7 @@ func New(release *quran.Release) (*Server, error) {
 		s.mux.HandleFunc("GET "+path, s.file("site.webmanifest", "application/manifest+json"))
 	}
 	// A load balancer can ask whether the content opened.
+	s.shareRoutes()
 	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		fmt.Fprintln(w, s.release.Version)
@@ -162,7 +170,32 @@ func (s *Server) ruleColours() []byte {
 type choice struct{ Weight, Theme, Tajweed, Translation string }
 
 var allowed = map[string][]string{
-	"weight": {"bold", "light"}, "theme": {"auto", "light", "dark"}, "tajweed": {"on", "off"}, "translation": {"id", "en", "both", "none"},
+	"weight": {"bold", "light"}, "theme": {"auto", "light", "dark"}, "tajweed": {"on", "off"}, "translation": {"id", "en", "both", "none"}, // and each translation's id, added by New
+}
+
+// shown names the translations a choice shows: one by its id, the standard one of a language, both standard ones, or none.
+func (s *Server) shown(choice string) []*quran.Translation {
+	switch choice {
+	case "id", "en":
+		return []*quran.Translation{s.release.Translations[choice]}
+	case "both":
+		return s.release.All
+	}
+	for _, t := range s.release.All {
+		if t.ID == choice {
+			return []*quran.Translation{t}
+		}
+	}
+	return nil
+}
+
+// translationChoice is one translation in the settings, with a short label: its name without the language.
+type translationChoice struct{ ID, Label string }
+
+// choiceGroup is the translations of one language; the page's own language comes first.
+type choiceGroup struct {
+	Lang, Title string
+	Items       []translationChoice
 }
 
 func choices(r *http.Request, lang string) choice {
@@ -172,7 +205,14 @@ func choices(r *http.Request, lang string) choice {
 		}
 		return standard
 	}
-	return choice{get("weight", "bold"), get("theme", "auto"), get("tajweed", "on"), get("translation", lang)}
+	// The translation is chosen for each language, so the English site starts in English whatever the Indonesian one shows.
+	translation := lang
+	if c, err := r.Cookie("translation_" + lang); err == nil && slices.Contains(allowed["translation"], c.Value) {
+		translation = c.Value
+	} else if lang == "id" {
+		translation = get("translation", lang) // chosen before the choice was kept per language
+	}
+	return choice{get("weight", "bold"), get("theme", "auto"), get("tajweed", "on"), translation}
 }
 
 var ownPath = regexp.MustCompile(`^/(id/?)?(\d{1,3}(:\d{1,3})?|[a-z][a-z0-9-]*(/[a-z0-9-]+){0,2}(\?[A-Za-z0-9%+=&._~*-]*)?)?$`)
@@ -183,14 +223,22 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad request", http.StatusBadRequest)
 		return
 	}
-	for name, values := range allowed {
-		if v := r.PostForm.Get(name); slices.Contains(values, v) {
-			http.SetCookie(w, &http.Cookie{Name: name, Value: v, Path: "/", MaxAge: 400 * 24 * 3600, HttpOnly: true, SameSite: http.SameSiteLaxMode})
-		}
-	}
 	back := r.PostForm.Get("back")
 	if !ownPath.MatchString(back) {
 		back = "/"
+	}
+	lang := "en"
+	if back == "/id" || strings.HasPrefix(back, "/id/") {
+		lang = "id"
+	}
+	for name, values := range allowed {
+		if v := r.PostForm.Get(name); slices.Contains(values, v) {
+			cookie := name
+			if name == "translation" {
+				cookie += "_" + lang
+			}
+			http.SetCookie(w, &http.Cookie{Name: cookie, Value: v, Path: "/", MaxAge: 400 * 24 * 3600, HttpOnly: true, SameSite: http.SameSiteLaxMode})
+		}
 	}
 	http.Redirect(w, r, back, http.StatusSeeOther)
 }
@@ -207,6 +255,8 @@ type view struct {
 	Data               any
 	Rules              []ruleView
 	Release            string
+	Image              string // the share image's address, from the site root
+	Choices            []choiceGroup
 }
 
 type ruleView struct {
@@ -216,6 +266,23 @@ type ruleView struct {
 
 func (s *Server) show(w http.ResponseWriter, r *http.Request, name string, t *Words, path string, v view) {
 	v.Words, v.Choice, v.Release = t, choices(r, t.Lang), s.version
+	if c := v.Choice.Translation; c == "id" || c == "en" {
+		v.Choice.Translation = s.release.Translations[c].ID // the same pages, under the name the settings show
+	}
+	langs := []string{"id", "en"}
+	if t.Lang == "en" {
+		langs = []string{"en", "id"}
+	}
+	for _, lang := range langs {
+		g := choiceGroup{Lang: lang, Title: map[string]string{"id": "Indonesia", "en": "English"}[lang]}
+		for _, tr := range s.release.All {
+			if tr.Language == lang {
+				_, label, _ := strings.Cut(tr.Name, " - ")
+				g.Items = append(g.Items, translationChoice{tr.ID, label})
+			}
+		}
+		v.Choices = append(v.Choices, g)
+	}
 	v.Path, v.OtherPath = t.Prefix+path, t.OtherPrefix+path
 	if v.Path == "" {
 		v.Path = "/"
@@ -274,7 +341,7 @@ func (s *Server) home(t *Words) http.HandlerFunc {
 		data.Juz = append(data.Juz, juzView{n + 1, k, core.Surahs[k.Surah-1].Latin, core.PageOf(i)})
 	}
 	data.Credits, data.Notice = core.Credits, core.Text.Notice
-	data.Translations = []*quran.Translation{s.release.Translations["id"], s.release.Translations["en"]}
+	data.Translations = s.release.All
 	return func(w http.ResponseWriter, r *http.Request) {
 		s.show(w, r, "home.html", t, "", view{Title: t.Site + ": " + t.Tagline, Description: t.Tagline, Data: data})
 	}
@@ -325,11 +392,7 @@ func (s *Server) page(t *Words, weight, translation string, n int) (*pageView, e
 	from, to := core.PageAyat(n)
 	k := core.At(from)
 	p := &pageView{Words: t, Number: n, Juz: core.JuzOf(from), First: k, Name: core.Surahs[k.Surah-1].Latin, Drawing: template.HTML(drawing), Reviewed: core.Reviewed}
-	for _, lang := range []string{"id", "en"} {
-		if tr := s.release.Translations[lang]; tr != nil && (translation == lang || translation == "both") {
-			p.Translations = append(p.Translations, tr)
-		}
-	}
+	p.Translations = s.shown(translation)
 	for i := from; i < to; i++ {
 		k := core.At(i)
 		a := ayahView{Key: k, Arabic: core.AyahText(k.Surah, k.Ayah)}
@@ -372,6 +435,7 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 			Title:       fmt.Sprintf("%s (%s) — %s | %s", su.Latin, su.English, ref, t.Site),
 			Description: fmt.Sprintf("%s %s %s, %s %d. %s.", t.Surah, su.Latin, k, strings.ToLower(t.Page), p.Number, t.Tagline),
 			Data:        data,
+			Image:       s.shareAddress(k),
 		})
 	}
 }

@@ -32,7 +32,7 @@ python3 content/tools/review_report.py
 
 ## Translations
 
-Both come from QuranEnc.com. Its [terms](https://quranenc.com/en/home) apply wherever they are shown: no changes, name the publisher and QuranEnc.com, show the version, report mistakes to them, use the latest version. Keep the footnotes reachable.
+All come from QuranEnc.com. The first of each language in `sources.json` is its standard one, shown until a reader chooses another. Its [terms](https://quranenc.com/en/home) apply wherever they are shown: no changes, name the publisher and QuranEnc.com, show the version, report mistakes to them, use the latest version. Keep the footnotes reachable.
 
 To update one: compare the version in `sources.json` with `https://quranenc.com/api/v1/translations/list/`. If it is newer, add the new CSV, remove the old one, and update path, version and checksum in `sources.json`. Check this before every release.
 
@@ -50,3 +50,7 @@ The marks count characters in Tanzil 1.0.2; readers see 1.1. `internal/quran/rem
 | One extra space in 2:181, 8:6 and 13:37 | Skipped, in those three ayat only |
 
 Four places (listed in the report) have the same U+06E7 spelling but no mark in the source. Nothing was added there.
+
+### Left out: Indonesian Translation - Sabiq Company 1.1.3
+
+Checked on 22 December 2026 and not added: at 17:33 the text marks a footnote as `[474` without its closing bracket, so the note cannot be matched to its mark. The terms forbid changing the text. Report it to QuranEnc and add the translation once a corrected version is published.

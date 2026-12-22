@@ -13,7 +13,8 @@ type Release struct {
 	Version      string
 	Core         *Core
 	Pages        map[string]*PageFile    // by weight
-	Translations map[string]*Translation // by language
+	Translations map[string]*Translation // the standard one of each language: the first listed in sources.json
+	All          []*Translation          // every translation, in the order of sources.json
 	Lessons      []Level
 	words        []int // words in each ayah, without the basmala
 }
@@ -64,7 +65,10 @@ func OpenRelease(dir fs.FS) (*Release, error) {
 			if len(t.Ayat) != Ayat || len(t.Notes) != Ayat {
 				return nil, fmt.Errorf("%s is incomplete", p.File)
 			}
-			r.Translations[t.Language] = t
+			if r.Translations[t.Language] == nil {
+				r.Translations[t.Language] = t
+			}
+			r.All = append(r.All, t)
 		}
 	}
 	if r.Core == nil {

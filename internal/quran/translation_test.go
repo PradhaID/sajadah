@@ -12,7 +12,8 @@ func TestTranslations(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(list) != 2 || list[0].Language != "id" || list[1].Language != "en" {
+	// The first of each language is its standard one.
+	if len(list) != 5 || list[0].ID != "indonesian_affairs" || list[1].ID != "english_saheeh" {
 		t.Fatalf("got %d translations", len(list))
 	}
 	for _, tr := range list {
