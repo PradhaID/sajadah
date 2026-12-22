@@ -1,5 +1,16 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
+
+/// The language chosen in the app: 'id', 'en', or null to follow the phone.
+final languageChoice = ValueNotifier<String?>(null);
+
+/// The language in use: the chosen one, or the phone's when it is Indonesian, else English.
+String appLanguage() => languageChoice.value ?? (PlatformDispatcher.instance.locale.languageCode == 'id' ? 'id' : 'en');
+
+/// The app's words in the language in use.
+Words get words => Words._(appLanguage() == 'id');
+
 /// User-facing text in Indonesian and English.
 class Words {
   const Words._(this.id);
@@ -50,5 +61,8 @@ class Words {
   String get downloadNote => id
       ? 'Huruf atau terjemahan lain diunduh sekali (sekitar 0,3–3 MB), lalu bisa dipakai tanpa internet.'
       : 'Other letters or translations download once (about 0.3–3 MB), then work without internet.';
+  String get language => id ? 'Bahasa' : 'Language';
+  String get switchLanguage => id ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
+  String get sources => id ? 'Sumber dan lisensi' : 'Sources and licences';
   String get credit => 'Tanzil Uthmani 1.1 · tanzil.net';
 }

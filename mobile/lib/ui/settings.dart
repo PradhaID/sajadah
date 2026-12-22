@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/core.dart';
 import '../content/translation.dart';
 import '../words.dart';
 
 /// Reader settings. Each change is handed to [onChange], which downloads what it needs.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, required this.values, required this.onChange});
+  const SettingsPage({super.key, required this.values, required this.onChange, this.credits = const []});
   final Map<String, dynamic> values;
+  final List<Credit> credits;
   final Future<bool> Function(String key, Object value) onChange;
 
   @override
@@ -22,16 +24,16 @@ class _SettingsPageState extends State<SettingsPage> {
     if (!mounted) return;
     setState(() => busy = false);
     if (!ok) {
-      final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+      final t = words;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.offline)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+    final t = words;
     final v = widget.values, text = Theme.of(context).textTheme;
-    final language = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'id' ? 'id' : 'en';
+    final language = appLanguage();
     final translation = v['translation'] as String? ?? standardTranslation(language);
     Widget heading(String s) => Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
@@ -53,6 +55,18 @@ class _SettingsPageState extends State<SettingsPage> {
         absorbing: busy,
         child: ListView(
           children: [
+            heading(t.language),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(value: 'id', label: Text('🇮🇩 Indonesia')),
+                  ButtonSegment(value: 'en', label: Text('🇬🇧 English')),
+                ],
+                selected: {appLanguage()},
+                onSelectionChanged: (s) => set('language', s.first),
+              ),
+            ),
             heading(t.letters),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -97,6 +111,10 @@ class _SettingsPageState extends State<SettingsPage> {
               padding: const EdgeInsets.all(16),
               child: Text(t.downloadNote, style: text.bodySmall),
             ),
+            heading(t.sources),
+            for (final c in widget.credits)
+              ListTile(dense: true, title: Text('${c.name}, ${c.version}'), subtitle: Text('${c.licence} · ${c.url}')),
+            const SizedBox(height: 24),
           ],
         ),
       ),

@@ -358,7 +358,7 @@ func (s *Server) surahsNamed(q string) []surahView {
 			}
 		} else if len(want) >= 2 && (name == want || strings.TrimPrefix(name, "al") == want) {
 			exact = append(exact, v)
-		} else if len(want) >= 3 && (strings.Contains(name, want) || strings.Contains(plain(su.English), want)) {
+		} else if len(want) >= 3 && (strings.Contains(name, want) || strings.Contains(plain(su.English), want) || strings.Contains(plain(su.Indonesian), want)) {
 			part = append(part, v)
 		}
 	}

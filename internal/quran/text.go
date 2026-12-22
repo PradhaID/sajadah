@@ -66,14 +66,15 @@ func ParseText(data []byte) (verses []Verse, notice string, err error) {
 
 // Surah is one chapter with its names from the Tanzil metadata.
 type Surah struct {
-	Number  int    `json:"n"`
-	Ayat    int    `json:"ayat"`
-	Start   int    `json:"start"` // index of its first ayah, from 0
-	Arabic  string `json:"arabic"`
-	Latin   string `json:"latin"`
-	English string `json:"english"`
-	Place   string `json:"place"`
-	Order   int    `json:"order"` // order of revelation
+	Number     int    `json:"n"`
+	Ayat       int    `json:"ayat"`
+	Start      int    `json:"start"` // index of its first ayah, from 0
+	Arabic     string `json:"arabic"`
+	Latin      string `json:"latin"`
+	English    string `json:"english"`
+	Indonesian string `json:"indonesian"` // meaning of the name, from Indonesian Wikipedia
+	Place      string `json:"place"`
+	Order      int    `json:"order"` // order of revelation
 }
 
 // Sajda is an ayah with a prostration.

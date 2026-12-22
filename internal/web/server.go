@@ -330,8 +330,7 @@ type juzView struct {
 
 type surahView struct {
 	quran.Surah
-	Page   int
-	NewJuz int // the juz this surah starts in, when the surah before started in an earlier one; else 0
+	Page int
 }
 
 func (s *Server) home(t *Words) http.HandlerFunc {
@@ -345,9 +344,6 @@ func (s *Server) home(t *Words) http.HandlerFunc {
 	}
 	for _, su := range core.Surahs {
 		v := surahView{Surah: su, Page: core.PageOf(su.Start)}
-		if j := core.JuzOf(su.Start); su.Number == 1 || j != core.JuzOf(core.Surahs[su.Number-2].Start) {
-			v.NewJuz = j
-		}
 		data.Surahs = append(data.Surahs, v)
 	}
 	for n, i := range core.Juz {
@@ -447,7 +443,7 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 		}
 		su, ref := core.Surahs[k.Surah-1], r.PathValue("ref")
 		s.show(w, r, "reader.html", t, "/"+ref, view{
-			Title:       fmt.Sprintf("%s (%s) — %s | %s", su.Latin, su.English, ref, t.Site),
+			Title:       fmt.Sprintf("%s (%s) — %s | %s", su.Latin, meaningOf(t, su), ref, t.Site),
 			Description: fmt.Sprintf("%s %s %s, %s %d. %s.", t.Surah, su.Latin, k, strings.ToLower(t.Page), p.Number, t.Tagline),
 			Data:        data,
 			Image:       s.shareAddress(k),
@@ -589,4 +585,12 @@ func (s *Server) file(name, kind string) http.HandlerFunc {
 		w.Header().Set("Cache-Control", "public, max-age=86400")
 		w.Write(b)
 	}
+}
+
+// meaningOf gives the meaning of a surah's name in the page's language.
+func meaningOf(t *Words, su quran.Surah) string {
+	if t.Lang == "id" {
+		return su.Indonesian
+	}
+	return su.English
 }

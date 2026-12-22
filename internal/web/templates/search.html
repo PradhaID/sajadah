@@ -2,7 +2,7 @@
 <main id="main" class="home prose-page">
 <h1>{{.Search}}</h1>
 <form action="{{.Prefix}}/search" role="search" class="flex gap-2"><input type="search" name="q" required dir="auto" value="{{.Data.Query}}" aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"><button class="button primary">{{.Search}}</button></form>
-{{with .Data.Surahs}}<section><h2>{{$t.Surahs}}</h2><ul class="cards sm:grid-cols-2 lg:grid-cols-2">{{range .}}<li><a href="{{$t.Prefix}}/{{.Number}}"><span class="number">{{.Number}}</span><span class="min-w-0 flex-1"><b>{{.Latin}}</b><small>{{.English}}</small></span><span lang="ar" dir="rtl">{{.Arabic}}</span></a></li>{{end}}</ul></section>{{end}}
+{{with .Data.Surahs}}<section><h2>{{$t.Surahs}}</h2><ul class="cards sm:grid-cols-2 lg:grid-cols-2">{{range .}}<li><a href="{{$t.Prefix}}/{{.Number}}"><span class="number">{{.Number}}</span><span class="min-w-0 flex-1"><b>{{.Latin}}</b><small>{{if eq $t.Lang "id"}}{{.Indonesian}}{{else}}{{.English}}{{end}}</small></span><span lang="ar" dir="rtl">{{.Arabic}}</span></a></li>{{end}}</ul></section>{{end}}
 {{if .Data.Query}}<section aria-labelledby="found"><h2 id="found">{{if .Data.Total}}{{.Data.Total}} {{.Results}}{{else}}{{.NoResults}}{{end}}</h2>
 {{if not .Data.Total}}<p>{{.SearchHelp}}</p>{{end}}
 <ol class="results" start="1">{{range .Data.Results}}<li><h3><a href="{{$t.Prefix}}/{{.Ayah}}">{{.Name}} {{.Ayah}}</a> <span>{{$t.Words.Page}} {{.Page}}</span></h3>

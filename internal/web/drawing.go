@@ -70,13 +70,32 @@ func (s *Server) drawPage(weight string, page int, names func(surah int) string)
 		return nil, err
 	}
 	d := s.newDrawing(weight, strconv.Itoa(page), firstLine+(len(lines)-1)*lineStep+below)
+	starts := map[quran.Key]bool{}
+	for _, i := range s.release.Core.Juz[1:] { // juz 1 opens the mushaf and needs no mark
+		starts[s.release.Core.At(i)] = true
+	}
 	for n, line := range lines {
 		y := d.unit(firstLine + n*lineStep)
 		if line.Heading > 0 {
 			d.heading(y, names(line.Heading), s.release.Core.Surahs[line.Heading-1].Arabic)
 			continue
 		}
-		if err := d.line(line, y, s.release.LineAyat(s.release.Core.Lines[page-1][n], len(line.Words)), 0); err != nil {
+		ayat := s.release.LineAyat(s.release.Core.Lines[page-1][n], len(line.Words))
+		// The first ayah of a juz gets a double line under it, as some printed mushafs mark it.
+		var first []int
+		for w, k := range ayat {
+			if starts[k] {
+				first = append(first, w)
+			}
+		}
+		if boxes := s.behind(weight, line, first); len(boxes) > 0 {
+			left, right := boxes[0].x, boxes[0].x+boxes[0].w
+			for _, b := range boxes[1:] {
+				left, right = min(left, b.x), max(right, b.x+b.w)
+			}
+			d.under = &box{x: left, w: right - left}
+		}
+		if err := d.line(line, y, ayat, 0); err != nil {
 			return nil, fmt.Errorf("page %d: %w", page, err)
 		}
 	}
@@ -123,6 +142,7 @@ type drawing struct {
 	ids     map[int]int
 	shapes  map[int]string
 	alone   int    // when 1 or more: draw only this word, counted from 1
+	under   *box   // when set: a double line under these words of the next line, for the start of a juz
 	name    string // keeps shape ids apart when a document holds several drawings
 	width   int    // in font units
 }
@@ -144,6 +164,12 @@ func (d *drawing) line(line quran.DrawnLine, y int, ayat []quran.Key, only int, 
 	d.b = append(d.b, `">`...)
 	for _, r := range behind {
 		d.b = fmt.Appendf(d.b, `<rect class="mark" x="%d" y="%d" width="%d" height="%d" rx="90"/>`, r.x, r.y, r.w, r.h)
+	}
+	if u := d.under; u != nil {
+		for _, at := range []int{46, 56} {
+			d.b = fmt.Appendf(d.b, `<rect class="juz-line" x="%d" y="%d" width="%d" height="%d"/>`, u.x, d.unit(at), u.w, max(1, d.unit(3)))
+		}
+		d.under = nil
 	}
 	x := 0
 	for w, word := range line.Words {

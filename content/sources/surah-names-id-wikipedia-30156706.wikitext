@@ -1,0 +1,954 @@
+{{Quran|teks}}
+'''Surah''' ({{lang-ar|السورة|translit=al-sūrah|lit=pagar}}) adalah pembagian yang terdapat di dalam [[Al-Qur'an]]. Ada 114 surah dalam Al-Qur'an, yang masing-masing dibagi lebih lanjut menjadi [[ayat]]. Panjang surah bervariasi; surah terpendek ([[Surah Al-Kausar|Al-Kausar]]) hanya memiliki tiga ayat, sedangkan surah terpanjang ([[Surah Al-Baqarah|Al-Baqarah]]) memiliki 286 ayat. Surah-surah juga diklasifikasikan menjadi [[makiyah]] dan [[madaniyah]], tergantung pada tempat dan waktu penurunan surah tersebut. Suatu surah digolongkan sebagai makiyah jika kebanyakan atau seluruh ayatnya diturunkan di [[Makkah]] sebelum [[hijrah]]nya [[Muhammad|Nabi Muhammad]], dan digolongkan sebagai madaniyah jika diturunkan di [[Madinah]] setelah peristiwa hijrah.<ref>{{Cite journal|last=Lantong|first=M. Bekti Khudari|date=2016|title=Konsep Makkiyah dan Madaniyyah Dalam Al-Qur’an (Sebuah Analisis Historis-Filosofis)|url=https://moraref.kemenag.go.id/documents/article/98465960431714852|journal=Potret Pemikiran|volume=20|issue=1|doi=10.30984/pp.v20i1.746}}</ref><ref>{{Cite web|last=Al Fayyadl|first=Muhammad Tholhah|date=18 Maret 2021|title=Cara Menetapkan Surat Makkiyah dan Madaniyah dalam Al-Qur’an|url=https://islam.nu.or.id/post/read/127399/cara-menetapkan-surat-makkiyah-dan-madaniyah-dalam-al-qur-an|website=NU|access-date=20 April 2021}}</ref> Selain [[Surah At-Taubah]], semua surah lain diawali dengan [[basmalah]], yang juga merupakan pembatas di antara surah.<ref>{{Cite web|last=Fathurrozi|first=M.|date=10 Juni 2018|title=Mengapa Surat at-Taubah Tak Dimulai dengan Basmalah?|url=https://islam.nu.or.id/post/read/91737/mengapa-surat-at-taubah-tak-dimulai-dengan-basmalah|website=NU|access-date=20 April 2021}}</ref>
+
+Ayat dan surah diturunkan secara berangsur-angsur. Surah pertama yang diturunkan adalah [[Surah Al-'Alaq|Al-'Alaq]] ayat 1 sampai 5. Urutan surah dalam Al-Quran tidak bersifat kronologis atau tematik. Para ulama berbeda pendapat tentang asal-usul pengurutan surah dalam Al-Quran.<ref>{{Cite web|date=17 Desember 2019|title=Urutan Surah, Taufiqi atau Ijtihadi?|url=https://lajnah.kemenag.go.id/artikel/561-urutan-surah-tauqifi-atau-ijtihadi|website=Kementerian Agama Republik Indonesia|access-date=20 April 2021}}{{Pranala mati|date=Oktober 2021 |bot=InternetArchiveBot |fix-attempted=yes }}</ref> Meskipun demikian, umumnya surah-surah panjang terdapat di permulaan Al-Qur'an dan surah-surah pendek terdapat di bagian akhir Al-Qur'an, kecuali surah pertama ([[Surah Al-Fatihah]]), yang disebut sebagai "Pembuka".
+
+Surah dibaca oleh [[Muslim]] dalam [[salat]]. Surah Al-Fatihah dibaca pada setiap [[rakaat]] dan beberapa bacaan dalam salat juga melibatkan bagian-bagian dari surah.
+
+== Penamaan ==
+Pembagian [[Al-Qur'an]] menjadi surah-surah merupakan pembagian yang dituliskan oleh al-Quran sendiri. Ayat-ayat yang memuat kata "Surah" antara lain [[Surah An-Nur]] ayat 1, [[surah At-Taubah|At-Taubah]] ayat 86, dan [[Surah Al-Baqarah|Al-Baqarah]] ayat 23. Umumnya, pemberian nama surah disesuaikan dengan tema yang dibicarakan surah tersebut atau dengan nama yang telah ada dalam surah, seperti "[[Surah Al-Baqarah|al-Baqoroh]]", "[[surah Ali 'Imran|Al 'Imran]]", dan "[[Surah Al-Isra'|al-Isra']]". Dalam naskah-naskah kuno AI-Quran, nama-nama surah sering dituliskan dengan nama semisal "Surah yang membicarakan sapi betina [al-Baqarah]" atau "Surah yang membicarakan keluarga Imron [Al Imran]".
+
+Kadang juga beberapa kata atau bahkan kalimat dari suatu surah dipakai untuk menamakan surah, seperti surah "Iqra' Bismi Rabikka", "Innaa Anzalnaahu", dan "Lam Yakun". Sifat suatu surah juga dapat digunakan untuk menamakan surah itu, seperti surah "Faatihatul Kitaab", "Ummul Kitaab", "as-Sab'ul Matsani", "al-Ikhlas", dan "Nisabatur Rabbi". Nama-nama dan sifat-sifat ini telah ada pada masa awal Islam berdasarkan kesaksian asar dan sejarah. Bahkan, nama sebagian surah telah disebutkan dalam beberapa [[Hadits|hadits Nabi]], seperti surah al-Baqarah, Ali 'Imran, [[surah Hud|Hud]], dan [[Surah Al-Waqi’ah|al-Waqi'ah]] yang mengindikasikan bahwa nama surah-surah tersebut telah ditentukan pada zaman [[Muhammad]] dan bukan sesuatu yang ditentukan oleh Muhammad secara syar'i.
+
+== Daftar surah Al-Qur'an ==
+Berikut ini merupakan daftar surah dalam Al-Qur'an berdasarkan Mushaf Al-Qur'an Utsmani. Jumlah surah ada 114 surah terbagi menjadi 2 tempat pewahyuan: Makkah dan Madinah dan ayat berjumlah 6236 ayat menurut riwayat Hafsh.<ref name="hafsh">{{ar}} ''Mushaf al-Madinah an-Nabawiyah (bi-Riwayah Hafsh)''. Madinah: Mujamma' al-Malik Fahd li-Thiba'ah al-Mushaf asy-Syarif. Halaman Ba'.</ref>
+
+{| class="sortable wikitable" width=800px tableborder="1" cellspacing="0" style="padding: 0.3em; float:left; margin: 3px 3px 1em 1em; border:1px solid #060; font-size:90%; text-align:center;"
+|-
+!style="color:#ffffff; background-color:#007f00;" |#
+!style="color:#ffffff; background-color:#007f00;" |Nama Surah
+!style="color:#ffffff; background-color:#007f00;" |Bahasa Arab
+!style="color:#ffffff; background-color:#007f00;" |Arti Nama
+!style="color:#ffffff; background-color:#007f00;" |Ayat
+!style="color:#ffffff; background-color:#007f00;" |Tempat Turun
+!style="color:#ffffff; background-color:#007f00;" |Urutan Pewahyuan
+|-
+|1
+|[[Surah Al-Fatihah]]
+|<big>'''الفاتحة'''</big>
+|Pembukaan
+|7
+|[[Mekkah]]
+|5
+|-
+|2
+|[[Surah Al-Baqarah]]
+|<big>'''البقرة'''</big>
+|Sapi Betina
+|286
+|[[Madinah]]
+|87
+|-
+|3
+|[[Surah Ali 'Imran]]
+|<big>'''آل عمران'''</big>
+|Keluarga 'Imran
+|200
+|[[Madinah]]
+|89
+|-
+|4
+|[[Surah An-Nisa']]
+|<big>'''النّساء'''</big>
+|Wanita
+|176
+|[[Madinah]]
+|92
+|-
+|5
+|[[Surah Al-Ma'idah]]
+|<big>'''المائدة'''</big>
+|Jamuan (Hidangan Makanan)
+|120
+|[[Madinah]]
+|112
+|-
+|6
+|[[Surah Al-An'am]]
+|<big>'''الانعام'''</big>
+|Hewan Ternak
+|165
+|[[Mekkah]]
+|55
+|-
+|7
+|[[Surah Al-A’raf]]
+|<big>'''الأعراف'''</big>
+|Tempat yang Tertinggi
+|206
+|[[Mekkah]]
+|39
+|-
+|8
+|[[Surah Al-Anfal]]
+|<big>'''الأنفال'''</big>
+|Harta Rampasan Perang
+|75
+|[[Madinah]]
+|88
+|-
+|9
+|[[Surah At-Taubah]]
+|<big>'''التوبة'''</big>
+|Pengampunan
+|129
+|[[Madinah]]
+|113
+|-
+|10
+|[[Surah Yunus]]
+|<big>'''يونس'''</big>
+|[[Yunus|Nabi Yunus]]
+|109
+|[[Mekkah]]
+|51
+|-
+|11
+|[[Surah Hud]]
+|<big>'''هود'''</big>
+|[[Nabi Hud]]
+|123
+|[[Mekkah]]
+|52
+|-
+|12
+|[[Surah Yusuf]]
+|<big>'''يوسف'''</big>
+|[[Nabi Yusuf]]
+|111
+|[[Mekkah]]
+|53
+|-
+|13
+|[[Surah Ar-Ra’d]]
+|<big>'''الرعد'''</big>
+|Guruh (Petir)
+|43
+|[[Mekkah]]
+|96
+|-
+|14
+|[[Surah Ibrahim]]
+|<big>'''إبراهيم'''</big>
+|[[Nabi Ibrahim]]
+|52
+|[[Mekkah]]
+|72
+|-
+|15
+|[[Surah Al-Hijr]]
+|<big>'''الحجر'''</big>
+|Gunung Al-Hijr
+|99
+|[[Mekkah]]
+|54
+|-
+|16
+|[[Surah An-Nahl]]
+|<big>'''النحل'''</big>
+|Lebah
+|128
+|[[Mekkah]]
+|70
+|-
+|17
+|[[Surah Al-Isra']]
+|'''الإسراء'''
+|Perjalanan Malam
+|111
+|[[Mekkah]]
+|50
+|-
+|18
+|[[Surah Al-Kahf]]
+|<big>'''الكهف'''</big>
+|Penghuni-Penghuni Gua
+|110
+|[[Mekkah]]
+|69
+|-
+|19
+|[[Surah Maryam]]
+|<big>'''مريم'''</big>
+|[[Maryam]] (Maria)
+|98
+|[[Mekkah]]
+|44
+|-
+|20
+|[[Surah Ta Ha]]
+|<big>'''طه'''</big>
+|Ta Ha
+|135
+|[[Mekkah]]
+|45
+|-
+|21
+|[[Surah Al-Anbiya]]
+|<big>'''الأنبياء'''</big>
+|Nabi-Nabi
+|112
+|[[Mekkah]]
+|73
+|-
+|22
+|[[Surah Al-Hajj]]
+|<big>'''الحجّ'''</big>
+|Haji
+|78
+|[[Madinah]] & [[Makkah]]
+|103
+|-
+|23
+|[[Surah Al-Mu’minun]]
+|<big>'''المؤمنون'''</big>
+|Orang-Orang Mukmin
+|118
+|[[Mekkah]]
+|74
+|-
+|24
+|[[Surah An-Nur]]
+|<big>'''النور'''</big>
+|Cahaya
+|64
+|[[Madinah]]
+|102
+|-
+|25
+|[[Surah Al-Furqan]]
+|<big>'''الفرقان'''</big>
+|Pembeda
+|77
+|[[Mekkah]]
+|42
+|-
+|26
+|[[Surah Asy-Syu'ara']]
+|<big>'''الشعراء'''</big>
+|Penyair
+|227
+|[[Mekkah]]
+|47
+|-
+|27
+|[[Surah An-Naml]]
+|<big>'''النمل'''</big>
+|Semut
+|93
+|[[Mekkah]]
+|48
+|-
+|28
+|[[Surah Al-Qasas]]
+|<big>'''القصص'''</big>
+|Kisah
+|88
+|[[Mekkah]]
+|49
+|-
+|29
+|[[Surah Al-'Ankabut]]
+|<big>'''العنكبوت'''</big>
+|Laba-Laba
+|69
+|[[Mekkah]]
+|85
+|-
+|30
+|[[Surah Ar-Rum]]
+|<big>'''الروم'''</big>
+|Bangsa Romawi
+|60
+|[[Mekkah]]
+|84
+|-
+|31
+|[[Surah Luqman]]
+|<big>'''لقمان'''</big>
+|Keluarga Luqman
+|34
+|[[Mekkah]]
+|57
+|-
+|32
+|[[Surah As-Sajdah]]
+|<big>'''السجدة'''</big>
+|Sujud
+|30
+|[[Mekkah]]
+|75
+|-
+|33
+|[[Surah Al-Ahzab]]
+|<big>'''الْأحزاب'''</big>
+|Golongan-Golongan yang Bersekutu
+|73
+|[[Madinah]]
+|90
+|-
+|34
+|[[Surah Saba’]]
+|<big>'''سبأ'''</big>
+|Kaum Saba'
+|54
+|[[Mekkah]]
+|58
+|-
+|35
+|[[Surah Fatir]]
+|<big>'''فاطر'''</big>
+|Pencipta
+|45
+|[[Mekkah]]
+|43
+|-
+|36
+|[[Surah Ya Sin]]
+|<big>'''يس'''</big>
+|Yaasiin
+|83
+|[[Mekkah]]
+|41
+|-
+|37
+|[[Surah As-Saffat]]
+|<big>'''الصافات'''</big>
+|Barisan-Barisan
+|182
+|[[Mekkah]]
+|56
+|-
+|38
+|[[Surah Sad]]
+|<big>'''ص'''</big>
+|Shaad
+|88
+|[[Mekkah]]
+|38
+|-
+|39
+|[[Surah Az-Zumar]]
+|<big>'''الزمر'''</big>
+|Rombongan-Rombongan
+|75
+|[[Mekkah]]
+|59
+|-
+|40
+|[[Surah Ghafir]]
+|<big>'''غافر'''</big>
+|Yang Mengampuni
+|85
+|[[Mekkah]]
+|60
+|-
+|41
+|[[Surah Fussilat]]
+|<big>'''فصلت'''</big>
+|Yang Dijelaskan
+|54
+|[[Mekkah]]
+|61
+|-
+|42
+|[[Surah Asy-Syura]]
+|<big>'''الشورى'''</big>
+|Musyawarah
+|53
+|[[Mekkah]]
+|62
+|-
+|43
+|[[Surah Az-Zukhruf]]
+|<big>'''الزخرف'''</big>
+|Perhiasan
+|89
+|[[Mekkah]]
+|63
+|-
+|44
+|[[Surah Ad-Dukhan]]
+|<big>'''الدخان'''</big>
+|Kabut
+|59
+|[[Mekkah]]
+|64
+|-
+|45
+|[[Surah Al-Jasiyah]]
+|<big>'''الجاثية'''</big>
+|Yang Bertekuk Lutut
+|37
+|[[Mekkah]]
+|65
+|-
+|46
+|[[Surah Al-Ahqaf]]
+|<big>'''الَأحقاف'''</big>
+|Bukit-Bukit Pasir
+|35
+|[[Mekkah]]
+|66
+|-
+|47
+|[[Surah Muhammad]]
+|<big>'''محمد'''</big>
+|[[Nabi Muhammad]]
+|38
+|[[Madinah]]
+|95
+|-
+|48
+|[[Surah Al-Fath]]
+|<big>'''الفتح'''</big>
+|Kemenangan
+|29
+|[[Madinah]]
+|111
+|-
+|49
+|[[Surah Al-Hujurat]]
+|<big>'''الحجرات'''</big>
+|Kamar-Kamar
+|18
+|[[Madinah]]
+|106
+|-
+|50
+|[[Surah Qaf]]
+|<big>'''ق'''</big>
+|Qaaf
+|45
+|[[Mekkah]]
+|34
+|-
+|51
+|[[Surah Az-Zariyat]]
+|<big>'''الذاريات'''</big>
+|Angin yang Menerbangkan
+|60
+|[[Mekkah]]
+|67
+|-
+|52
+|[[Surah At-Tur]]
+|<big>'''الطور'''</big>
+|Bukit
+|49
+|[[Mekkah]]
+|76
+|-
+|53
+|[[Surah An-Najm]]
+|<big>'''النجم'''</big>
+|Bintang
+|62
+|[[Mekkah]]
+|23
+|-
+|54
+|[[Surah Al-Qamar]]
+|<big>'''القمر'''</big>
+|Bulan
+|55
+|[[Mekkah]]
+|37
+|-
+|55
+|[[Surah Ar-Rahman]]
+|<big>'''الرحمن'''</big>
+|Yang Maha Pemurah
+|78
+|[[Madinah]] & [[Mekkah]]
+|97
+|-
+|56
+|[[Surah Al-Waqi’ah]]
+|<big>'''الواقعة'''</big>
+|Hari Kiamat
+|96
+|[[Mekkah]]
+|46
+|-
+|57
+|[[Surah Al-Hadid]]
+|<big>'''الحديد'''</big>
+|Besi
+|29
+|[[Madinah]]
+|94
+|-
+|58
+|[[Surah Al-Mujadilah]]
+|<big>'''المجادلة'''</big>
+|Wanita yang Mengajukan Gugatan
+|22
+|[[Madinah]]
+|105
+|-
+|59
+|[[Surah Al-Hasyr]]
+|<big>'''الحشر'''</big>
+|Pengusiran
+|24
+|[[Madinah]]
+|101
+|-
+|60
+|[[Surah Al-Mumtahanah]]
+|<big>'''الممتحنة'''</big>
+|Wanita yang Diuji
+|13
+|[[Madinah]]
+|91
+|-
+|61
+|[[Surah As-Saff]]
+|<big>'''الصف'''</big>
+|Satu Barisan 
+|14
+|[[Madinah]]
+|109
+|-
+|62
+|[[Surah Al-Jumu’ah]]
+|<big>'''الجمعة'''</big>
+|Hari Jumat
+|11
+|[[Madinah]]
+|110
+|-
+|63
+|[[Surah Al-Munafiqun]]
+|<big>'''المنافقون'''</big>
+|Orang-Orang yang Munafik
+|11
+|[[Madinah]]
+|104
+|-
+|64
+|[[Surah At-Tagabun]]
+|<big>'''التغابن'''</big>
+|Hari Ditampakkan Kesalahan-Kesalahan
+|18
+|[[Madinah]]
+|108
+|-
+|65
+|[[Surah At-Talaq]]
+|<big>'''الطلاق'''</big>
+|Talak
+|12
+|[[Madinah]]
+|99
+|-
+|66
+|[[Surah At-Tahrim]]
+|<big>'''التحريم'''</big>
+|Mengharamkan
+|12
+|[[Madinah]]
+|107
+|-
+|67
+|[[Surah Al-Mulk]]
+|<big>'''الملك'''</big>
+|Kerajaan
+|30
+|[[Mekkah]]
+|77
+|-
+|68
+|[[Surah Al-Qalam]]
+|<big>'''القلم'''</big>
+|Pena
+|52
+|[[Mekkah]]
+|2
+|-
+|69
+|[[Surah Al-Haqqah]]
+|<big>'''الحآقة'''</big>
+|Hari Kiamat
+|52
+|[[Mekkah]]
+|78
+|-
+|70
+|[[Surah Al-Ma’arij]]
+|<big>'''المعارج'''</big>
+|Tempat Naik
+|44
+|[[Mekkah]]
+|79
+|-
+|71
+|[[Surah Nuh]]
+|<big>'''نوح'''</big>
+|[[Nabi Nuh]]
+|28
+|[[Mekkah]]
+|71
+|-
+|72
+|[[Surah Al-Jinn]]
+|<big>'''الجن'''</big>
+|Jin
+|28
+|[[Mekkah]]
+|40
+|-
+|73
+|[[Surah Al-Muzzammil]]
+|<big>'''المزمل'''</big>
+|Orang yang Berselimut
+|20
+|[[Mekkah]]
+|3
+|-
+|74
+|[[Surah Al-Muddassir]]
+|<big>'''المدثر'''</big>
+|Orang yang Berkemul
+|56
+|[[Mekkah]]
+|4
+|-
+|75
+|[[Surah Al-Qiyamah]]
+|<big>'''القيامة'''</big>
+|Kiamat
+|40
+|[[Mekkah]]
+|31
+|-
+|76
+|[[Surah Al-Insan]]
+|<big>'''الإنسان'''</big>
+|Manusia
+|31
+|[[Madinah]]
+|98
+|-
+|77
+|[[Surah Al-Mursalat]]
+|<big>'''المرسلات'''</big>
+|Malaikat-Malaikat yang Diutus
+|50
+|[[Mekkah]]
+|33
+|-
+|78
+|[[Surah An-Naba’]]
+|<big>'''النبأ'''</big>
+|Berita Besar
+|40
+|[[Mekkah]]
+|80
+|-
+|79
+|[[Surah An-Nazi’at]]
+|<big>'''النازعات'''</big>
+|Malaikat-Malaikat yang Mencabut
+|46
+|[[Mekkah]]
+|81
+|-
+|80
+|[[Surah 'Abasa]]
+|<big>'''عبس'''</big>
+|Ia Bermuka masam
+|42
+|[[Mekkah]]
+|24
+|-
+|81
+|[[Surah At-Takwir]]
+|<big>'''التكوير'''</big>
+|Menggulung
+|29
+|[[Mekkah]]
+|7
+|-
+|82
+|[[Surah Al-Infitar]]
+|<big>'''الإنفطار'''</big>
+|Terbelah
+|19
+|[[Mekkah]]
+|82
+|-
+|83
+|[[Surah Al-Mutaffifin]]
+|<big>'''المطففين'''</big>
+|Orang-Orang yang Curang
+|36
+|[[Mekkah]]
+|86
+|-
+|84
+|[[Surah Al-Insyiqaq]]
+|<big>'''الإنشقاق'''</big>
+|Terbelah
+|25
+|[[Mekkah]]
+|83
+|-
+|85
+|[[Surah Al-Buruj]]
+|<big>'''البروج'''</big>
+|Gugusan Bintang
+|22
+|[[Mekkah]]
+|27
+|-
+|86
+|[[Surah At-Tariq]]
+|<big>'''الطارق'''</big>
+|Yang Datang di Malam Hari
+|17
+|[[Mekkah]]
+|36
+|-
+|87
+|[[Surah Al-A’la]]
+|<big>'''الأعلى'''</big>
+|Yang Paling Tinggi
+|19
+|[[Mekkah]]
+|8
+|-
+|88
+|[[Surah Al-Gasyiyah]]
+|<big>'''الغاشية'''</big>
+|Hari Pembalasan
+|26
+|[[Mekkah]]
+|68
+|-
+|89
+|[[Surah Al-Fajr]]
+|<big>'''الفجر'''</big>
+|Fajar
+|30
+|[[Mekkah]]
+|10
+|-
+|90
+|[[Surah Al-Balad]]
+|<big>'''البلد'''</big>
+|Negeri
+|20
+|[[Mekkah]]
+|35
+|-
+|91
+|[[Surah Asy-Syams]]
+|<big>'''الشمس'''</big>
+|Matahari
+|15
+|[[Mekkah]]
+|26
+|-
+|92
+|[[Surah Al-Lail]]
+|<big>'''اليل'''</big>
+|Malam
+|21
+|[[Mekkah]]
+|9
+|-
+|93
+|[[Surah Ad-Duha]]
+|<big>'''الضحى'''</big>
+|Waktu Matahari Sepenggalahan Naik (Dhuha)
+|11
+|[[Mekkah]]
+|11
+|-
+|94
+|[[Surah Al-Insyirah]]
+|<big>'''الإنشراح'''</big>
+|Melapangkan
+|8
+|[[Mekkah]]
+|12
+|-
+|95
+|[[Surah At-Tin]]
+|<big>'''التينِ'''</big>
+|Buah Tin
+|8
+|[[Mekkah]]
+|28
+|-
+|96
+|[[Surah Al-'Alaq]]
+|<big>'''العلق'''</big>
+|Segumpal Darah 
+|19
+|[[Mekkah]]
+|1
+|-
+|97
+|[[Surah Al-Qadr]]
+|<big>'''القدرِ'''</big>
+|Kemuliaan
+|5
+|[[Mekkah]]
+|25
+|-
+|98
+|[[Surah Al-Bayyinah]]
+|<big>'''البينة'''</big>
+|Pembuktian
+|8
+|[[Madinah]]
+|100
+|-
+|99
+|[[Surah Az-Zalzalah]]
+|<big>'''الزلزلة'''</big>
+|Kegoncangan
+|8
+|[[Madinah]]
+|93
+|-
+|100
+|[[Surah Al-'Adiyat]]
+|<big>'''العاديات'''</big>
+|Berlari Kencang
+|11
+|[[Mekkah]]
+|14
+|-
+|101
+|[[Surah Al-Qari'ah]]
+|<big>'''القارعة'''</big>
+|Hari Kiamat
+|11
+|[[Mekkah]]
+|30
+|-
+|102
+|[[Surah At-Takasur]]
+|<big>'''التكاثر'''</big>
+|Bermegah-megahan
+|8
+|[[Mekkah]]
+|16
+|-
+|103
+|[[Surah Al-'Asr]]
+|<big>'''العصر'''</big>
+|Masa/Waktu
+|3
+|[[Mekkah]]
+|13
+|-
+|104
+|[[Surah Al-Humazah]]
+|<big>'''الهمزة'''</big>
+|Pengumpat
+|9
+|[[Mekkah]]
+|32
+|-
+|105
+|[[Surah Al-Fil]]
+|<big>'''الفيل'''</big>
+|Gajah
+|5
+|[[Mekkah]]
+|19
+|-
+|106
+|[[Surah Quraisy]]
+|<big>'''قريش'''</big>
+|Suku Quraisy
+|4
+|[[Mekkah]]
+|29
+|-
+|107
+|[[Surah Al-Ma’un]]
+|<big>'''الماعون'''</big>
+|Barang-Barang yang Berguna
+|7
+|[[Mekkah]]
+|17
+|-
+|108
+|[[Surah Al-Kausar]]
+|<big>'''الكوثر'''</big>
+|Nikmat yang Berlimpah
+|3
+|[[Mekkah]]
+|15
+|-
+|109
+|[[Surah Al-Kafirun]]
+|<big>'''الكافرون'''</big>
+|Orang-Orang Kafir
+|6
+|[[Mekkah]]
+|18
+|-
+|110
+|[[Surah An-Nasr]]
+|<big>'''النصر'''</big>
+|Pertolongan
+|3
+|[[Madinah]]
+|114
+|-
+|111
+|[[Surah Al-Lahab]]
+|<big>'''اللهب'''</big>
+|Gejolak Api/ Sabut
+|5
+|[[Mekkah]]
+|6
+|-
+|112
+|[[Surah Al-Ikhlas]]
+|<big>'''الإخلاص'''</big>
+|Keesaan Allah
+|4
+|[[Mekkah]]
+|22
+|-
+|113
+|[[Surah Al-Falaq]]
+|<big>'''الفلق'''</big>
+|Waktu Subuh
+|5
+|[[Mekkah]]
+|20
+|-
+|114
+|[[Surah An-Nas]]
+|<big>'''الناس'''</big>
+|Umat Manusia
+|6
+|[[Mekkah]]
+|21
+|}
+
+{{clear}}
+
+== Lihat pula ==
+* [[Pembagian Alquran menurut jumlah ayat]]
+
+== Pranala luar ==
+* {{id}} [http://quran.al-islam.com/Index/indexi1.asp Daftar Surah Makkiyah dan Madaniyah] {{Webarchive|url=https://web.archive.org/web/20071224193953/http://quran.al-islam.com/Index/indexi1.asp |date=2007-12-24 }}
+* {{ar}} [http://altafsir.com/MiscellaneousBooks.asp Altafsir.com]
+
+== Referensi ==
+{{reflist}}
+
+{{Navigasi Surah}}
+{{Authority control}}
+
+[[Kategori:Surah| ]]

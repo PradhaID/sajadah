@@ -103,6 +103,10 @@ func Build(src *Sources) (*Core, []Finding, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+	meanings, err := parseMeanings(src.Files["sources/surah-names-id-wikipedia-30156706.wikitext"])
+	if err != nil {
+		return nil, nil, err
+	}
 	core := &Core{Format: 1, Rules: Rules}
 	for _, s := range src.List {
 		if s.Path == "sources/quran-uthmani-1.1.txt" {
@@ -118,7 +122,10 @@ func Build(src *Sources) (*Core, []Finding, error) {
 		core.Ayat = append(core.Ayat, v.Text)
 	}
 	for _, s := range m.Suras {
-		core.Surahs = append(core.Surahs, Surah{s.Index, s.Ayas, s.Start, s.Name, s.TName, s.EName, s.Type, s.Order})
+		core.Surahs = append(core.Surahs, Surah{s.Index, s.Ayas, s.Start, s.Name, s.TName, s.EName, meanings[s.Index-1].meaning, s.Type, s.Order})
+		if meanings[s.Index-1].ayat != s.Ayas {
+			return nil, nil, fmt.Errorf("surah %d: Wikipedia counts %d ayat, the metadata %d", s.Index, meanings[s.Index-1].ayat, s.Ayas)
+		}
 		length := 0
 		if first, ok := index[Key{s.Index, 1}]; ok && s.Index != 1 && s.Index != 9 {
 			starts := Words([]rune(core.Ayat[first]))

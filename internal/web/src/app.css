@@ -137,6 +137,7 @@
 
   .mushaf { @apply block w-full h-auto cursor-pointer; fill: var(--color-ink); }
   .mushaf rect.head { fill: var(--color-chosen); stroke: var(--color-gold); stroke-width: 14; }
+  .mushaf rect.juz-line { fill: var(--color-gold); }
   .mushaf rect.head-in { fill: none; stroke: var(--color-gold); stroke-width: 5; opacity: .7; }
   .mushaf rect.head-star { fill: var(--color-paper); stroke: var(--color-gold); stroke-width: 9; }
   .mushaf circle.head-dot { fill: var(--color-gold); }
@@ -194,8 +195,6 @@
   .cards { @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-3; }
   .cards a { @apply flex min-h-14 items-center gap-3 rounded-xl border border-line bg-paper px-3 py-2.5 no-underline transition-[background-color,border-color] hover:border-control hover:bg-raised hover:no-underline; }
   .cards b { @apply block font-medium; }
-  .cards .juz-break { @apply col-span-full mt-2 flex items-center gap-3 text-xs font-medium tracking-wide text-soft uppercase first:mt-0; }
-  .cards .juz-break::after { content: ""; @apply h-px flex-1 bg-line; }
   .cards small { @apply block text-soft; }
   /* An eight-pointed frame around the number, as in many printed mushafs. */
   .cards .number { @apply grid size-9 flex-none place-items-center bg-raised text-sm font-medium text-brand tabular-nums; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }

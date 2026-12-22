@@ -47,7 +47,7 @@ class _ContentsState extends State<Contents> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+    final t = words;
     final text = Theme.of(context).textTheme;
     Widget empty(String s) => Center(
       child: Padding(
@@ -90,7 +90,7 @@ class _ContentsState extends State<Contents> {
         ListTile(
           leading: CircleAvatar(radius: 16, child: Text('${s.number}', style: text.labelMedium)),
           title: Text(s.latin),
-          subtitle: Text('${s.english} · ${t.ayat(s.ayat)}'),
+          subtitle: Text('${s.meaning(appLanguage())} · ${t.ayat(s.ayat)}'),
           trailing: Text(s.arabic, textDirection: TextDirection.rtl, style: text.titleMedium),
           onTap: () => Navigator.pop(context, '${s.number}:1'),
         ),

@@ -40,13 +40,13 @@ class SajadahApp extends StatelessWidget {
       colorSchemeSeed: const Color(0xff0b6b3a),
       scaffoldBackgroundColor: b == Brightness.dark ? const Color(0xff121411) : const Color(0xfff4ecdd),
     );
-    return ValueListenableBuilder(
-      valueListenable: themeChoice,
-      builder: (context, mode, _) => MaterialApp(
+    return ListenableBuilder(
+      listenable: Listenable.merge([themeChoice, languageChoice]),
+      builder: (context, _) => MaterialApp(
         title: 'Sajadah',
         theme: theme(Brightness.light),
         darkTheme: theme(Brightness.dark),
-        themeMode: mode,
+        themeMode: themeChoice.value,
         home: const Start(),
       ),
     );
@@ -72,9 +72,7 @@ class Settings {
   String get weight => values['weight'] == 'light' ? 'light' : 'bold';
 
   /// The chosen translation, or the standard one of the phone's language.
-  String get translation =>
-      values['translation'] as String? ??
-      standardTranslation(WidgetsBinding.instance.platformDispatcher.locale.languageCode);
+  String get translation => values['translation'] as String? ?? standardTranslation(appLanguage());
 
   void set(String key, Object value) {
     values[key] = value;
@@ -166,6 +164,7 @@ class _StartState extends State<Start> {
     store = ContentStore(root);
     settings = Settings.open(store!.user);
     themeChoice.value = themeOf(settings!.values['theme']);
+    languageChoice.value = settings!.values['language'] as String?;
     final here = store!.installed(needed);
     if (here != null) return _open(here);
     await _ask();
@@ -205,6 +204,7 @@ class _StartState extends State<Start> {
     final old = settings!.values[key];
     settings!.set(key, value);
     themeChoice.value = themeOf(settings!.values['theme']);
+    languageChoice.value = settings!.values['language'] as String?;
     if (key == 'theme' || key == 'tajweed') {
       setState(() {});
       return true;
@@ -226,6 +226,7 @@ class _StartState extends State<Start> {
       } else {
         settings!.set(key, old);
       }
+      languageChoice.value = settings!.values['language'] as String?;
       return false;
     }
     await _open(here);
@@ -242,11 +243,29 @@ class _StartState extends State<Start> {
       translation = t;
     });
     unawaited(store!.clean());
+    if (!_checked) unawaited(_update(m));
+  }
+
+  bool _checked = false;
+
+  /// Once per launch, when online: fetches newer content in the background and switches to it when it is
+  /// complete and checked. Reading never waits for this, and any failure keeps the content in use.
+  Future<void> _update(Manifest now) async {
+    _checked = true;
+    try {
+      final m = await ContentStore.fetchManifest(Uri.parse(contentUrl));
+      if (m.version == now.version) return;
+      await store!.sync(Uri.parse(contentUrl), m, needed);
+      final here = store!.installed(needed);
+      if (here != null && mounted) await _open(here);
+    } on Object {
+      // Offline or a failed download: try again next launch.
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+    final t = words;
     if (core != null && pages != null) {
       return Reader(
         key: ValueKey('${pages!.weight} ${translation!.id}'),
@@ -395,12 +414,11 @@ class _ReaderState extends State<Reader> {
     // The ayah stays chosen after the sheet closes, until another tap.
   }
 
-  String surahOf(int page) =>
-      widget.core.surahs[int.parse(widget.core.keyAt(widget.core.pages[page - 1]).split(':')[0]) - 1].latin;
+  Surah surahOf(int page) => widget.core.surahs[widget.core.surahOf(widget.core.pages[page - 1]) - 1];
 
   @override
   Widget build(BuildContext context) {
-    final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+    final t = words;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final count = widget.pages.pageCount;
     return Scaffold(
@@ -412,9 +430,28 @@ class _ReaderState extends State<Reader> {
               child: Row(
                 children: [
                   IconButton(icon: const Icon(Icons.menu), tooltip: t.contents, onPressed: openContents),
-                  Text(surahOf(current), style: Theme.of(context).textTheme.titleSmall),
+                  Text(surahOf(current).latin, style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(width: 8),
+                  // The surah's Arabic name is its title, not Quran text.
+                  Text(
+                    surahOf(current).arabic,
+                    textDirection: TextDirection.rtl,
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.primary),
+                  ),
                   const Spacer(),
                   Text('$current', style: Theme.of(context).textTheme.titleSmall),
+                  // The language to switch to, as a flag, like the website's chip.
+                  IconButton(
+                    tooltip: t.switchLanguage,
+                    onPressed: () async {
+                      final ok = await widget.onSettings('language', appLanguage() == 'id' ? 'en' : 'id');
+                      if (!ok && context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(words.offline)));
+                      }
+                    },
+                    icon: Text(appLanguage() == 'id' ? '🇬🇧' : '🇮🇩', style: const TextStyle(fontSize: 20)),
+                  ),
                   IconButton(
                     icon: const Icon(Icons.tune),
                     tooltip: t.settings,
@@ -423,6 +460,7 @@ class _ReaderState extends State<Reader> {
                       MaterialPageRoute<void>(
                         builder: (_) => SettingsPage(
                           values: widget.settings.values,
+                          credits: widget.core.credits,
                           onChange: (k, v) async {
                             final ok = await widget.onSettings(k, v);
                             if (mounted) setState(() {});
@@ -518,70 +556,70 @@ class _AyahSheetState extends State<AyahSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+    final t = words;
     final [s, a] = widget.ayah.split(':').map(int.parse).toList();
     final surah = widget.core.surahs[s - 1], share = a / surah.ayat;
     final text = Theme.of(context).textTheme;
+    // The whole sheet scrolls and can be pulled up to nearly full height, so the note is reachable after any
+    // translation, also while the keyboard is open.
     return Padding(
-      padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text('${surah.latin} · ${widget.ayah}', style: text.titleLarge)),
-              IconButton(
-                tooltip: t.bookmark,
-                isSelected: widget.bookmarks.has(widget.ayah),
-                icon: const Icon(Icons.bookmark_border),
-                selectedIcon: const Icon(Icons.bookmark),
-                onPressed: () => setState(() => widget.bookmarks.toggle(widget.ayah)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text('${t.ayahOf(a, surah.ayat)} · ${(share * 100).round()}%', style: text.bodySmall),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: LinearProgressIndicator(value: share, minHeight: 4),
-          ),
-          const SizedBox(height: 16),
-          // The translation exactly as published, then its footnotes and its credit.
-          ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .35),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.translation.ayat[widget.core.indexOf(s, a)],
-                    style: text.bodyLarge?.copyWith(height: 1.55),
-                  ),
-                  if (widget.translation.notes[widget.core.indexOf(s, a)].isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Text(widget.translation.notes[widget.core.indexOf(s, a)], style: text.bodySmall),
-                  ],
-                  const SizedBox(height: 8),
-                  Text(widget.translation.credit, style: text.labelSmall?.copyWith(color: text.bodySmall?.color)),
-                ],
-              ),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: .55,
+        minChildSize: .3,
+        maxChildSize: .95,
+        builder: (context, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text('${surah.latin} · ${widget.ayah}', style: text.titleLarge)),
+                IconButton(
+                  tooltip: t.bookmark,
+                  isSelected: widget.bookmarks.has(widget.ayah),
+                  icon: const Icon(Icons.bookmark_border),
+                  selectedIcon: const Icon(Icons.bookmark),
+                  onPressed: () => setState(() => widget.bookmarks.toggle(widget.ayah)),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 16),
-          const Divider(height: 1),
-          const SizedBox(height: 12),
-          Text(t.note.toUpperCase(), style: text.labelSmall?.copyWith(letterSpacing: .8)),
-          const SizedBox(height: 8),
-          TextField(
-            controller: note,
-            minLines: 3,
-            maxLines: 6,
-            decoration: InputDecoration(hintText: t.noteHint, border: const OutlineInputBorder()),
-            onChanged: (v) => widget.notes.set(widget.ayah, v),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text('${t.ayahOf(a, surah.ayat)} · ${(share * 100).round()}%', style: text.bodySmall),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: LinearProgressIndicator(value: share, minHeight: 4),
+            ),
+            const SizedBox(height: 16),
+            // The translation exactly as published, then its footnotes and its credit.
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(widget.translation.ayat[widget.core.indexOf(s, a)], style: text.bodyLarge?.copyWith(height: 1.55)),
+                if (widget.translation.notes[widget.core.indexOf(s, a)].isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(widget.translation.notes[widget.core.indexOf(s, a)], style: text.bodySmall),
+                ],
+                const SizedBox(height: 8),
+                Text(widget.translation.credit, style: text.labelSmall?.copyWith(color: text.bodySmall?.color)),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const Divider(height: 1),
+            const SizedBox(height: 12),
+            Text(t.note.toUpperCase(), style: text.labelSmall?.copyWith(letterSpacing: .8)),
+            const SizedBox(height: 8),
+            TextField(
+              controller: note,
+              minLines: 3,
+              maxLines: 6,
+              decoration: InputDecoration(hintText: t.noteHint, border: const OutlineInputBorder()),
+              onChanged: (v) => widget.notes.set(widget.ayah, v),
+            ),
+          ],
+        ),
       ),
     );
   }

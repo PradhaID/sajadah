@@ -3,9 +3,19 @@ import 'dart:io';
 
 /// One surah, as in the core pack.
 class Surah {
-  Surah(this.number, this.ayat, this.start, this.arabic, this.latin, this.english);
+  Surah(this.number, this.ayat, this.start, this.arabic, this.latin, this.english, this.indonesian);
   final int number, ayat, start;
   final String arabic, latin, english;
+  final String indonesian; // meaning of the name, from Indonesian Wikipedia (CC BY-SA 4.0)
+
+  /// The meaning of the name in [language].
+  String meaning(String language) => language == 'id' && indonesian.isNotEmpty ? indonesian : english;
+}
+
+/// A source whose licence asks to be credited, as listed in the core pack.
+class Credit {
+  Credit(this.name, this.version, this.url, this.licence);
+  final String name, version, url, licence;
 }
 
 /// The printed line of a page: a heading, a basmala, or text starting at [surah]:[ayah], word [word].
@@ -17,7 +27,10 @@ class PrintedLine {
 
 /// The parts of the core pack the reader uses. Ayah text is kept exactly as stored, never changed.
 class Core {
-  Core._(this.surahs, this.ayat, this.basmala, this.pages, this.juz, this.lines, this._words);
+  Core._(this.surahs, this.ayat, this.basmala, this.pages, this.juz, this.lines, this._words, this.credits);
+
+  /// Every source the core pack credits, with its version and licence.
+  final List<Credit> credits;
 
   /// Reads the plain (unpacked) core pack.
   factory Core.parse(String json) {
@@ -31,6 +44,7 @@ class Core {
           s['arabic'] as String,
           s['latin'] as String,
           s['english'] as String,
+          s['indonesian'] as String? ?? '',
         ),
     ];
     final ayat = (j['ayat'] as List).cast<String>();
@@ -60,6 +74,10 @@ class Core {
       (j['juz'] as List).cast<int>(),
       lines,
       words,
+      [
+        for (final c in j['credits'] as List? ?? const [])
+          Credit(c['name'] as String, c['version'] as String, c['url'] as String, c['licence'] as String),
+      ],
     );
   }
 
