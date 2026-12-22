@@ -144,6 +144,7 @@ func New(release *quran.Release) (*Server, error) {
 	}
 	// A load balancer can ask whether the content opened.
 	s.shareRoutes()
+	s.packRoutes()
 	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		fmt.Fprintln(w, s.release.Version)

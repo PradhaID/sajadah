@@ -16,7 +16,9 @@ type Release struct {
 	Translations map[string]*Translation // the standard one of each language: the first listed in sources.json
 	All          []*Translation          // every translation, in the order of sources.json
 	Lessons      []Level
-	words        []int // words in each ayah, without the basmala
+	Manifest     []byte            // manifest.json as built, for the app to download
+	Files        map[string][]byte // the packs it names, compressed and checked, by file name
+	words        []int             // words in each ayah, without the basmala
 }
 
 // OpenRelease reads the output of cmd/build-content and checks every file against the manifest. The manifest itself
@@ -30,7 +32,7 @@ func OpenRelease(dir fs.FS) (*Release, error) {
 	if err := json.Unmarshal(raw, &m); err != nil {
 		return nil, err
 	}
-	r := &Release{Version: m.Version, Pages: map[string]*PageFile{}, Translations: map[string]*Translation{}}
+	r := &Release{Version: m.Version, Pages: map[string]*PageFile{}, Translations: map[string]*Translation{}, Manifest: raw, Files: map[string][]byte{}}
 	coreHash, lessons := "", []byte(nil)
 	for _, p := range m.Packs {
 		file, err := fs.ReadFile(dir, p.File)
@@ -41,6 +43,7 @@ func OpenRelease(dir fs.FS) (*Release, error) {
 		if err != nil {
 			return nil, err
 		}
+		r.Files[p.File] = file
 		weight, isPages := strings.CutPrefix(p.Name, "pages-")
 		switch {
 		case p.Name == "core":

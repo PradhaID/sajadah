@@ -1,0 +1,105 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../content/translation.dart';
+import '../words.dart';
+
+/// Reader settings. Each change is handed to [onChange], which downloads what it needs.
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key, required this.values, required this.onChange});
+  final Map<String, dynamic> values;
+  final Future<bool> Function(String key, Object value) onChange;
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  bool busy = false;
+
+  Future<void> set(String key, Object value) async {
+    setState(() => busy = true);
+    final ok = await widget.onChange(key, value);
+    if (!mounted) return;
+    setState(() => busy = false);
+    if (!ok) {
+      final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.offline)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Words.of(WidgetsBinding.instance.platformDispatcher.locale);
+    final v = widget.values, text = Theme.of(context).textTheme;
+    final language = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'id' ? 'id' : 'en';
+    final translation = v['translation'] as String? ?? standardTranslation(language);
+    Widget heading(String s) => Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
+      child: Text(s.toUpperCase(), style: text.labelSmall?.copyWith(letterSpacing: .8)),
+    );
+    // The phone's language first, as on the website.
+    final ids = translationNames.keys.toList()
+      ..sort(
+        (a, b) => (a.startsWith(language == 'id' ? 'indonesian' : 'english') ? 0 : 1).compareTo(
+          b.startsWith(language == 'id' ? 'indonesian' : 'english') ? 0 : 1,
+        ),
+      );
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(t.settings),
+        bottom: busy ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator()) : null,
+      ),
+      body: AbsorbPointer(
+        absorbing: busy,
+        child: ListView(
+          children: [
+            heading(t.letters),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SegmentedButton<String>(
+                segments: [
+                  ButtonSegment(value: 'bold', label: Text(t.bold)),
+                  ButtonSegment(value: 'light', label: Text(t.light)),
+                ],
+                selected: {v['weight'] == 'light' ? 'light' : 'bold'},
+                onSelectionChanged: (s) => set('weight', s.first),
+              ),
+            ),
+            heading(t.theme),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SegmentedButton<String>(
+                segments: [
+                  ButtonSegment(value: 'auto', label: Text(t.auto)),
+                  ButtonSegment(value: 'light', label: Text(t.lightTheme)),
+                  ButtonSegment(value: 'dark', label: Text(t.darkTheme)),
+                ],
+                selected: {v['theme'] as String? ?? 'auto'},
+                onSelectionChanged: (s) => set('theme', s.first),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SwitchListTile(
+              title: Text(t.tajweedColours),
+              subtitle: Text(t.notReviewed),
+              value: v['tajweed'] as bool? ?? true,
+              onChanged: (on) => set('tajweed', on),
+            ),
+            heading(t.translationLabel),
+            RadioGroup<String>(
+              groupValue: translation,
+              onChanged: (id) => id == null ? null : set('translation', id),
+              child: Column(
+                children: [for (final id in ids) RadioListTile<String>(value: id, title: Text(translationNames[id]!))],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(t.downloadNote, style: text.bodySmall),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

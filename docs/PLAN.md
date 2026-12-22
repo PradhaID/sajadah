@@ -113,6 +113,8 @@ Each phase ends only when its exit checks pass.
 
 - Sync as described above, native reader, search, bookmarks, notes, last-read, settings.
 
+**Progress (22 December 2026):** `mobile/` started ([decision 0008](decisions/0008-mobile-app.md)). Built: the website serves the packs with resume, the app downloads `core` and one page weight after showing the size, checks every file, switches in one rename and keeps `user/` untouched; pages are drawn natively and turned right to left; the last page is remembered. Tested without a device: offline reopen, interrupted download, damaged pack, failed update, preserved notes, and the ayah of every word on the required pages against the website. Not yet: notes, search, bookmarks, settings, translations, the signed manifest, and every check on a real phone.
+
 **Exit, on real devices:** after one sync, airplane mode supports restart, all 604 pages, search and settings; an interrupted download resumes; a corrupted pack is rejected; an update preserves notes; opens to the last page within 2 seconds on a mid-range Android phone.
 
 ### Phase 4: Lessons

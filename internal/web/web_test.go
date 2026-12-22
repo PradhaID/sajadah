@@ -1,6 +1,8 @@
 package web
 
 import (
+	"bytes"
+	"encoding/json"
 	"encoding/xml"
 	"html"
 	"io"
@@ -378,5 +380,35 @@ func TestSigns(t *testing.T) {
 	}
 	if body := get(s, "/id/waqf").Body.String(); strings.Count(body, `class="mushaf word"`) != len(signs) {
 		t.Error("the waqf page lacks a sign")
+	}
+}
+
+func TestPacks(t *testing.T) {
+	h := open(t)
+	get := func(path, rng string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest("GET", path, nil)
+		if rng != "" {
+			r.Header.Set("Range", rng)
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w
+	}
+	m := get("/packs/manifest.json", "")
+	var manifest quran.Manifest
+	if m.Code != 200 || json.Unmarshal(m.Body.Bytes(), &manifest) != nil || len(manifest.Packs) == 0 {
+		t.Fatalf("manifest: %d", m.Code)
+	}
+	p := manifest.Packs[0]
+	whole := get("/packs/"+p.File, "")
+	if whole.Code != 200 || whole.Body.Len() != p.Size {
+		t.Fatalf("%s: %d, %d bytes, want %d", p.File, whole.Code, whole.Body.Len(), p.Size)
+	}
+	part := get("/packs/"+p.File, "bytes=100-")
+	if part.Code != 206 || !bytes.Equal(part.Body.Bytes(), whole.Body.Bytes()[100:]) {
+		t.Fatalf("range: %d", part.Code)
+	}
+	if c := get("/packs/sources.json", "").Code; c != 404 {
+		t.Fatalf("unlisted file: %d", c)
 	}
 }

@@ -2,7 +2,7 @@
 
 Sajadah: Quran reading and tajweed learning first, later prayer times, qibla and how to pray. A Go website (quran.pradha.id) and a native Flutter app.
 
-**Status:** Phase 2 (web reader) in [docs/PLAN.md](docs/PLAN.md). Built: all Phase 1 content (see [content/README.md](content/README.md)) and the first part of the website: reader, contents, translations, page turning, settings, notes, last read, text search, tajweed and waqf guides without explanations, and date marks ([decision 0006](docs/decisions/0006-web-reader.md)). Not built: lesson explanations. All old addresses open, but the 32 lessons have only a title and, for 9 of them, examples taken from the tajweed marks. Nothing is deployed. The tajweed is **not reviewed**. No app code yet. Read that and [docs/RESEARCH.md](docs/RESEARCH.md) before starting work. The Arabic text is Tanzil Uthmani 1.1 ([decision 0001](docs/decisions/0001-madinah-text.md)). Update this file when commands or status change.
+**Status:** Phase 2 (web reader) in [docs/PLAN.md](docs/PLAN.md). Built: all Phase 1 content (see [content/README.md](content/README.md)) and the first part of the website: reader, contents, translations, page turning, settings, notes, last read, text search, tajweed and waqf guides without explanations, and date marks ([decision 0006](docs/decisions/0006-web-reader.md)). Not built: lesson explanations. All old addresses open, but the 32 lessons have only a title and, for 9 of them, examples taken from the tajweed marks. Nothing is deployed. The tajweed is **not reviewed**. The Flutter app in `mobile/` has begun ([decision 0008](docs/decisions/0008-mobile-app.md)): first download, checked sync and the page reader; no notes, search or settings yet. Read that and [docs/RESEARCH.md](docs/RESEARCH.md) before starting work. The Arabic text is Tanzil Uthmani 1.1 ([decision 0001](docs/decisions/0001-madinah-text.md)). Update this file when commands or status change.
 
 ## Quran content: absolute rules
 
@@ -55,6 +55,8 @@ If a content check fails, stop and report it. Do not weaken the check.
 Rendering pages to always include: 1, 2, 19, 50, 187, 226, 236, 293, 440, 604, plus any page that previously broke.
 
 Build content: `go run ./cmd/build-content`; after a content change also `python3 content/tools/draw_pages.py`, then build again. Output goes to `build/`, which is generated.
+
+Run the app: `cd mobile && flutter test` (needs `build/content`). On a phone, with the website running locally: `adb reverse tcp:8080 tcp:8080`, then `flutter run --dart-define=CONTENT_URL=http://127.0.0.1:8080/packs/`. After a content change: `go test ./internal/quran -run TestMobileFixture -update`.
 
 Run the website: `npm install` once, `npm run build` after changing `internal/web/src` or the templates, then `go run ./cmd/server` (http://localhost:8080). `internal/web/static/app.css` and `reader.js` are generated. The web tests need `build/content`.
 

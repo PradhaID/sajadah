@@ -283,6 +283,10 @@ function reader(book: HTMLElement) {
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || document.querySelector("dialog[open]")) return;
     if (e.target instanceof Element && e.target.closest("input,textarea,select")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      return stepAyah(e.key === "ArrowDown" ? 1 : -1);
+    }
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     turn(e.key === "ArrowLeft" ? 1 : -1);
@@ -321,6 +325,27 @@ function reader(book: HTMLElement) {
     p.textContent = `${picked[0]}–${picked.at(-1)!.split(":")[1]}: ${picked.length} ${tools.dataset.pickedText}`;
     const last = all.indexOf(picked.at(-1)!);
     byId<HTMLButtonElement>("next-ayah")!.hidden = last < 0 || last === all.length - 1;
+  }
+  // The glyphs of an ayah on the open pages, for placing the callout and for keyboard moves.
+  const glyphsOf = (key: string) => shown(current).flatMap((n) => [...slides[n - 1]!.querySelectorAll(`g[data-a="${key}"]`)]);
+  // Down and Up move to the next or previous ayah, turning the page past the first or last one on it.
+  function stepAyah(dir: 1 | -1) {
+    const all = order();
+    const at = open ? all.indexOf(open) : -1;
+    const to = at < 0 ? (dir > 0 ? all[0] : all.at(-1)) : all[at + dir];
+    if (to) return show(to, glyphsOf(to)[0] ?? null);
+    const before = all.join();
+    turn(dir);
+    const t0 = performance.now();
+    const wait = () => {
+      const now = order();
+      if (now.length && now.join() !== before) {
+        const k = dir > 0 ? now[0]! : now.at(-1)!;
+        return show(k, glyphsOf(k)[0] ?? null);
+      }
+      if (performance.now() - t0 < 1500) requestAnimationFrame(wait);
+    };
+    requestAnimationFrame(wait);
   }
   function show(key: string, word: Element | null, extend = false, quiet = false) {
     open = key;
@@ -370,9 +395,14 @@ function reader(book: HTMLElement) {
       sheet.setAttribute("popover", "auto");
       sheet.showPopover();
       const r = word.getBoundingClientRect(), w = sheet.offsetWidth, h = sheet.offsetHeight;
-      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8), below = r.bottom + 12 + h < innerHeight;
+      // Keep the whole ayah readable: below its last line, else above its first line, else beside the word as before.
+      const boxes = glyphsOf(open).map((g) => g.getBoundingClientRect()).filter((b) => b.height > 0);
+      const top = Math.min(r.top, ...boxes.map((b) => b.top)), bottom = Math.max(r.bottom, ...boxes.map((b) => b.bottom));
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      const fitsBelow = bottom + 12 + h < innerHeight, fitsAbove = top - h - 12 >= 8;
+      const below = fitsBelow || (!fitsAbove && r.bottom + 12 + h < innerHeight);
       sheet.style.left = `${left}px`;
-      sheet.style.top = `${below ? r.bottom + 12 : Math.max(8, r.top - h - 12)}px`;
+      sheet.style.top = `${fitsBelow ? bottom + 12 : fitsAbove ? top - h - 12 : below ? r.bottom + 12 : Math.max(8, r.top - h - 12)}px`;
       sheet.style.setProperty("--arrow-x", `${Math.min(Math.max(20, r.left + r.width / 2 - left), w - 20)}px`);
       sheet.classList.toggle("below", below);
       sheet.classList.toggle("above", !below);
