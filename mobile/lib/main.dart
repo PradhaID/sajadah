@@ -372,6 +372,7 @@ class _ReaderState extends State<Reader> {
           index: () => index,
           bookmarks: widget.bookmarks.keys,
           notes: widget.notes.values,
+          user: widget.bookmarks.file.parent,
         ),
       ),
     );

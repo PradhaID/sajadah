@@ -1,0 +1,20 @@
+[[Berkas:kalkalah.PNG|jmpl|Lafaz kalkalah.]]
+
+'''Kalkalah''' atau '''qalqalah''' ([[bahasa Arab]]: قلقلة, ''"qalqalat"'') adalah bacaan pada huruf-huruf kalkalah dengan bunyi seakan-akan berdetik atau memantul. Huruf kalkalah ada lima yaitu ba ('''<big>ب</big>'''), jim ('''<big>ج</big>'''), dal ('''<big>د</big>'''), ta ('''<big>ط</big>'''), dan qaf ('''<big>ق</big>''').<ref name="KBBIDkalkalah">{{id}} Pusat Bahasa Departemen Pendidikan Republik Indonesia {{cite web|url=https://kbbi.kemdikbud.go.id/entri/{{urlencode:kalkalah|WIKI}}|title=Arti kata kalkalah pada Kamus Besar Bahasa Indonesia dalam jaringan|accessdate=2020-02-2}}</ref> Kalkalah terbagi menjadi dua jenis:
+
+* Kalkalah Sugra yaitu apabila salah satu daripada huruf kalkalah itu berbaris mati dan baris matinya adalah asli karena harakat sukun dan bukan karena ''waqaf''.
+:Contoh: '''<big>يَطْمَعُوْنَ</big>''', '''<big>يَدْعُوْنَ</big>'''
+* Kalkalah Kubra yaitu apabila salah satu daripada huruf kalkalah itu dimatikan karena ''waqaf'' atau berhenti. Dalam keadaan ini, kalkalah dilakukan apabila bacaan di-''waqaf''-kan tetapi tidak di-kalkalah-kan apabila bacaan diteruskan.
+:Contoh: '''<big>الْفَلَقٍ</big>''', '''<big>عَلَقٍ</big>'''
+
+== Lihat pula ==
+* [[Tajwid]]
+* [[Harakat]]
+
+== Referensi ==
+{{reflist}}
+
+{{arab-stub}}
+
+[[Kategori:Tajwid]]
+[[Kategori:Bahasa Arab]]

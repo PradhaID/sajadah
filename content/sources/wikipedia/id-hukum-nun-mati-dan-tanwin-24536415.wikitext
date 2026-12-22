@@ -1,0 +1,62 @@
+[[Berkas:Al-baqarah 145 tajwid nun tanwin.PNG|jmpl|400px|Potongan ayat [[Surah Al-Baqarah]] ayat 145. Keterangan tajwid: <font color="#ff0000">Izhar halqi</font>, <font color="#008000">Idgham</font>, <font color="#0000ff">Ikhfa Haqiqi</font>, <font color="#800080">Iqlab</font>]]
+
+'''Hukum nun mati''' (sukun) '''dan tanwin''' adalah salah satu [[tajwid]] yang terdapat dalam [[Al-Qur'an]]. Hukum ini berlaku jika nun mati atau tanwin bertemu huruf-huruf tertentu. Hukum ini terdiri dari 4 jenis, yaitu izhar, idgam, iqlab, dan ikhfa.
+
+== Izhar ==
+'''Izhar''' terbagi menjadi dua bagian yaitu:
+===Izhar halqi===
+Jika nun mati atau tanwin bertemu/menghadap salah satu huruf izhar yaitu Ghain ('''غ'''), Ain ('''ع'''), Hamzah ('''ء'''), Haa ('''ه'''), kha ('''خ''') dan Ha ('''ح''') cara membacanya jelas, dan terang tidak diperbolehkan untuk mendengung.<ref>[https://m.mediaindonesia.com/humaniora/434447/macam-macam-ilmu-tajwid-yang-benar-beserta-contohnya%23:~:text%3DIzhar%2520halqi%2520adalah%2520hukum%2520bacaan,%27%252C%2520Ghain%252C%2520Ha%27.&ved=2ahUKEwjekvar_5j4AhUX-DgGHY3tCcwQFnoECA0QBQ&usg=AOvVaw1l8IPUGsp2RjVGQ-zMoS1w Macam-macam Ilmu Tajwid yang Benar Beserta Contohnya] — Media Indonesia</ref>
+====Contoh====
+::<big>'''وَّاٰمَنَهُمْ مِّنْ خَوْفٍ'''</big>
+Wa aamanahum min khouf.
+
+===Izhar syafawi===
+{{selfref|Lihat [[hukum mim mati#Izhar syafawi]].}}
+
+== Idgham ==
+{{utama|Idgham}}
+Hukum bacaan ini terbagi menjadi dua bagian, yaitu:
+
+=== Idgham bi ghunnah ===
+Jika nun mati atau tanwin bertemu huruf huruf seperti: mim (<big>'''م'''</big>), nun ('''<big>ن</big>''') wau ('''<big>و</big>'''), dan ya' ('''<big>ي</big>'''),maka cara bacanya dengan memasukan ke huruf selanjutnya dengan dengung, ia harus dibaca dengan ditahan.
+:Contoh: '''<big>فِيْ عَمَدٍ مُّمَدَّدَةٍ</big>''' harus dibaca '''Fī ʿamadim mumaddadah'''.
+
+=== Idgham bila ghunnah ===
+Jika nun mati atau tanwin bertemu huruf-huruf seperti ra' ('''<big>ر</big>''') dan lam ('''<big>ل</big>'''), maka ia dibaca tanpa ditahan.
+:Contoh: '''<big>مَنْ لَمْ</big>''' harus dibaca '''Mal lam'''
+
+=== Pengecualian ===
+Jika nun mati bertemu dengan keenam huruf idgam tersebut tetapi ditemukan dalam satu kata, seperti '''<big>بُنْيَانٌ</big>''', '''<big>اَدُّنْيَا</big>''', '''<big>قِنْوَانٌ</big>''', dan '''<big>صِنْوَانٌ</big>''', maka nun mati atau tanwin tersebut dibaca jelas.
+
+Selain itu terdapat juga '''idgham mutamathilain''', '''mutaqarribain''' dan '''mutajanisain'''.
+
+== Iqlab ==
+{{main|Iqlab}}
+Hukum ini terjadi apabila nun mati atau tanwin bertemu dengan huruf ba' ('''<big>ب</big>'''). Dalam bacaan ini, bacaan nun mati atau tanwin berubah menjadi bunyi mim.
+:Contoh: {{Quote
+|'''<big>لَيُنۢبَذَنَّ</big><ref>Surah Al-Humazah ayat 4</ref>'''}} harus dibaca '''Layumbażanna'''
+
+==Ikhfa==
+'''Ikhfa''' terbagi menjadi dua bagian yaitu:
+===Ikhfa' haqiqi===
+Jika nun mati atau tanwin bertemu dengan huruf-huruf seperti ta'('''<big>ت</big>'''), tsa' ('''<big>ث</big>'''), jim ('''<big>ج</big>'''), dal ('''<big>د</big>'''), żal ('''<big>ذ</big>'''), zai ('''<big>ز</big>'''), sin ('''<big>س</big>'''), syin ('''<big>ش</big>'''), sad ('''<big>ص</big>'''), dad ('''<big>ض</big>'''), tha ('''<big>ط</big>'''), zha ('''<big>ظ</big>'''), fa' ('''ﻑ'''), qaf ('''<big>ق</big>'''), dan kaf ('''<big>ك</big>'''), ia harus dibaca samar-samar (antara [[Hukum nun mati dan tanwin#Izhar Halqi|Izhar]] dan [[Hukum nun mati dan tanwin#Idgam|Idgam]])
+:Contoh: {{Quote
+|'''<big>نَقْعًا فَوَسَطْنَ</big><ref>Surah Al-Adiyat ayat 4-5</ref>'''}}
+===Ikhfa' syafawi===
+{{selfref|Lihat [[hukum mim mati#Ikhfa' Syafawi (ﺇﺧﻔﺎﺀ ﺷﻔﻮﻱ)]].}}
+
+== Lihat pula ==
+* [[Al-Qur'an]]
+* [[Tajwid]]
+==Pranala luar==
+*[https://tirto.id/macam-macam-idgham-pengertian-dan-contohnya-dalam-al-quran-gnss Macam macam idgham, pengertian dan contohnya] — tirto.id
+
+== Referensi ==
+{{Reflist}}
+{{arab-stub}}
+
+[[Kategori:Al-Qur'an]]
+[[Kategori:Islam]]
+[[Kategori:Arab]]
+[[Kategori:Abjad Arab]]
+[[Kategori:Tajwid]]

@@ -1,0 +1,28 @@
+[[Berkas:Tanwin.PNG|jmpl|Harakat tanwin.]]
+
+'''Tanwin''' ([[bahasa Arab]]: التنوين, ''"at tanwiin"'') adalah tanda baca/[[diakritik]]/[[harakat]] pada tulisan Arab untuk menyatakan bahwa huruf pada akhir kata tersebut diucapkan layaknya bertemu dengan huruf [[nun]] mati.
+<ref>{{Cite web |url=http://pusatbahasa.diknas.go.id/kbbi/index.php |title=Kamus Besar Bahasa Indonesia online |access-date=2011-01-19 |archive-date=2009-08-05 |archive-url=https://web.archive.org/web/20090805021214/http://pusatbahasa.diknas.go.id/kbbi/index.php |url-status=dead }}</ref>
+
+Imbuhan ya sukun dan nun setelah ta membawa arti sepasang (sepasang fathatun, sepasang kasrotun, sepasang dhommatun).
+
+* {{resize|300%|ـَــًـ}}: fathah dan fathatain;
+* {{resize|300%|ـُــٌـ}}: dhammah dan dhammatain;
+* {{resize|300%|ـِــٍـ}}: kasrah dan kasratain;
+
+== Lihat pula ==
+
+* [[Fathah]]
+* [[Kasrah]]
+* [[Dammah]]
+* [[Sukun (harakat)]]
+
+== Referensi ==
+
+{{reflist}}
+{{huruf Arab}}
+
+[[Kategori:Harakat]]
+[[Kategori:Bahasa Arab]]
+
+
+{{arab-stub}}

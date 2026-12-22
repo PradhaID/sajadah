@@ -20,3 +20,11 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # DigitalKhatt madinafont 7f72a13 (SIL OFL 1.1), content/sources/fonts/madina.woff2 converted to OpenType
+  # without changes, for single letters only. Quran text is never set in it: pages use pre-shaped glyphs.
+  fonts:
+    - family: Madina
+      fonts:
+        - asset: assets/fonts/madina.otf
+  assets:
+    - assets/fonts/madina-OFL.txt

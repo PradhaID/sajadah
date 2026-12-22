@@ -1,0 +1,23 @@
+{{noref}}
+[[Berkas:00-Taschdid.svg|150px|jmpl|Harakat tasydid.]]
+
+'''Tasydid''' {{resize|150%|(تشديد) }} atau '''syaddah''' {{resize|150%|(شدة) }} adalah harakat yang berbentuk layaknya huruf ''w'' atau seperti kepala dari huruf ''sin'' {{resize|150%|(س) }} yang diletakkan di atas huruf arab {{resize|150%|(ــّـ) }}. Harakat tasydid melambangkan penekanan pada suatu konsonan yang dituliskan dengan symbol konsonan ganda, sebagai contoh pada kata {{resize|150%|(شـَـدَّةٌ) }} yang berbunyi /sya'''dd'''ah/ yang terdiri dari huruf ''syin'' yang berharakat fathah {{resize|150%|(ش) }} sehingga menghasilkan bunyi /sya/, diikuti dengan huruf ''dal'' yang berharakat tasydid fathah {{resize|150%|(دَّ) }} yang menghasilhan bunyi /dda/, diikuti pula dengan ''[[ta marbuta]]'' kata {{resize|150%|(ةٌ) }} di akhir kata yang menghasilkan bunyi /h/, sehingga menjadi /sya'''dd'''ah/.
+
+== Lihat pula ==
+
+* [[Fathah]]
+* [[Kasrah]]
+* [[Dammah]]
+* [[Sukun]]
+* [[Wasal]]
+* [[Harakat]]
+* [[Tajwid]]
+
+{{huruf Arab}}
+
+[[Kategori:Harakat]]
+[[Kategori:Bahasa Arab]]
+[[Kategori:Al-Qur'an]]
+
+
+{{arab-stub}}

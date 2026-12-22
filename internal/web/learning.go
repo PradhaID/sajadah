@@ -141,8 +141,22 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 			Level, Lesson  string
 			Number         int
 			Groups         []exampleGroup
+			Explain        []string
+			Credits        []quran.Credit
+			Translated     bool // some of this language's text is translated from the other language's sources
 			Next, Previous *link
 		}{Level: e.level.Title[t.Lang], Lesson: e.lesson.Title[t.Lang], Number: e.number, Next: e.next, Previous: e.previous}
+		seen := map[string]bool{}
+		for _, x := range e.lesson.Explain {
+			data.Explain = append(data.Explain, map[string]string{"id": x.ID, "en": x.EN}[t.Lang])
+			data.Translated = data.Translated || x.Translated == t.Lang
+			for _, c := range x.Credits {
+				if !seen[c.URL] {
+					seen[c.URL] = true
+					data.Credits = append(data.Credits, c)
+				}
+			}
+		}
 		weight := choices(r, t.Lang).Weight
 		for _, name := range e.lesson.Rules {
 			rule := slices.Index(s.release.Core.Rules, name) + 1

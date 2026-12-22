@@ -1,0 +1,15 @@
+[[Berkas:Al-baqarah_145_tajwid_nun_tanwin.PNG|450px|jmpl|Contoh bacaan Iqlab (warna ungu) dengan bacaan [[hukum nun mati dan tanwin]] yang lainnya]]
+'''Iqlab''' ({{lang-ar|إقلاب}}) adalah salah satu bagian dari [[hukum nun mati dan tanwin]].<ref>''Belajar Tajwid untuk pemula''</ref> Menurut bahasa, Iqlab artinya mengganti, sedangkan menurut istilah ilmu [[tajwid]], iqlab artinya mengganti bunyi bacaan nun mati atau tanwin menjadi mim apabila huruf sesudahnya adalah huruf ba (ب). Biasanya ditandai dengan huruf mim kecil "م" (biasanya bentuk huruf mim yang berdiri) yang menandakan bahwa kalimat tersebut terdapat hukum bacaan iqlab.
+
+== Contoh bacaan ==
+{{quotation|<big><big>مِن بَعدِ </big></big><ref>Al Baqarah ayat 145</ref>}}
+Kalimat di atas aslinya berbunyi ''Min ba`di'', Namun karena hukum Iqlab, maka cara membacanya menjadi ''Mim ba`di'' (dengan membaca ''mim'' sedikit lebih panjang dan dengung).
+== Referensi ==
+{{reflist}}
+
+{{Authority control}}
+[[Kategori:Al-Qur'an]]
+[[Kategori:Tajwid]]
+
+
+{{Qur'an-stub}}

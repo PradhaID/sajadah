@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dart:io';
+
 import '../content/core.dart';
 import '../content/search.dart';
 import '../content/translation.dart';
 import '../words.dart';
+import 'tracing.dart';
 
 /// Surah list, search, bookmarks and notes. Closes with the ayah ("2:255") to open.
 class Contents extends StatefulWidget {
@@ -14,7 +17,9 @@ class Contents extends StatefulWidget {
     required this.index,
     required this.bookmarks,
     required this.notes,
+    this.user,
   });
+  final Directory? user; // where tracing progress is kept
   final Core core;
   final Translation translation;
   final SearchIndex Function() index;
@@ -102,6 +107,15 @@ class _ContentsState extends State<Contents> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(t.contents),
+          actions: [
+            if (widget.user != null)
+              IconButton(
+                icon: const Icon(Icons.draw),
+                tooltip: t.writing,
+                onPressed: () =>
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => TracingPage(user: widget.user!))),
+              ),
+          ],
           bottom: TabBar(
             isScrollable: true,
             tabs: [

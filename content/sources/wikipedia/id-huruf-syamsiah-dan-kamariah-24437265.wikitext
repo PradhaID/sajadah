@@ -1,0 +1,37 @@
+[[Berkas:Mond- und Sonnenbuchstaben.svg|jmpl|250px|Huruf syamsiah yang berwarna <font color="red">'''merah'''</font> dan huruf kamariah yang berwarna '''hitam''']]
+'''Huruf syamsiah''' dan '''huruf kamariah''' ([[bahasa Arab]]: حروف شمسية ''ḥurūf šamsiyyah'' dan حروف قمرية ''ḥurūf qamariyyah'') adalah pembagian [[huruf Arab|huruf-huruf Arab]] secara ilmu [[tajwid]] yang didasarkan pada kombinasi antara huruf tersebut dengan kombinasi dari ''[[Alif Lam]]'' atau huruf [[alif]] dan [[lam]].<ref name="emsa">{{cite book|last=Abboud|first=Peter F. et al.|title=Elementary Modern Standard Arabic 1|year=1983|publisher=Cambridge UP|isbn=0 521 27295 5|pages=123–124}}</ref>
+
+== Pembagian ==
+Pembagian [[huruf Arab]] terbagi menjadi 2 (dua):
+
+{| class="wikitable" align="center"
+|- align="center" style="font-size:125%"
+! rowspan="2" style="font-size:80%" | Syamsiah
+| ﺕ || ﺙ || ﺩ || ﺫ || ﺭ || ﺯ || ﺱ || ﺵ || ﺹ || ﺽ || ﻁ || ﻅ || ﻝ || ﻥ
+|- align="center"
+| {{Transl|ar|DIN|t}} || {{Transl|ar|DIN|[[ṯ]]}} || {{Transl|ar|DIN|d}} || {{Transl|ar|DIN|[[ḏ]]}} || {{Transl|ar|DIN|r}} || {{Transl|ar|DIN|z}} || {{Transl|ar|DIN|s}} || {{Transl|ar|DIN|[[š]]}} || {{Transl|ar|DIN|[[ṣ]]}} || {{Transl|ar|DIN|[[ḍ]]}} || {{Transl|ar|DIN|[[ṭ]]}} || {{Transl|ar|DIN|[[ẓ]]}} || {{Transl|ar|DIN|l}} || {{Transl|ar|DIN|n}}
+|- align="center" style="font-size:125%"
+! rowspan="2" style="font-size:80%" | Kamariah
+| ء || ﺏ || ﺝ || ﺡ || ﺥ || ﻉ || ﻍ || ﻑ || ﻕ || ﻙ || ﻡ || ﻭ || ﻱ || ه
+|- align="center"
+| {{Transl|ar|DIN|[[ʾ]]}} || {{Transl|ar|DIN|b}} || {{Transl|ar|DIN|[[ǧ]]}} || {{Transl|ar|DIN|[[Heth|ḥ]]}} || {{Transl|ar|DIN|[[ḫ]]}} || {{Transl|ar|DIN|[[ʿ]]}} || {{Transl|ar|DIN|[[ġ]]}} || {{Transl|ar|DIN|f}} || {{Transl|ar|DIN|q}} || {{Transl|ar|DIN|k}} || {{Transl|ar|DIN|m}} || {{Transl|ar|DIN|w}} || {{Transl|ar|DIN|y}} || {{Transl|ar|DIN|h}}
+|}
+
+=== Huruf Syamsiah ===
+Huruf syamsiah atau huruf matahari adalah huruf yang menghilangkan pembacaan dari huruf lam, contohnya pada kata '''al-sy'''amsiyah {{resize|150%|(الشمسية)}} harus dibaca '''as-sy'''amsiyah dengan menghilangkan pembacaan dari huruf lam.
+
+Jumlah huruf syamsiah ada '''14''' huruf hijaiah, yakni: {{resize|150%|ط ث ص ر ت ض ذ ن د س ظ ز ش ل}}
+
+=== Huruf Kamariah ===
+Huruf kamariah atau huruf bulan adalah huruf yang dibaca secara jelas namun tetap mempertegas pembacaan dari huruf lam, contohnya pada kata '''al-qa'''mariyah {{resize|150%|(القمرية)}} harus dan tetap dibaca '''al-qa'''mariyah dengan menegaskan pembacaan dari huruf lam.
+
+Jumlah huruf kamariah ada '''14''' huruf hijaiah, yakni: {{resize|150%| ا ب غ ح ج ك و خ ف ع ق ي م ه}}
+
+== Referensi ==
+{{reflist}}
+{{huruf Arab}}
+{{Arab-stub}}
+
+[[Kategori:Tajwid]]
+[[Kategori:Abjad]]
+[[Kategori:Abjad Arab]]

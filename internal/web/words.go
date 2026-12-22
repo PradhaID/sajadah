@@ -13,6 +13,7 @@ type Words struct {
 	NoNotes, NotesAbout, AyahOf                                             string
 	NotFound, NotFoundText, Home, Skip, TextFrom, Version, From             string
 	Learn, LearnTitle, LearnAbout, Lesson, Rewriting                        string
+	LessonUnchecked, AdaptedFrom, AdaptedNote, TranslatedNote               string
 	ExamplesFrom, About, HowTo, Contact, Terms                              string
 	Guide, GuideAbout, GuideNote, Marked, InLines, SameColour               string
 	ColourLight, ColourDark, InLessons, AllRules                            string
@@ -48,9 +49,13 @@ var languages = map[string]*Words{
 		Search: "Search", Results: "ayat found", NoResults: "No ayat found.", Surahs: "Surahs with this name",
 		SearchHelp: "Try fewer or shorter words. You can search in English, Indonesian or Arabic, with or without vowel marks.",
 		Learn:      "Learn", LearnTitle: "Learn to Read the Quran", LearnAbout: "Lessons from the first letters to the tajweed rules, in six levels.", Lesson: "Lesson",
-		Rewriting:    "The explanation for this lesson is being rewritten and will be checked by a teacher before it is published.",
-		ExamplesFrom: "Examples from the Quran. Only the letters of this rule are coloured.",
-		About:        "About", HowTo: "How to Use", Contact: "Contact", Terms: "Terms & Conditions", NextLesson: "Next lesson", PreviousLesson: "Previous lesson", Menu: "More pages",
+		Rewriting:       "The explanation for this lesson is being rewritten and will be checked by a teacher before it is published.",
+		LessonUnchecked: "This explanation has not been checked by a teacher (ustadz) yet.",
+		AdaptedFrom:     "Adapted from",
+		AdaptedNote:     "Shortened and reworded; the articles' Arabic examples are not used. This explanation is under the same licence, CC BY-SA 4.0.",
+		TranslatedNote:  "Part of this English text is translated from the Indonesian article.",
+		ExamplesFrom:    "Examples from the Quran. Only the letters of this rule are coloured.",
+		About:           "About", HowTo: "How to Use", Contact: "Contact", Terms: "Terms & Conditions", NextLesson: "Next lesson", PreviousLesson: "Previous lesson", Menu: "More pages",
 		Rules: map[string]string{
 			"ghunnah": "Ghunnah", "hamzat_wasl": "Hamzat wasl", "idghaam_ghunnah": "Idgham with ghunnah", "idghaam_mutajanisayn": "Idgham mutajanisayn",
 			"idghaam_mutaqaribayn": "Idgham mutaqaribayn", "idghaam_no_ghunnah": "Idgham without ghunnah", "idghaam_shafawi": "Idgham shafawi",
@@ -81,9 +86,13 @@ var languages = map[string]*Words{
 		Search: "Cari", Results: "ayat ditemukan", NoResults: "Tidak ada ayat yang ditemukan.", Surahs: "Surah dengan nama ini",
 		SearchHelp: "Coba kata yang lebih sedikit atau lebih pendek. Anda bisa mencari dalam bahasa Indonesia, Inggris, atau Arab, dengan atau tanpa harakat.",
 		Learn:      "Belajar", LearnTitle: "Belajar Membaca Al-Quran", LearnAbout: "Pelajaran dari huruf pertama sampai hukum tajwid, dalam enam level.", Lesson: "Pelajaran",
-		Rewriting:    "Penjelasan pelajaran ini sedang ditulis ulang dan akan diperiksa oleh guru sebelum diterbitkan.",
-		ExamplesFrom: "Contoh dari Al-Quran. Hanya huruf yang terkena hukum ini yang diberi warna.",
-		About:        "Tentang", HowTo: "Cara Menggunakan", Contact: "Kontak", Terms: "Syarat & Ketentuan", NextLesson: "Pelajaran berikutnya", PreviousLesson: "Pelajaran sebelumnya", Menu: "Halaman lain",
+		Rewriting:       "Penjelasan pelajaran ini sedang ditulis ulang dan akan diperiksa oleh guru sebelum diterbitkan.",
+		LessonUnchecked: "Penjelasan ini belum diperiksa oleh ustadz.",
+		AdaptedFrom:     "Diadaptasi dari",
+		AdaptedNote:     "Diringkas dan diubah kata-katanya; contoh berbahasa Arab dari artikel tidak dipakai. Penjelasan ini memakai lisensi yang sama, CC BY-SA 4.0.",
+		TranslatedNote:  "Sebagian teks bahasa Indonesia ini diterjemahkan dari artikel bahasa Inggris.",
+		ExamplesFrom:    "Contoh dari Al-Quran. Hanya huruf yang terkena hukum ini yang diberi warna.",
+		About:           "Tentang", HowTo: "Cara Menggunakan", Contact: "Kontak", Terms: "Syarat & Ketentuan", NextLesson: "Pelajaran berikutnya", PreviousLesson: "Pelajaran sebelumnya", Menu: "Halaman lain",
 		Rules: map[string]string{
 			"ghunnah": "Ghunnah", "hamzat_wasl": "Hamzah washal", "idghaam_ghunnah": "Idgham bighunnah", "idghaam_mutajanisayn": "Idgham mutajanisain",
 			"idghaam_mutaqaribayn": "Idgham mutaqaribain", "idghaam_no_ghunnah": "Idgham bilaghunnah", "idghaam_shafawi": "Idgham syafawi (mimi)",

@@ -101,6 +101,9 @@ func run(in, out string) error {
 	if err != nil {
 		return err
 	}
+	if err := quran.CreditLessons(lessons, src.List); err != nil {
+		return err
+	}
 	if plain, err = quran.Encode(lessons); err != nil {
 		return err
 	}

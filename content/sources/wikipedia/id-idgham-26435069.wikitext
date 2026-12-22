@@ -1,0 +1,44 @@
+{{selfref|Lihat juga: [[hukum nun mati dan tanwin]]}}
+'''Idgham''' ('''<big>ﺇﺩﻏﺎﻡ</big>''') adalah berpadu atau bercampur antara dua huruf atau memasukkan satu huruf ke dalam huruf yang lain. Maka dari itu, bacaan idgham harus dilafazkan dengan cara meleburkan suatu huruf kepada huruf setelahnya. Terdapat lima jenis idgham:
+
+==Idgham bi ghunnah==
+Jika nun mati atau tanwin bertemu huruf huruf seperti: mim (<big>'''م'''</big>), nun ('''<big>ن</big>''') wau ('''<big>و</big>'''), dan ya' ('''<big>ي</big>'''), ia harus dibaca dengan ditahan.
+*Contoh
+{{Quote
+|'''<big>فِيْ عَمَدٍ مُّمَدَّدَةٍ</big>'''}}
+harus dibaca '''Fī 'amadim mumaddadah'''.
+
+==Idgham bila ghunnah==
+Jika nun mati atau tanwin bertemu huruf-huruf seperti ra' ('''<big>ر</big>''') dan lam ('''<big>ل</big>'''), maka ia dibaca tanpa ditahan.
+*Contoh
+{{Quote
+|'''<big>مَنْ لَّمْ</big>'''}}
+harus dibaca '''Mal lam'''.
+
+==Pengecualian untuk idgam bighunnah dan bila ghunnah==
+Jika nun mati bertemu dengan keenam huruf idgam tersebut tetapi ditemukan dalam satu kata, seperti '''<big>بُنْيَانٌ</big>''', '''<big>اَدُّنْيَا</big>''', '''<big>قِنْوَانٌ</big>''', dan '''<big>صِنْوَانٌ</big>''', maka nun mati atau tanwin tersebut dibaca jelas.
+==Idgham mutamatsilain==
+('''<big>ﺇﺩﻏﺎﻡ ﻣﺘﻤﺎﺛﻠﻴﻦ</big>''' - yang serupa) ialah pertemuan antara dua huruf yang sama sifat dan makhrajnya (tempat keluarnya) dal bertemu dal dan sebagainya. Hukum adalah wajib diidghamkan. 
+
+Contoh: '''قَدْ دَّخَلُوْا'''
+
+==Idgham mutaqaribain==
+('''<big>ﺇﺩﻏﺎﻡ ﻣﺘﻘﺎﺭﺑﻴﻦ</big>''') - Idghom mutaqoribain adalah dua huruf yang berdekatan makhroj dan sifatnya. Yang termasuk pada idghom ini hanya dua tempat yaitu qof sukun menghadapi kaf dan lam sukun menghadapi ro’.
+Contoh:
+قْ ← ك     أَلَمْ نَخْلُقْكُّمْ
+لْ ← ر      بَلْ رَّفَعَهُ اللهُ
+
+==Idgham mutajanisain==
+('''<big>ﺇﺩﻏﺎﻡ ﻣﺘﺠﺎﻧﺴﻴﻦ</big>''' - yang sejenis) ialah pertemuan antara dua huruf yang sama makhrajnya tetapi tidak sama sifatnya seperti ta' dan tha, lam dan ra' serta dzal dan zha. Contoh: '''<big>ﻗُﻞ ﺭَﺏﱢ</big>'''
+==Pranala luar==
+*[https://tirto.id/macam-macam-idgham-pengertian-dan-contohnya-dalam-al-quran-gnss Macam macam idgham]—tirto.id
+
+== Lihat pula ==
+
+* [[Tajwid]]
+* [[Harakat]]
+*[[Hukum nun mati dan tanwin]]
+
+{{Arab-stub}}
+
+[[Kategori:Tajwid]]

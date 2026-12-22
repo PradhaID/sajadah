@@ -85,7 +85,17 @@
      "en": "Kasrah: \"i\" Sound",
      "id": "Kasrah: Bunyi \"i\""
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Kasrah adalah garis kecil mendatar di bawah huruf. Kasrah melambangkan bunyi /i/: huruf lam yang diberi kasrah dibaca /li/. Huruf berkasrah yang diikuti huruf ya dibaca /i/ panjang, seperti /lī/.",
+      "en": "Kasrah is a small horizontal stroke under a letter. It stands for the sound /i/: the letter lam with kasrah is read /li/. A letter with kasrah followed by the letter ya is read with a long /i/, as in /lī/.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "dhammah-u-sound",
@@ -93,7 +103,17 @@
      "en": "Dhammah: \"u\" Sound",
      "id": "Dhammah: Bunyi \"u\""
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Dammah berbentuk seperti huruf wau kecil di atas huruf. Dammah melambangkan bunyi /u/: huruf lam yang diberi dammah dibaca /lu/. Huruf berdammah yang diikuti huruf wau dibaca /u/ panjang, seperti /lū/.",
+      "en": "Dammah looks like a small letter waw above a letter. It stands for the sound /u/: the letter lam with dammah is read /lu/. A letter with dammah followed by the letter waw is read with a long /u/, as in /lū/.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "vowel-comparison",
@@ -101,7 +121,17 @@
      "en": "Vowel Comparison",
      "id": "Perbandingan Harakat"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Huruf Arab biasa hanya menuliskan konsonan. Harakat adalah tanda yang diletakkan pada huruf untuk menunjukkan bunyinya. Fathah, garis kecil di atas huruf, berbunyi /a/. Kasrah, garis kecil di bawah huruf, berbunyi /i/. Dammah, seperti wau kecil di atas huruf, berbunyi /u/. Huruf lam dengan ketiganya dibaca /la/, /li/ dan /lu/.",
+      "en": "Ordinary Arabic letters write only consonants. Harakat are marks placed on letters to show how they sound. Fathah, a small stroke above a letter, sounds /a/. Kasrah, a small stroke below, sounds /i/. Dammah, like a small waw above, sounds /u/. The letter lam with each of them is read /la/, /li/ and /lu/.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "tanwin-double-vowels",
@@ -109,7 +139,17 @@
      "en": "Tanwin (Double Vowels)",
      "id": "Tanwin (Vokal Rangkap)"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Tanwin adalah harakat rangkap di akhir kata: fathatain, kasratain dan dammatain. Tanwin menunjukkan bahwa huruf terakhir kata itu dibaca seolah-olah bertemu nun mati.",
+      "en": "Tanwin is a doubled vowel mark at the end of a word: fathatain, kasratain and dammatain. It shows that the last letter of the word is read as if followed by a nun with sukun.",
+      "from": [
+       "sources/wikipedia/id-tanwin-29886184.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "mad-thabii",
@@ -119,6 +159,17 @@
     },
     "rules": [
      "madd_2"
+    ],
+    "explain": [
+     {
+      "id": "Mad thabi'i adalah bacaan panjang yang asli. Mad thabi'i terjadi bila huruf berfathah bertemu alif, huruf berkasrah bertemu ya sukun, atau huruf berdammah bertemu wau sukun. Panjangnya dua harakat, yang disebut satu alif.",
+      "en": "Mad thabi'i is the natural lengthening. It occurs when a letter with fathah meets alif, a letter with kasrah meets ya with sukun, or a letter with dammah meets waw with sukun. It is held for two beats, called one alif.",
+      "from": [
+       "sources/wikipedia/id-hukum-mad-29833920.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
     ]
    }
   ]
@@ -140,7 +191,17 @@
      "en": "Sukun: No Vowel",
      "id": "Sukun: Huruf Mati"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Sukun adalah tanda bulat kecil di atas huruf. Sukun menunjukkan huruf mati, yaitu huruf yang dibaca tanpa vokal. Misalnya mim berfathah yang diikuti dal bersukun dibaca /mad/.",
+      "en": "Sukun is a small circle above a letter. It marks a letter with no vowel. For example, mim with fathah followed by dal with sukun is read /mad/.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "words-with-sukun",
@@ -158,6 +219,17 @@
     },
     "rules": [
      "qalqalah"
+    ],
+    "explain": [
+     {
+      "id": "Qalqalah adalah bunyi seakan-akan memantul pada huruf qalqalah yang mati. Huruf qalqalah ada lima: ba, jim, dal, tha dan qaf.",
+      "en": "Qalqalah is a slight bounce in the sound of a qalqalah letter that has no vowel. There are five qalqalah letters: ba, jim, dal, ta (the heavy t) and qaf.",
+      "from": [
+       "sources/wikipedia/id-kalkalah-21611992.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
     ]
    },
    {
@@ -166,7 +238,18 @@
      "en": "Alif Lam",
      "id": "Alif Lam"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Alif lam adalah dua huruf yang ditambahkan di awal kata benda. Alifnya adalah alif wasal: dibaca seperti hamzah bila bacaan dimulai dari kata itu, dan tidak dibaca bila kata itu disambung dengan kata sebelumnya.",
+      "en": "Alif lam is the pair of letters added at the start of a noun. Its alif is an alif wasl: it is read like a hamzah when reading starts at that word, and it is silent when the word is joined to the word before it.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
+    ]
    },
    {
     "slug": "combined-practice",
@@ -195,7 +278,17 @@
      "en": "Tasydid: Doubled Letter",
      "id": "Tasydid: Huruf Ganda"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Tasydid, atau syaddah, adalah tanda berbentuk seperti huruf w kecil di atas huruf. Tasydid menunjukkan huruf yang dibaca ganda atau ditekan, seperti /dd/ pada kata /syaddah/.",
+      "en": "Tasydid, or shaddah, is a mark shaped like a small w above a letter. It shows a doubled or stressed consonant, like the /dd/ in the word /shaddah/.",
+      "from": [
+       "sources/wikipedia/id-tasydid-25705112.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "tasydid-different-vowels",
@@ -211,7 +304,17 @@
      "en": "Lam Jalalah",
      "id": "Lam Jalalah"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Huruf lam hanya dibaca tebal pada kata Allah. Bila harakat sebelumnya kasrah, lam pada kata Allah dibaca tipis, seperti dalam basmalah.",
+      "en": "The letter lam is heavy only in the word Allah. If the vowel before it is a kasrah, the lam in Allah is light, as in the basmala.",
+      "from": [
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": "id"
+     }
+    ]
    },
    {
     "slug": "alif-lam-qamariyah",
@@ -219,7 +322,19 @@
      "en": "Alif Lam Qamariyah",
      "id": "Alif Lam Qamariyah"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Alif lam qamariyah adalah alif lam yang diikuti salah satu dari 14 huruf qamariyah: hamzah, ba, jim, ha, kha, 'ain, ghain, fa, qaf, kaf, mim, wau, ha dan ya. Lam-nya dibaca jelas. Namanya berasal dari kata al-qamar, bulan.",
+      "en": "Alif lam qamariyah is alif lam followed by one of the 14 moon letters: hamzah, ba, jim, ha, kha, 'ain, ghain, fa, qaf, kaf, mim, waw, ha and ya. Its lam is pronounced. The name comes from al-qamar, the moon.",
+      "from": [
+       "sources/wikipedia/id-huruf-syamsiah-dan-kamariah-24437265.wikitext",
+       "sources/wikipedia/id-tajwid-29885376.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
+    ]
    },
    {
     "slug": "alif-lam-syamsiyah",
@@ -229,6 +344,18 @@
     },
     "rules": [
      "lam_shamsiyyah"
+    ],
+    "explain": [
+     {
+      "id": "Alif lam syamsiyah adalah alif lam yang diikuti salah satu dari 14 huruf syamsiyah: ta, tsa, dal, dzal, ra, zai, sin, syin, shad, dhad, tha, zha, lam dan nun. Lam-nya tidak dibaca, tetapi dileburkan ke huruf sesudahnya. Namanya berasal dari kata asy-syams, matahari.",
+      "en": "Alif lam syamsiyah is alif lam followed by one of the 14 sun letters: ta, tha, dal, dhal, ra, zay, sin, shin, sad, dad, ta (heavy), za, lam and nun. Its lam is not pronounced but merges into the letter after it. The name comes from ash-shams, the sun.",
+      "from": [
+       "sources/wikipedia/id-huruf-syamsiah-dan-kamariah-24437265.wikitext",
+       "sources/wikipedia/id-tajwid-29885376.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
     ]
    }
   ]
@@ -250,7 +377,18 @@
      "en": "Waqf: Stopping",
      "id": "Waqaf: Berhenti"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Waqaf adalah menghentikan bacaan sejenak di akhir kata untuk bernapas, dengan niat menyambung bacaan lagi. Untuk berhenti di tempat yang tepat, pembaca perlu memahami ayat yang dibacanya. Saat berhenti, huruf terakhir kata dibaca mati.",
+      "en": "Waqf is pausing at the end of a word to take a breath, meaning to continue reading. Stopping in the right place needs an understanding of the verse being read. When stopping, the last letter of the word is read without its vowel.",
+      "from": [
+       "sources/wikipedia/id-wakaf-tajwid-26583992.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
+    ]
    },
    {
     "slug": "waqf-stop-signs",
@@ -258,7 +396,17 @@
      "en": "Waqf Stop Signs",
      "id": "Tanda-Tanda Waqaf"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Mushaf Madinah memakai tanda-tanda ini. Mim: berhenti, karena kalimatnya sudah sempurna. Jim: boleh berhenti dan boleh melanjutkan. Shad-lam-ya: lebih baik melanjutkan. La: jangan berhenti di tengah ayat; di akhir ayat boleh berhenti atau tidak. Tiga titik, yang muncul dua kali berdekatan: berhentilah di salah satunya saja. Sin kecil, tanda saktah: berhenti sejenak tanpa mengambil napas.",
+      "en": "The Madinah mushaf uses these signs. Mim: stop, because the sentence is complete. Jim: you may stop or continue. Sad-lam-ya: continuing is better. La: do not stop in the middle of a verse; at the end of a verse you may stop or not. Three dots, which come in a pair close together: stop at only one of them. A small sin, the saktah sign: pause briefly without taking a breath.",
+      "from": [
+       "sources/wikipedia/id-wakaf-tajwid-26583992.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "mad-lengthening",
@@ -270,6 +418,16 @@
      "madd_2",
      "madd_246",
      "madd_6"
+    ],
+    "explain": [
+     {
+      "id": "Mad berarti memanjangkan suara. Huruf mad ada tiga: alif, wau dan ya. Mad terbagi dua: mad asli, yaitu mad thabi'i, dan mad far'i, yaitu tambahan dari mad asli karena bertemu hamzah, sukun, tasydid atau waqaf. Mad far'i dibaca 2, 4 atau 6 harakat, menurut jenisnya.",
+      "en": "Mad means lengthening a sound. There are three mad letters: alif, waw and ya. Mad has two kinds: the original mad, mad thabi'i, and mad far'i, an extension of it when it meets a hamzah, a sukun, a tasydid or a pause. Mad far'i is held for 2, 4 or 6 beats, depending on its type.",
+      "from": [
+       "sources/wikipedia/id-hukum-mad-29833920.wikitext"
+      ],
+      "translated": "en"
+     }
     ]
    },
    {
@@ -281,6 +439,16 @@
     "rules": [
      "madd_muttasil",
      "madd_munfasil"
+    ],
+    "explain": [
+     {
+      "id": "Mad wajib muttasil terjadi bila mad thabi'i bertemu hamzah dalam satu kata. Mad jaiz munfasil terjadi bila mad thabi'i bertemu hamzah di kata berikutnya.",
+      "en": "Mad wajib muttasil occurs when a mad thabi'i meets a hamzah in the same word. Mad jaiz munfasil occurs when a mad thabi'i meets a hamzah in the next word.",
+      "from": [
+       "sources/wikipedia/id-hukum-mad-29833920.wikitext"
+      ],
+      "translated": "en"
+     }
     ]
    },
    {
@@ -313,6 +481,18 @@
     "rules": [
      "idghaam_ghunnah",
      "idghaam_no_ghunnah"
+    ],
+    "explain": [
+     {
+      "id": "Idgham berarti meleburkan satu huruf ke huruf sesudahnya. Bila nun mati atau tanwin bertemu mim, nun, wau atau ya, bacaannya dileburkan dengan dengung: idgham bighunnah. Bila bertemu ra atau lam, dileburkan tanpa dengung: idgham bilaghunnah. Idgham hanya terjadi antara dua kata; bila nun mati dan huruf itu ada dalam satu kata, nun dibaca jelas.",
+      "en": "Idgham means merging one letter into the letter after it. When a nun with sukun or a tanwin meets mim, nun, waw or ya, it merges with nasal sound (ghunnah): idgham with ghunnah. When it meets ra or lam, it merges without ghunnah. Idgham happens only between two words; when the nun with sukun and that letter are in one word, the nun is read clearly.",
+      "from": [
+       "sources/wikipedia/id-idgham-26435069.wikitext",
+       "sources/wikipedia/id-hukum-nun-mati-dan-tanwin-24536415.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
     ]
    },
    {
@@ -323,6 +503,17 @@
     },
     "rules": [
      "iqlab"
+    ],
+    "explain": [
+     {
+      "id": "Iqlab berarti mengganti. Bila nun mati atau tanwin bertemu huruf ba, bunyi nun diganti menjadi mim, dibaca dengan dengung. Di mushaf biasanya ditandai dengan mim kecil.",
+      "en": "Iqlab means conversion. When a nun with sukun or a tanwin meets the letter ba, the nun sound becomes a mim, read with ghunnah (nasal sound). In the mushaf it is usually marked with a small mim.",
+      "from": [
+       "sources/wikipedia/id-iqlab-30015438.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
     ]
    },
    {
@@ -333,6 +524,17 @@
     },
     "rules": [
      "ikhfa"
+    ],
+    "explain": [
+     {
+      "id": "Ikhfa berarti menyamarkan. Bila nun mati atau tanwin bertemu salah satu dari 15 huruf ini, bunyinya dibaca samar, di antara izhar dan idgham: ta, tsa, jim, dal, dzal, zai, sin, syin, shad, dhad, tha, zha, fa, qaf dan kaf.",
+      "en": "Ikhfa means concealment. When a nun with sukun or a tanwin meets one of these 15 letters, the nun is not fully pronounced: ta, tha, jim, dal, dhal, zay, sin, shin, sad, dad, ta (heavy), za, fa, qaf and kaf.",
+      "from": [
+       "sources/wikipedia/id-hukum-nun-mati-dan-tanwin-24536415.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
     ]
    },
    {
@@ -343,6 +545,16 @@
     },
     "rules": [
      "ghunnah"
+    ],
+    "explain": [
+     {
+      "id": "Setiap mim dan nun yang bertasydid wajib dibaca dengan dengung (ghunnah).",
+      "en": "Every mim and nun with a tasydid must be read with ghunnah, a nasal sound.",
+      "from": [
+       "sources/wikipedia/id-tajwid-29885376.wikitext"
+      ],
+      "translated": "en"
+     }
     ]
    },
    {

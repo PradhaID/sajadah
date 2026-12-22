@@ -1,0 +1,162 @@
+[[Berkas:mad-tajwid.PNG|jmpl|Hukum mad pada lafaz; faa, fii, fuu, faa.]]
+
+'''Mad''' ([[bahasa Arab]]: المد, ''"al mad"'') secara [[harfiah]] bermakna melanjutkan atau melebihkan, secara istilah mad dapat diartikan sebagai tanda bunyi panjang dalam [[bahasa Arab]] (bunyi pendek menjadi bunyi panjang).<ref>{{Cite web |url=http://pusatbahasa.diknas.go.id/kbbi/index.php |title=Salinan arsip |access-date=2011-01-20 |archive-date=2009-08-05 |archive-url=https://web.archive.org/web/20090805021214/http://pusatbahasa.diknas.go.id/kbbi/index.php |url-status=dead }}</ref>
+Dari segi istilah ulama tajwid dan ahli bacaan, mad bermakna memanjangkan suara dengan lanjutan menurut kedudukan salah satu dari huruf mad. Terdapat dua bagian mad, yaitu mad asli dan mad far'i. Terdapat tiga huruf mad yaitu [[alif]], [[wau (huruf Arab)|wau]], dan [[ya (huruf Arab)|ya']] dan huruf tersebut haruslah berbaris mati atau saktah. Panjang pendeknya bacaan mad diukur dengan menggunakan [[harakat]] yang sama.
+
+==Klasifikasi==
+Secara umum mad terbagi menjadi 2, yaitu:
+===Mad Thabi'i===
+Mad Thabi'i<ref group=notes>Juga disebut sebagai mad thobi'i.</ref> adalah hukum mad yang asli dan masih murni, di mana Mad artinya panjang dan thabi'i artinya biasa. Mad thabi'i ini terjadi jika:
+*Huruf berharakat fathah yang bertemu dengan alif
+*Huruf berharakat kasrah yang bertemu dengan ya sukun
+*Huruf berharakat dhammah yang bertemu dengan waw sukun
+Adapun cara membacanya yaitu harus panjang dua harakat yang disebut dengan satu alif. Berikut contohnya:
+*{{quote|سَمِيْعٌ}}dibaca: Samī'un
+*{{quote|يَقُوْلُ}}dibaca: Yaqūlu
+*{{quote|كِتَابٌ}}dibaca: Kitābun
+
+===Mad Far'i===
+Mad Far’i dari segi bahasa memiliki arti cabang. Sedangkan dari istilahnya, mad far’i yaitu hukum bacaan yang merupakan tambahan dari mad asli. Panjang bacaannya sendiri yaitu dua setengah alif atau sama dengan 2, 4, atau 6 ketukan.
+
+Mad Far'i dibaca panjang karena adanya [[hamzah]], [[sukun]], [[tasydid]], maupun [[waqaf]].
+
+Mad Far'i terbagi menjadi 13 yaitu:
+====Mad Wajib Muttasil====
+Secara bahasa mad artinya panjang, wajib artinya harus dan muttasil artinya bersambung. Mad ini terjadi apabila mad thabi'i bertemu dengan hamzah pada satu kalimat atau ayat. Untuk cara membacanya, biasanya dipanjangkan sepanjang empat hingga lima harakat (dua hingga dua setengah alif) jika terjadi washal dan waqaf, dan dibaca enam harakat jika berada di ujung kata dan dibaca waqaf.
+===== Contoh =====
+*{{quote|جِيْٓءَ<ref group=notes>{{transliteration|ar|jīa}}</ref>}}
+*{{quote|جَآءَ<ref group=notes>{{transliteration|ar|jāa}}</ref>}}
+*{{quote|سَوَآءٌ<ref group=notes>{{transliteration|ar|sawāun}}</ref>}}
+
+====Mad Jaiz Munfashil====
+Mad Jaiz Munfashil terjadi apabila ada mad thabi'i yang bertemu dengan hamzah, namun hamzah tersebut berada pada lain kalimat. Jaiz sendiri berarti boleh, sedangkan Munfashil memiliki arti terpisah. Cara membaca mad jaiz munfashil, dipanjangkan dari dua hingga enam harakat.
+===== Contoh =====
+*{{quote|مَآ اُنْزِلَ<ref group=notes>{{transliteration|ar|mā unẓila}}</ref>}}
+*{{quote|اِنَّآ اَوْحَيْنَآ اِلَيْكَ<ref group=notes>{{transliteration|ar|innā auḥainā ilaika}}</ref>}}
+*{{quote|يٰآ اَيُّهَا<ref group=notes>{{transliteration|ar|yā ayyuhā}}</ref>}}
+*{{quote|قُوْآ اَنْفُسَكُمْ<ref group=notes>{{transliteration|ar|qaū anfusakum}}</ref>}}
+
+====Mad Lazim Mutsaqqal Kilmi====
+Mad Lazim Mutsaqqal Kilmi terjadi apabila mad asli bertemu dengan tasydid di dalam satu kalimat, maka dibaca panjang berupa 3 alif atau 6 harakat lalu dibaca berat.
+===== Contoh =====
+*{{quote|وَلَا الضَّآلِّيْنَ<ref group=notes>{{transliteration|ar|walaḍ ḍāllīn}}</ref>}}
+*{{quote|الْحَآقَّةُ<ref group=notes>{{transliteration|ar|al-ḥāqqah}}</ref>}}
+*{{quote|الطَّآمَّةُ<ref group=notes>{{transliteration|ar|aṭ-ṭāmmatu}}</ref>}}
+
+====Mad Lazim Mukhaffaf Kilmi====
+Mad ini terjadi apabila mad asli bertemu dengan huruf mati (sukun). Adapun cara membacanya adalah panjang 3 alif atau 6 harakat. Mad ini mengharuskan bacaannya panjang biasa ringan dalam. Uniknya, bacaan mad ini hanya ada pada [[Surah Yunus]] ayat 51 dan 91.
+===== Contoh =====
+*{{quote|آلْاٰنَ<ref group=notes>{{transliteration|ar|āl āna}}</ref>}}
+====Mad Lazim Mutsaqqal Harfi====
+Mad ini secara istilah artinya panjang biasa huruf berat. Mad ini terjadi apabila pada permulaan surah dari Al-Quran terdapat salah satu atau lebih dari huruf-huruf sebagai berikut:
+:'''ن ق ص ع س ل ك م'''
+:yang tersusun dalam kalimat:
+:'''نَقْصُ عَسَلِكُمْ'''
+Mad ini wajib dibaca 6 harakat atau 3 alif.
+===== Contoh =====
+*{{quote|نٓ<ref group=notes>{{transliteration|ar|nūn}}</ref>}}
+*{{quote|صٓ<ref group=notes>{{transliteration|ar|ṣād}}</ref>}}
+*{{quote|قٓ<ref group=notes>{{transliteration|ar|qāf}}</ref>}}
+*{{quote|كٓهٰيٰعٓصٓ<ref group=notes>{{transliteration|ar|kāf hā yā ‘aīn ṣād}}</ref>}}
+*{{quote|الٓمٓ<ref group=notes>{{transliteration|ar|alif lām mīm}}</ref>}}
+
+====Mad Lazim Mukhaffaf Harfi====
+Mad ini secara istilah artinya panjang huruf-huruf ringan. Yakni apabila pada permulaan surah dari Al-Quran terdapat salah satu dari huruf-huruf sebagai berikut:
+:'''ح ي ط ه ر'''
+:yang tersusun dalam kalimat:
+:'''حَيُّ طُهَرً'''
+Adapun cara membacanya juga panjang sama dengan mad thabi'i, yakni 1 alif atau 2 harakat.
+===== Contoh =====
+*{{quote|حٰمٓ<ref group=notes>{{transliteration|ar|ḥā mīm}}</ref>}}
+*{{quote|يٰسٓ<ref group=notes>{{transliteration|ar|yā sīn}}</ref>}}
+*{{quote|الٓرٰ<ref group=notes>{{transliteration|ar|alif lām rā}}</ref>}}
+*{{quote|طٰهٰ<ref group=notes>{{transliteration|ar|ṭā hā}}</ref>}}
+====Mad Layyin====
+Secara bahasa berarti panjang lunak atau lembut. Apabila ada وْ atau يْ karena waqaf (berhenti) jatuh setelah harakat fathah, maka hukum bacaannya adalah 2 hingga 6 harakat (1 hingga 3 alif) dengan nada lunak dan lembut.
+===== Contoh =====
+*{{quote|خَوْفٍ<ref group=notes>{{transliteration|ar|khaūf}}</ref>}}
+*{{quote|قُرَيْشٍ<ref group=notes>{{transliteration|ar|quraīsy}}</ref>}}
+*{{quote|الصَّيْفِ<ref group=notes>{{transliteration|ar|aṣ-ṣaīf}}</ref>}}
+
+====Mad 'Aridh Lissukun====
+Secara bahasa artinya panjang baru karena mati. Yaitu apabila ada mad thabi’i atau mad layyin berada sebelum huruf mati karena waqaf. Adapun cara membacanya ada 3 macam, yaitu:
+#Membacanya dengan 6 harakat, ini yang lebih utama
+#Bacaannya panjang 4 harakat
+#Membacanya dengan panjang 2 harakat
+===== Contoh =====
+*{{quote|الْعَالَمِيْنَ<ref group=notes>{{transliteration|ar|al-‘ālamīn}}</ref>}}
+*{{quote|اِلَيْكَ الْمَصِيْرِ<ref group=notes>{{transliteration|ar|ilaikal maṣīr}}</ref>}}
+*{{quote|الرَّحِيْمِ<ref group=notes>{{transliteration|ar|ar-raḥīm}}</ref>}}
+
+====Mad 'Iwadh====
+Mad ‘iwadh berarti panjang karena digantikan, yaitu apabila ada fathah tanwin di akhir kata, ketika diwaqafkan, maka fathah tanwin tersebut diganti dengan harakat fathah biasa.
+
+Adapun cara membacanya adalah panjang seperti mad thabi’i atau 1 alif atau 2 harakat tanpa tanwin.
+===== Contoh =====
+*{{quote|مُبِيْنًا<ref group=notes>{{transliteration|ar|mubīnā}}</ref>}}
+*{{quote|مُسْتَقِيْمًا<ref group=notes>{{transliteration|ar|mustaqīmā}}</ref>}}
+*{{quote|حَكِيْمًا<ref group=notes>{{transliteration|ar|ḥakīmā}}</ref>}}
+*{{quote|بَصِيْرًا<ref group=notes>{{transliteration|ar|baṣīrā}}</ref>}}
+
+====Mad Shilah Qashirah====
+Secara bahasa, kata shilah menurut bahasa artinya hubungan, sedangkan disebut Sugra atau Qashirah karena memiliki arti pendek.
+
+Sedangkan menurut istilah adalah bacaan yang dibaca panjang karena ada Ha’ Dhomir sebelumnya bertemu huruf yang berharakat dan dibaca 'pendek' karena ada Ha’ Dhomir yang dihubungkan dengan huruf sukun atau tasydid.
+
+Ciri khusus Mad Shilah Qasirah yakni dhomah terbalik di ha dhamir atau kasrah berdiri. Mad Shilah Qasirah (pendek) yaitu mad shilah yang tidak diikuti hamzah dan dibaca panjang dua harakat atau satu alif.
+===== Contoh =====
+*{{quote|فَاُمُّهٗ هَاوِيَةٌ<ref group=notes>{{transliteration|ar|fa ummuhū hāwiyah}}</ref>}}
+*{{quote|وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ<ref group=notes>{{transliteration|ar|wa lam yakul lahū kufuwan aḥad}}</ref>}}
+*{{quote|وَّامْرَاَتُهٗ  ۗ حَمَّالَةَ الْحَطَبِ<ref group=notes>{{transliteration|ar|wamra atuhū ḥammālatal ḥaṭab}}</ref>}}
+====Mad Shilah Thawilah====
+Mad shilah thawilah terjadi pada kata ganti dhamir orang ketiga tunggal laki-laki dengan lambang hi/hu (هِ/هُ), yang sebelumnya terdapat huruf hidup dan sesudahnya ada hamzah atau alif.
+
+Mad Shilah Thawilah dibaca enam harakat atau tiga alif.
+===== Contoh =====
+*{{quote|وَلَا يُوْثِقُ وَثَاقَهُٓ أَحَدٌ<ref group=notes>{{transliteration|ar|wa lā yūṡiqu waṡāqahū aḥad}}</ref>}}
+*{{quote|وَمَا يُكَذِّبُ بِهٖٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيْمٍ<ref group=notes>{{transliteration|ar|wa mā yukażżibu bihī illā kullu mu‘tadin aṡīm}}</ref>}}
+
+====Mad Badal====
+Secara bahasa, ''mad'' berarti panjang, ''badal'' berarti ganti. Hukum mad badal berlaku apabila hamzah bertemu dengan huruf-huruf mad asli dan berada pada permulaan kata.
+
+Cara membacanya adalah panjang 1 alif atau 2 harakat seperti mad thabi’i.
+===== Contoh =====
+*{{quote|اٰدَمَ<ref group=notes>berasal dari اَأْدَمَ yang berubah menjadi اٰدَمَ, dibaca {{transliteration|ar|ādama}}</ref>}}
+*{{quote|اِيْمَانُ<ref group=notes>berasal dari اِئْمَانُ yang berubah menjadi اِيْمَانُ, dibaca {{transliteration|ar|īmānu}}</ref>}}
+*{{quote|اُوْتِيَ<ref group=notes>berasal dari اُؤْتِيَ yang berubah menjadi اُوْتِيَ, dibaca {{transliteration|ar|ūtiya}}</ref>}}
+====Mad Tamkin====
+Secara bahasa, ''mad'' berarti  panjang, ''tamkin'' berarti tepat, yaitu apabila ada ya sukun didahului oleh ya musyaddah (ya bertasydid) berharakat kasrah.
+
+Cara membacanya harus panjang 1 alif atau 2 harakat bila dibaca Wasal namun bila dibaca Waqaf boleh dibaca 2 harakat, 4 harakat atau enam harakat 
+===== Contoh =====
+*{{quote|النَّبِيِّيْنَ<ref group=notes>{{transliteration|ar|an-nabiyyīna}}</ref>}}
+*{{quote|حُيِّيْتُمْ<ref group=notes>{{transliteration|ar|ḥuyyītum}}</ref>}}
+
+====Mad Farq====
+Secara bahasa, ''mad'' berarti panjang, ''farq'' berarti beda. Yaitu memanjangkan hamzah di depannya untuk membedakan antara hamzah pertanyaan dan hamzah biasa.
+
+Cara membacanya adalah panjang 3 alif atau 6 harakat.
+===== Contoh =====
+*{{quote|آلذَّكَرَيْنِ<ref group=notes>{{transliteration|ar|āżżakaraini}}</ref>}}
+*{{quote|آللّٰهُ<ref group=notes>{{transliteration|ar|Āllāhu}}</ref>}}
+
+== Lihat juga ==
+* [[Kalkalah]];
+* [[Tajwid]];
+* [[Harakat]].
+== Catatan ==
+{{reflist|group=notes}}
+
+== Referensi ==
+{{reflist}}
+== Pranala luar ==
+*[https://www.idntimes.com/life/education/amp/cynthia-nanda/penjelasan-lengkap-tentang-macam-macam-mad-dan-cara-membacanya Penjelasan lengkap tentang macam macam mad dan cara membacanya], ''idntimes.com''.
+*[https://hanasama.com/pembagian-mad-fari-dalam-ilmu-tajwid/ Pembagian Mad Far'i dalam Ilmu Tajwid], ''hanasama.com''.
+*[https://detik.com/edu/detikpedia/d-6120519/mad-shilah-dibagi-menjadi-dua-apa-saja/ Mad Shilah dibagi menjadi dua, apa saja?], ''detik.com''.
+{{huruf Arab}}
+
+{{Authority control}}
+
+[[Kategori:Bahasa]]
+[[Kategori:Tajwid]]
+[[Kategori:Harakat]]

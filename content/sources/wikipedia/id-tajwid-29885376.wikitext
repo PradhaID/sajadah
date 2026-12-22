@@ -1,0 +1,160 @@
+{{Quran}}
+[[Berkas:Quran-Mus'haf Al Tajweed.jpg|jmpl|230px|middle|''Mus'haf Al Tajwid'', Al-Qur'an dengan huruf yang diwarnai sesuai hukum tajwid.]]
+Dalam rumpun [[Ilmu Al-Qur'an|ilmu-ilmu Al-Qur'an]], '''tajwid''' ({{lang-ar|تجويد|translit=tajwīd}}) adalah ilmu tentang tata cara mengeluarkan huruf dari tempatnya dengan memberikan sifat-sifat yang dimilikinya. Ilmu tajwid mempelajari bagaimana cara membunyikan atau mengucapkan huruf-huruf yang terdapat dalam kitab suci [[Al-Qur'an]] maupun bukan.
+
+Adapun masalah-masalah yang dikemukakan dalam ilmu ini adalah ''makharijul huruf'' (tempat keluar-masuk huruf),<ref>{{Cite web |url=http://www.lembarislam.com/makhorijul-huruf-arab-hijaiyyah/ |title=Makhorijul Huruf Arab Hijaiyyah |access-date=2012-07-20 |archive-date=2012-07-24 |archive-url=https://web.archive.org/web/20120724010339/http://www.lembarislam.com/makhorijul-huruf-arab-hijaiyyah/ |url-status=dead }}</ref> ''shifatul huruf'' (cara pengucapan huruf), ''ahkamul huruf'' (hubungan antar huruf), ''ahkamul maddi wal qasr'' (panjang dan pendek ucapan), ''ahkamul waqaf wal ibtida’'' (memulai dan menghentikan bacaan), dan ''al-Khat al-Utsmani''.
+
+Pengertian lain dari ilmu tajwid ialah menyampaikan dengan sebaik-baiknya dan sempurna dari tiap-tiap bacaan ayat [[Al-Qur'an]]. Para ulama menyatakan bahwa hukum bagi mempelajari tajwid itu adalah [[fardu kifayah]] tetapi mengamalkan tajwid ketika membaca Al-Qur'an adalah [[fardu ain]] atau wajib kepada lelaki dan perempuan yang [[mukalaf]] atau dewasa.
+
+== Definisi ==
+Tajwid secara [[harfiah]] bermakna melakukan sesuatu dengan elok dan indah atau bagus dan membaguskan,<ref>[http://khazanahtajwid.blogspot.com/2008/10/pengertian-tajwid.html Khazanah tajwid]</ref> tajwid berasal dari kata ''jawwada'' ({{lang|ar|جوّد-يجوّد-تجويدا}}) dalam [[bahasa Arab]].
+
+== Dalil tentang tajwid ==
+Adapun dalil dalil yang mewajibkan membaca Al-Qur'an dengan tajwid antara lain:
+# ada pun dalil yang pertama diambil dari Al-Qur'an. Allah swt berfirman yang artinya “Dan bacalah Al-Qur’an itu dengan perlahan/tartil (bertajwid)” [QS:Al-Muzzammil (73): 4]. Ayat ini jelas menunjukkan bahwa Allah SWT memerintahkan Nabi Muhammad untuk membaca Al-Qur'an yang diturunkan kepadanya dengan [[tartil]], yaitu memperindah pengucapan setiap huruf-hurufnya (bertajwid).
+# yang kedua dalil as sunah (hadis). Dalam hadis yang diriwayatkan dari [[Ummu Salamah]] r.a. (istri Nabi S.A.W.), ketika dia ditanya tentang bagaiman bacaan dan salat Rasulullah S.A.W., maka dia menjawab: “Ketahuilah bahwa Baginda S.A.W. salat kemudian tidur yang lamanya sama seperti ketika dia salat tadi, kemudian Baginda kembali salat yang lamanya sama seperti ketika dia tidur tadi, kemudian tidur lagi yang lamanya sama seperti ketika dia salat tadi hingga menjelang shubuh. Kemudian dia (Ummu Salamah) mencontohkan cara bacaan Rasulullah S.A.W. dengan menunjukkan (satu) bacaan yang menjelaskan (ucapan) huruf-hurufnya satu persatu.” (Hadis 2847 Jamik At-Tirmizi).
+# yang ketiga adalah dalil ijma ulama. Telah sepakat para ulama dari zaman Rasulullah sampai zaman sekarang, bahwa membaca Al-Qur'an dengan bertajwid adalah sesuatu yang fardu dan wajib.
+
+== Hukum taawuz dan basmalah ==
+Istiazah atau taawuz (تعوذ) adalah lafaz: "''A'uzubillahi minasy syaitaanir rajiim''" ('''ﺍﻋﻮﺬ ﺑﺎﻟﻠﻪ ﻣﻦ الشيطان ﺍﻟﺮﺟﻴﻢ''').
+
+Manakala [[basmalah]] adalah lafaz: "''Bismillahir rahmaanir rahiim''" ('''ﺑﺴﻢ ﺍﻟﻠﻪ ﺍﻟﺮﺤﻤﻦ ﺍﻟﺮﺤﻴﻢ''').
+
+Terdapat empat cara membaca istiazah, basmalah, dan [[surat]]:
+
+# memutuskan istiazah (berhenti) kemudian baru membaca basmalah,
+# menyambungkan basmalah dengan surah tanpa berhenti,
+# membaca istiazah dan basmalah terus-menerus tanpa henti,
+# membaca istiazah, basmalah, dan awal surat terus-menerus tanpa berhenti.
+
+Terdapat empat cara membaca basmalah di antara dua surat. Tiga daripadanya adalah harus dan satu lagi adalah tidak harus. Yang harus adalah:
+
+# memisahkan basmalah dengan surat,
+# menghubungkan basmalah dengan awal surat,
+# menghubungkan kesemuanya.
+
+Bacaan bagi yang tidak harus pula adalah:
+
+# menghubungkan akhir surat dengan basmalah lalu berhenti. Kemudian, barulah membaca surat yang seterusnya tanpa basmalah. Walau bagaimanapun, tidak harus membaca demikian karena ditakuti bahwa ada yang menganggap basmalah adalah salah satu ayat daripada surat yang sebelumnya.
+
+== Hukum mim mati ==
+{{main|Hukum mim mati}}
+
+Hukum mim mati adalah salah satu tajwid yang terdapat dalam Al-Qur'an. Hukum ini berlaku jika mim mati bertemu huruf-huruf tertentu.
+
+== Hukum mim dan nun tasydid ==
+Hukum mim dan nun [[tasydid]] juga disebut sebagai ''wajibal ghunnah'' ('''ﻭﺍﺟﺐ ﺍﻟﻐﻨﻪ''') yang bermakna bahwa pembaca wajib untuk mendengungkan bacaan. Maka jelaslah yang bacaan bagi kedua-duanya adalah didengungkan. Hukum ini berlaku bagi setiap huruf mim dan nun yang memiliki tanda syadda atau bertasydid ('''ﻡّ''' dan '''نّ''').
+
+Contoh: '''ﻣِﻦَ ﺍﻟْﺠِﻨﱠﺔ ﻭَﺍﻟﻨﱠﺎﺱِ'''
+
+== Hukum alif lam makrifah ==
+{{main|Alif Lam}}
+Alif lam makrifah adalah dua huruf yang ditambah pada pangkal/awal dari kata yang bermakna ''nama'' atau ''isim''. Terdapat dua jenis alif lam makrifah yaitu ''kamariah'' dan ''syamsiah''.
+
+'''Alif lam kamariah''' ialah lam yang diikuti oleh 14 huruf hijaiah, seperti: alif/[[hamzah]] ('''ء'''), ba' ('''ب'''), jim ('''ج'''), ha' ('''ح'''), kha' ('''خ'''), 'ain ('''ع'''), ghain ('''غ'''), fa' ('''ف'''), qaf ('''ق'''), kaf ('''ك'''), mim ('''م'''), wau ('''و'''), ha' ('''ﮬ'''), dan ya' ('''ي'''). Hukum alif lam kamariah diambil dari bahasa Arab yaitu ''al-qamar'' ('''ﺍﻟﻘﻤﺮ''') yang artinya adalah bulan. Maka dari itu, cara membaca alif lam ini adalah dibacakan secara jelas tanpa meleburkan bacaannya.
+
+'''Alif lam syamsiah''' ialah lam yang diikuti oleh 14 huruf hijaiah seperti: ta' ('''ت'''), tha' ('''ث'''), dal ('''د'''), dzal ('''ذ'''), ra' ('''ر'''), zai ('''ز'''), sin ('''س'''), syin ('''ش'''), sod ('''ص'''), dhod ('''ض'''), tho ('''ط'''), zho ('''ظ'''), lam ('''ل'''), dan nun ('''ن'''). Nama ''asy-syamsiah'' diambil dari bahasa Arab ('''ﺍﻟﺸﻤﺴﻴﻪ''') yang artinya adalah matahari. Maka dari itu, cara membaca alif lam ini tidak dibacakan melainkan dileburkan kepada huruf setelahnya.
+
+{{see also|Huruf syamsiah dan kamariah}}
+
+== Hukum idgham ==
+{{main|idgham}}
+'''Idgham''' ('''ﺇﺩﻏﺎﻡ''') adalah berpadu atau bercampur antara dua huruf atau memasukkan satu huruf ke dalam huruf yang lain. Maka dari itu, bacaan idgham harus dilafazkan dengan cara meleburkan suatu huruf kepada huruf setelahnya. Terdapat tiga jenis idgham:
+
+# '''Idgham mutamathilain''' ('''ﺇﺩﻏﺎﻡ ﻣﺘﻤﺎﺛﻠﻴﻦ''' - yang serupa) ialah pertemuan antara dua huruf yang sama sifat dan makhrajnya (tempat keluarnya) dal bertemu dal dan sebagainya. Hukum adalah wajib diidghamkan. Contoh: '''ﻗَﺪ ﺩَﺨَﻠُﻮاْ'''
+# '''Idgham mutaqaribain''' ('''ﺇﺩﻏﺎﻡ ﻣﺘﻘﺎﺭﺑﻴﻦ''' - yang hampir) ialah pertemuan dua huruf yang sifat dan makhrajnya hampir sama, seperti ba' bertemu mim, qaf bertemu kaf dan tha' bertemu dzal. Contoh: '''ﻧَﺨْﻠُﻘڪُﻢْ'''
+# '''Idgham mutajanisain''' ('''ﺇﺩﻏﺎﻡ ﻣﺘﺠﺎﻧﺴﻴﻦ''' - yang sejenis) ialah pertemuan antara dua huruf yang sama makhrajnya tetapi tidak sama sifatnya seperti ta' dan tha, lam dan ra' serta dzal dan zha. Contoh: '''ﻗُﻞ ﺭَﺏﱢ'''
+
+== Hukum mad ==
+{{main|Hukum mad}}
+'''Mad''' berarti melanjutkan atau melebihkan. Dari segi istilah ulama tajwid dan ahli bacaan, mad bermakna memanjangkan suara dengan lanjutan menurut kedudukan salah satu dari huruf mad. Terdapat dua bagian mad, yaitu mad asli dan mad far'i. Terdapat tiga huruf mad yaitu alif, wau, dan ya' dan huruf tersebut haruslah berbaris mati atau saktah. Panjang pendeknya bacaan mad diukur dengan menggunakan harakat.
+
+{{see also|Hukum mad|Harakat}}
+
+== Hukum ra' ==
+Hukum ra' adalah hukum bagaimana membunyikan huruf ra' dalam bacaan. Terdapat tiga cara yaitu kasar atau tebal, halus atau tipis, atau harus dikasarkan dan ditipiskan.
+
+Bacaan ra' harus ditebalkan (tafkhim) apabila:
+* Setiap ra' yang berharakat atas atau [[fathah]].
+:Contoh: '''ﺭَﺑﱢﻨَﺎ'''
+* Setiap ra' yang berbaris mati atau berharakat sukun dan huruf sebelumnya berbaris atas atau fathah.
+:Contoh: '''ﻭَﺍﻻَﺭْﺽ'''
+* Ra' berbaris mati yang huruf sebelumnya berbaris bawah atau kasrah yang bukan asli.
+:Contoh: '''لِمَنِ ٱرْتَضَىٰ، ٱﺭْﺟِﻌُﻮْﺍ'''
+* Ra' berbaris mati dan sebelumnya huruf yang berbaris bawah atau kasrah tetapi ra' tadi berjumpa dengan huruf isti'la'.
+:Contoh: '''ﻣِﺮْﺻَﺎﺪ'''
+
+Bacaan ra' yang ditipiskan (tarqiq) adalah apabila:
+* Setiap ra' yang berbaris bawah atau kasrah.
+:Contoh: '''ﺭِﺟَﺎﻝٌ'''
+* Setiap ra' yang sebelumnya terdapat mad ''lain''.
+:Contoh: '''ﺧَﻴْﺮٌ'''
+* Ra' mati yang sebelumnya juga huruf berbaris bawah atau kasrah tetapi tidak berjumpa dengan huruf isti'la'.
+:Contoh: '''ﻓِﺮْﻋَﻮﻦَ'''
+
+Bacaan ra' yang harus ditebalkan (tafkhim) dan ditipiskan (tarqiq) adalah apabila setiap ra' yang berbaris mati yang huruf sebelumnya berbaris bawah dan kemudian berjumpa dengan salah satu huruf isti'la'.
+:Contoh: '''ﻓِﺮْﻕ'''
+
+'''Isti'la'''' ('''ﺍﺳﺘﻌﻼ ﺀ'''): terdapat tujuh huruf yaitu kha ('''خ'''), ghain ('''غ'''), shad ('''ص'''), dhad ('''ض'''), tha ('''ط'''), qaf ('''ق'''), dan zha ('''ظ''').
+
+== Kalkalah ==
+{{main|kalkalah}}
+
+'''Kalkalah''' ('''ﻗﻠﻘﻠﻪ''') adalah bacaan pada huruf-huruf kalkalah dengan bunyi seakan-akan berdetik atau memantul. Huruf kalkalah ada lima yaitu qaf ('''ق'''), tha ('''ط'''), ba' ('''ب'''), jim ('''ج'''), dan dal ('''د'''). Kalkalah terbagi menjadi dua jenis:
+
+* Kalkalah kecil yaitu apabila salah satu daripada huruf kalkalah itu berbaris mati dan baris matinya adalah asli karena harakat sukun dan bukan karena wakaf.
+:Contoh: '''ﻴَﻄْﻤَﻌُﻮﻥَ''', '''ﻴَﺪْﻋُﻮﻥَ'''
+* Kalkalah besar yaitu apabila salah satu daripada huruf kalkalah itu dimatikan karena wakaf atau berhenti. Dalam keadaan ini, kalkalah dilakukan apabila bacaan diwakafkan tetapi tidak dikalkalahkan apabila bacaan diteruskan.
+:Contoh: '''ٱﻟْﻔَﻟَﻖِ''', '''ﻋَﻟَﻖٍ'''
+
+== Makhraj huruf ==
+{{Main|Makhraj}}
+
+== Sifat huruf ==
+{{Main|Sifat huruf}}
+
+== Wakaf ==
+{{main|Wakaf (tajwid)}}
+
+Wakaf dari sudut bahasa ialah berhenti atau menahan, manakala dari sudut istilah tajwid ialah menghentikan bacaan sejenak dengan memutuskan suara di akhir perkataan untuk bernapas dengan niat ingin menyambungkan kembali bacaan. Terdapat empat jenis wakaf yaitu:
+
+* '''ﺗﺂﻡّ''' (tāmm) - wakaf sempurna - yaitu mewakafkan atau memberhentikan pada suatu bacaan yang dibaca secara sempurna, tidak memutuskan di tengah-tengah ayat atau bacaan, dan tidak memengaruhi arti dan makna dari bacaan karena tidak memiliki kaitan dengan bacaan atau ayat yang sebelumnya maupun yang sesudahnya;
+* '''ﻛﺎﻒ''' (kāf) - wakaf memadai - yaitu mewakafkan atau memberhentikan pada suatu bacaan secara sempurna, tidak memutuskan di tengah-tengah ayat atau bacaan, tetapi ayat tersebut masih berkaitan makna dan arti dari ayat sesudahnya;
+* '''ﺣﺴﻦ''' (Hasan) - wakaf baik - yaitu mewakafkan bacaan atau ayat tanpa memengaruhi makna atau arti, tetapi bacaan tersebut masih berkaitan dengan bacaan sesudahnya;
+* '''ﻗﺒﻴﺢ''' (Qabīh) - wakaf buruk - yaitu mewakafkan atau memberhentikan bacaan secara tidak sempurna atau memberhentikan bacaan di tengah-tengah ayat, wakaf ini harus dihindari karena bacaan yang diwakafkan masih berkaitan lafaz dan maknanya dengan bacaan yang lain.
+
+=== Tanda-tanda wakaf ===
+# Tanda mim ('''<sup>مـ</sup>''') disebut juga dengan Wakaf Lazim, yaitu berhenti di akhir kalimat sempurna. Wakaf Lazim disebut juga Wakaf Taamm (sempurna) karena wakaf terjadi setelah kalimat sempurna dan tidak ada kaitan lagi dengan kalimat sesudahnya. Tanda mim ('''<sup>م</sup>'''), memiliki kemiripan dengan tanda tajwid ''iqlab'', tetapi sangat jauh berbeda dengan fungsi dan maksudnya;
+# tanda ṭa ('''<sup>ﻁ</sup>''') adalah tanda Wakaf Mutlaq dan '''haruslah berhenti'''.
+# tanda jim ('''<sup>ﺝ</sup>''') adalah Wakaf Jaiz. '''Lebih baik berhenti''' seketika di sini walaupun diperbolehkan juga untuk tidak berhenti.
+# tanda ẓa ('''<sup>ﻇ</sup>''') bermaksud lebih baik '''tidak berhenti''';
+# tanda sad ('''<sup>ﺹ</sup>''') disebut juga dengan Wakaf Murakhkhas, menunjukkan bahwa lebih baik untuk '''tidak berhenti''' namun diperbolehkan berhenti saat darurat tanpa mengubah makna. Perbedaan antara hukum tanda zha dan sad adalah pada fungsinya, dalam kata lain lebih diperbolehkan berhenti pada wakaf sad;
+# tanda ṣad-lam-ya' ('''<sup>ﺻﻠﮯ</sup>''') adalah singkatan dari "''Al-waṣl Awlā''" yang bermakna "[[wasal]] atau meneruskan bacaan adalah lebih baik", maka dari itu '''meneruskan''' bacaan tanpa mewakafkannya adalah lebih baik;
+# tanda qaf ('''<sup>ﻕ</sup>''') adalah singkatan dari "''Qīla alayhil waqf''" yang bermakna "telah dinyatakan boleh berhenti pada wakaf sebelumnya", maka dari itu '''lebih baik meneruskan''' bacaan walaupun boleh diwakafkan;
+# tanda sad-lam ('''<sup>ﺼﻞ</sup>''') adalah singkatan dari "''Qad yūṣalu''" yang bermakna "''kadang kala boleh di[[wasal]]kan''", maka dari itu '''lebih baik berhenti''' walau kadang kala boleh di[[wasal]]kan;
+# tanda Qif ('''<sup>ﻗﻴﻒ</sup>''') bermaksud '''berhenti''' yakni lebih diutamakan untuk berhenti. Tanda tersebut biasanya muncul pada kalimat yang biasanya pembaca akan meneruskannya tanpa berhenti;
+# tanda sin ('''<sup>س</sup>''') atau tanda Saktah ('''<sup>ﺳﮑﺘﻪ</sup>''') menandakan '''berhenti seketika tanpa mengambil napas'''. Dengan kata lain, pembaca haruslah berhenti seketika tanpa mengambil napas baru untuk meneruskan bacaan;
+# tanda Waqfah ('''<sup>ﻭﻗﻔﻪ</sup>''') bermaksud sama seperti wakaf saktah ('''<sup>ﺳﮑﺘﻪ</sup>'''), tetapi harus '''berhenti lebih lama tanpa mengambil napas''';
+# tanda lam alif ('''<sup>ﻻ</sup>''') bermaksud "'''Jangan berhenti!'''". Tanda ini muncul kadang-kala pada penghujung mahupun pertengahan ayat. Jika ia muncul di pertengahan ayat, maka tidak dibenarkan untuk berhenti dan jika berada di penghujung ayat, pembaca tersebut boleh berhenti atau tidak;
+# tanda kaf ('''<sup>ﻙ</sup>''') adalah singkatan dari "''każālik''" yang bermakna "serupa". Dengan kata lain, makna dari wakaf ini serupa dengan wakaf yang sebelumnya muncul;
+# tanda bertitik tiga ('''.<sup>.</sup>. .<sup>.</sup>.''') yang disebut sebagai Wakaf Muraqabah atau Wakaf Ta'anuq (Terikat). Wakaf ini akan muncul sebanyak dua kali di mana-mana saja dan cara membacanya adalah '''harus berhenti di salah satu tanda''' tersebut. Jika sudah berhenti pada tanda pertama, tidak perlu berhenti pada tanda kedua dan sebaliknya.
+
+== Lihat pula ==
+* [[Fathah]]
+* [[Kasrah]]
+* [[Dammah]]
+* [[Sukun]]
+* [[Syaddah]]
+* [[Wasal]]
+* [[Harakat]]
+* [[Huruf syamsiah dan kamariah]]
+
+== Referensi ==
+{{reflist}}
+
+"Makhorijul Huruf Arab Hijaiyyah". Diarsipkan dari versi asli tanggal 2012-07-24. Diakses tanggal 2012-07-20.
+
+{{Authority control}}
+[[Kategori:Tajwid| ]]
+[[Kategori:Pembacaan Al-Qur'an]]
+[[Kategori:Abjad Arab]]

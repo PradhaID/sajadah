@@ -63,6 +63,13 @@ class Words {
       : 'Other letters or translations download once (about 0.3–3 MB), then work without internet.';
   String get language => id ? 'Bahasa' : 'Language';
   String get switchLanguage => id ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
+  String get writing => id ? 'Belajar menulis huruf' : 'Learn to write letters';
+  String get traceHint => id ? 'Tebalkan huruf dengan jarimu' : 'Trace the letter with your finger';
+  String get wellDone => id ? 'Hebat! Kamu dapat bintang' : 'Well done! You got a star';
+  String get stayInside => id ? 'Tetap di dalam huruf, lalu ulangi' : 'Stay inside the letter, then try again';
+  String get previous => id ? 'Sebelumnya' : 'Previous';
+  String get again => id ? 'Ulangi' : 'Try again';
+  String get next => id ? 'Berikutnya' : 'Next';
   String get sources => id ? 'Sumber dan lisensi' : 'Sources and licences';
   String get credit => 'Tanzil Uthmani 1.1 · tanzil.net';
 }
