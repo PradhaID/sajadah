@@ -73,8 +73,7 @@ func (s *Server) drawPage(weight string, page int, names func(surah int) string)
 	for n, line := range lines {
 		y := d.unit(firstLine + n*lineStep)
 		if line.Heading > 0 {
-			d.b = fmt.Appendf(d.b, `<rect class="head" x="0" y="%d" width="%d" height="%d" rx="%d"/><text class="head" x="%d" y="%d" font-size="%d">%s</text>`,
-				y-d.unit(74), round(d.width), d.unit(96), d.unit(12), round(d.width)/2, y-d.unit(14), d.unit(34), html.EscapeString(names(line.Heading)))
+			d.heading(y, names(line.Heading), s.release.Core.Surahs[line.Heading-1].Arabic)
 			continue
 		}
 		if err := d.line(line, y, s.release.LineAyat(s.release.Core.Lines[page-1][n], len(line.Words)), 0); err != nil {
@@ -215,4 +214,21 @@ func (s *Server) behind(weight string, line quran.DrawnLine, words []int) []box 
 		}
 	}
 	return out
+}
+
+// heading draws a surah's opening band: a double frame with a medallion at each end, the Arabic name of the surah
+// (its title, not Quran text) and its Latin name. The band keeps the space of one printed line.
+func (d *drawing) heading(y int, latin, arabic string) {
+	w, top, h := round(d.width), y-d.unit(74), d.unit(96)
+	mid := top + h/2
+	d.b = fmt.Appendf(d.b, `<g class="surah-head"><rect class="head" x="0" y="%d" width="%d" height="%d" rx="%d"/>`, top, w, h, d.unit(14))
+	d.b = fmt.Appendf(d.b, `<rect class="head-in" x="%d" y="%d" width="%d" height="%d" rx="%d"/>`, d.unit(8), top+d.unit(8), w-2*d.unit(8), h-2*d.unit(8), d.unit(8))
+	for _, cx := range []int{d.unit(52), w - d.unit(52)} {
+		r := d.unit(30)
+		// An eight-pointed star: two squares, one turned.
+		d.b = fmt.Appendf(d.b, `<rect class="head-star" x="%d" y="%d" width="%d" height="%d"/><rect class="head-star" x="%d" y="%d" width="%d" height="%d" transform="rotate(45 %d %d)"/><circle class="head-dot" cx="%d" cy="%d" r="%d"/>`,
+			cx-r, mid-r, 2*r, 2*r, cx-r, mid-r, 2*r, 2*r, cx, mid, cx, mid, d.unit(7))
+	}
+	d.b = fmt.Appendf(d.b, `<text class="head-ar" x="%d" y="%d" font-size="%d" direction="rtl" lang="ar">%s</text>`, w*62/100, mid+d.unit(14), d.unit(44), html.EscapeString(arabic))
+	d.b = fmt.Appendf(d.b, `<text class="head" x="%d" y="%d" font-size="%d">%s</text></g>`, w*35/100, mid+d.unit(11), d.unit(30), html.EscapeString(latin))
 }

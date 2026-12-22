@@ -61,7 +61,7 @@
 <body>
 <a class="skip" href="#main">{{.Skip}}</a>
 <header class="topbar"><div class="topbar-in"><a class="brand" href="{{.Prefix}}/"><img src="{{asset "logo.png"}}" alt="" width="28" height="28">{{.Site}}</a>
-<nav class="toplinks" aria-label="{{.Menu}}"><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/tajweed">{{.Guide}}</a><a href="{{.Prefix}}/waqf">{{.Signs}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a></nav>
+<nav class="toplinks" aria-label="{{.Menu}}"><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/tajweed">{{.Guide}}</a><a href="{{.Prefix}}/waqf">{{.Signs}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a><a href="{{.Prefix}}/notes">{{.Notes}}</a></nav>
 <a class="chip" href="{{.OtherPath}}" hreflang="{{.OtherLang}}" lang="{{.OtherLang}}" aria-label="{{.OtherName}}"><span aria-hidden="true">{{if eq .OtherLang "en"}}🇬🇧 EN{{else}}🇮🇩 ID{{end}}</span></a>
 <button type="button" class="chip" command="show-modal" commandfor="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="label">{{.Settings}}</span></button></div></header>{{end}}
 

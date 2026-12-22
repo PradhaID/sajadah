@@ -9,16 +9,16 @@
 <button type="button" class="chip" command="show-modal" commandfor="settings" title="{{.Settings}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="label">{{.Settings}}</span></button>
 </header>
 <main id="book" tabindex="-1" data-page="{{.Data.Number}}" data-last="{{.Data.Last}}" data-ayah="{{.Data.Ayah}}" data-prefix="{{.Prefix}}"
- data-fragment="/_page/{{.Release}}/{{.Lang}}/{{.Choice.Weight}}/{{.Choice.Translation}}/" data-label="{{.Words.Page}}" data-of="{{.Of}}" data-loading="{{.Loading}}" data-failed="{{.Failed}}" data-retry="{{.Retry}}" data-site="{{.Site}}">
+ data-fragment="/_page/{{.Release}}/{{.Lang}}/{{.Choice.Weight}}/{{.Choice.Translation}}/" data-label="{{.Words.Page}}" data-counts="{{.Data.Counts}}" data-of="{{.Of}}" data-loading="{{.Loading}}" data-failed="{{.Failed}}" data-retry="{{.Retry}}" data-site="{{.Site}}">
 <div class="track" dir="rtl"><article dir="ltr" class="slide" data-n="{{.Data.Number}}">{{template "page" .Data}}</article></div>
 </main>
 <aside id="side" class="side" aria-labelledby="side-title" hidden>
-<div class="flex justify-end"><h2 id="side-title" class="sr-only">{{.Panel}}</h2><button type="button" id="side-close" class="button round size-10!" aria-label="{{.Close}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="flex justify-end"><h2 id="side-title" class="sr-only">{{.Panel}}</h2><button type="button" id="side-close" class="button round close-x" aria-label="{{.Close}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <section id="side-word" aria-live="polite"><p id="side-empty" class="text-soft">{{.TapWord}}</p></section>
 <section><h3 class="mb-2 text-sm text-soft">{{.Size}}</h3><p class="flex gap-2"><button type="button" class="button round" data-size="-1" aria-label="{{.Smaller}}" title="{{.Smaller}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button> <button type="button" class="button round" data-size="1" aria-label="{{.Larger}}" title="{{.Larger}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></p></section>
 <section class="flex flex-wrap gap-2"><button type="button" class="button" command="show-modal" commandfor="settings">{{.Settings}}</button><a class="button" href="{{.Prefix}}/tajweed">{{.Guide}}</a><a class="button" href="{{.Prefix}}/waqf">{{.Signs}}</a></section>
 <div id="side-source" class="source side-source"></div>
-<nav class="side-links" aria-label="{{.Menu}}"><a id="keep-learning" class="button primary" data-script hidden>{{.KeepLearning}}</a><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/how-to">{{.HowTo}}</a><a href="{{.Prefix}}/about">{{.About}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a></nav>
+<nav class="side-links" aria-label="{{.Menu}}"><a id="keep-learning" class="button primary" data-script hidden>{{.KeepLearning}}</a><a href="{{.Prefix}}/learning">{{.Learn}}</a><a href="{{.Prefix}}/how-to">{{.HowTo}}</a><a href="{{.Prefix}}/about">{{.About}}</a><a href="{{.Prefix}}/calendar">{{.Calendar}}</a><a href="{{.Prefix}}/notes">{{.Notes}}</a></nav>
 </aside>
 <nav class="bar" aria-label="{{.Words.Page}}">
 {{if .Data.Next}}<a id="next" class="button round sm:w-auto sm:px-4" href="{{.Data.Next}}" rel="next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="label">{{.Next}}</span></a>{{else}}<a id="next" class="button round sm:w-auto sm:px-4" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="label">{{.Next}}</span></a>{{end}}
@@ -27,8 +27,9 @@
 </nav>
 {{template "settings" .}}
 <dialog id="word" class="sheet word-info" aria-labelledby="word-title" closedby="any"><div class="word-body">
-<form method="dialog"><button class="button round close size-10!" aria-label="{{.Close}}" value="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+<form method="dialog"><button class="button round close close-x" aria-label="{{.Close}}" value="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
 <h2 id="word-title" class="pe-12 text-lg font-semibold tabular-nums"></h2>
+<div class="progress" id="word-progress" data-script data-of="{{.AyahOf}}"><span class="progress-text"></span><span class="progress-bar" aria-hidden="true"><span></span></span></div>
 <div class="ayah-tools" data-script data-copied-text="{{.Copied}}" data-failed-text="{{.CopyFailed}}" data-link-text="{{.LinkCopied}}" data-picked-text="{{.Picked}}">
 <button type="button" class="button" id="copy-ayah"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>{{.Copy}}</span></button>
 <button type="button" class="button" id="share-ayah"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>{{.Share}}</span></button>
@@ -41,7 +42,7 @@
 <p id="word-none">{{.NoRule}}</p>
 <div id="word-text" class="translation"></div>
 <p class="notice">{{.NotReviewed}}</p>
-<label class="block">{{.Note}}<textarea id="note" rows="4" class="field"></textarea></label>
+<label class="note-label">{{.Note}}<textarea id="note" rows="4" class="field"></textarea></label>
 <form method="dialog" class="mt-3 flex justify-end"><button class="button primary">{{.Close}}</button></form>
 </div><span class="arrow" aria-hidden="true"></span>
 </dialog>

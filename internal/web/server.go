@@ -36,6 +36,7 @@ type Server struct {
 	index    *index
 	version  string // changes with the content and with how a page is written
 	share    *shareImages
+	counts   string
 	fits     sync.Map // quran.Key: whether its share image can show it
 }
 
@@ -47,12 +48,16 @@ type asset struct {
 
 // New prepares a server for a release.
 func New(release *quran.Release) (*Server, error) {
+	var counts []string
+	for _, su := range release.Core.Surahs {
+		counts = append(counts, strconv.Itoa(su.Ayat))
+	}
 	for _, t := range release.All {
 		if !slices.Contains(allowed["translation"], t.ID) {
 			allowed["translation"] = append(allowed["translation"], t.ID)
 		}
 	}
-	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux(), share: newShareImages()}
+	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux(), share: newShareImages(), counts: strings.Join(counts, ",")}
 	for weight, file := range release.Pages {
 		s.shapes[weight] = makeShapes(file.Outlines)
 	}
@@ -103,6 +108,9 @@ func New(release *quran.Release) (*Server, error) {
 		s.mux.HandleFunc("GET "+w.Prefix+"/search", s.search(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/tajweed", s.guide(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/waqf", s.waqf(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/notes", func(rw http.ResponseWriter, r *http.Request) {
+			s.show(rw, r, "notes.html", w, "/notes", view{Title: w.Notes + " | " + w.Site, Description: w.NotesAbout, NoIndex: true})
+		})
 		s.mux.HandleFunc("GET "+w.Prefix+"/calendar", func(rw http.ResponseWriter, r *http.Request) {
 			s.show(rw, r, "calendar.html", w, "/calendar", view{Title: w.Calendar + " | " + w.Site, Description: w.CalendarAbout})
 		})
@@ -321,7 +329,8 @@ type juzView struct {
 
 type surahView struct {
 	quran.Surah
-	Page int
+	Page   int
+	NewJuz int // the juz this surah starts in, when the surah before started in an earlier one; else 0
 }
 
 func (s *Server) home(t *Words) http.HandlerFunc {
@@ -334,7 +343,11 @@ func (s *Server) home(t *Words) http.HandlerFunc {
 		Notice       string
 	}
 	for _, su := range core.Surahs {
-		data.Surahs = append(data.Surahs, surahView{su, core.PageOf(su.Start)})
+		v := surahView{Surah: su, Page: core.PageOf(su.Start)}
+		if j := core.JuzOf(su.Start); su.Number == 1 || j != core.JuzOf(core.Surahs[su.Number-2].Start) {
+			v.NewJuz = j
+		}
+		data.Surahs = append(data.Surahs, v)
 	}
 	for n, i := range core.Juz {
 		k := core.At(i)
@@ -423,7 +436,8 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 			Ayah           quran.Key
 			Next, Previous string
 			Last           int
-		}{pageView: p, Ayah: k, Last: quran.Pages}
+			Counts         string // ayat in each surah, for the place of an ayah in its surah
+		}{pageView: p, Ayah: k, Last: quran.Pages, Counts: s.counts}
 		if p.Number < quran.Pages {
 			data.Next = t.Prefix + "/" + core.At(core.Pages[p.Number]).String()
 		}

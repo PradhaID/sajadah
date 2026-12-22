@@ -54,8 +54,14 @@ function home(main) {
     }
     const notes = Object.entries(read("quran_notes", isRecord) ?? {}).filter(([k, v]) => ayahKey.test(k) && typeof v === "string" && v);
     const list = byId("notes");
-    if (!notes.length || !list)
+    if (!list)
         return;
+    if (!notes.length) {
+        const empty = list.querySelector(".no-notes");
+        if (empty)
+            empty.hidden = false;
+        return;
+    }
     const order = (k) => k.split(":").reduce((a, n) => a * 1000 + Number(n), 0);
     for (const [key, text] of notes.sort((a, b) => order(a[0]) - order(b[0]))) {
         const item = document.createElement("li"), link = document.createElement("a"), p = document.createElement("p");
@@ -338,6 +344,13 @@ function reader(book) {
         choose(picked);
         opened(open);
         byId("word-title").textContent = open;
+        const [su, ay] = open.split(":").map(Number), total = Number(data.counts?.split(",")[su - 1]);
+        const progress = byId("word-progress");
+        if (total) {
+            const share = Math.round((ay / total) * 100);
+            progress.querySelector(".progress-text").textContent = `${progress.dataset.of.replace("%d", String(ay)).replace("%d", String(total))} · ${share}%`;
+            progress.querySelector(".progress-bar > span").style.width = `${(ay / total) * 100}%`;
+        }
         const rules = [...new Set([...(word?.querySelectorAll("use[class]") ?? [])].map((p) => p.getAttribute("class")))];
         byId("word-rules").replaceChildren(...rules.map((c) => {
             const li = document.createElement("li");

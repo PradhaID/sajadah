@@ -348,7 +348,7 @@ func (s *Server) surahsNamed(q string) []surahView {
 	want := plain(q)
 	arabic := arabicForms([]rune(strings.ReplaceAll(q, " ", "")))
 	for _, su := range s.release.Core.Surahs {
-		v, name := surahView{su, s.release.Core.PageOf(su.Start)}, plain(su.Latin)
+		v, name := surahView{Surah: su, Page: s.release.Core.PageOf(su.Start)}, plain(su.Latin)
 		if arabic != nil {
 			for _, form := range arabicForms([]rune(strings.ReplaceAll(su.Arabic, " ", ""))) {
 				if slices.Contains(arabic, form) || slices.Contains(arabic, strings.TrimPrefix(form, "ال")) {

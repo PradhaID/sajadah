@@ -113,13 +113,35 @@
   .ayah-tools .tip:empty { opacity: 0; }
   @media not ((hover: hover) and (pointer: fine)) { .word-body .hint { display: none; } }
   .choice-group { @apply mt-2 text-xs font-semibold tracking-wide text-soft uppercase; }
+  /* Close buttons: small and quiet, with the hit area kept at 40 pixels by a halo. */
+  .close-x { @apply relative size-8! min-h-0! min-w-0! border-transparent! bg-transparent p-0 text-soft shadow-none!; }
+  .close-x:hover { @apply bg-raised text-ink; }
+  .close-x::after { content: ""; position: absolute; inset: -4px; }
+  .close-x svg { @apply size-4; }
+  .side > div:first-child { @apply absolute top-3 right-3; }
+  .side #word-title, .side #side-empty { @apply pe-8; }
+  .ayah-tools .button.round:not([hidden]) { @apply size-10 min-h-10 justify-center p-0; }
+  .notes-page ul { @apply grid gap-3; }
+  .notes-page li { @apply rounded-xl border border-line bg-paper p-4; }
+  .notes-page li a { @apply font-semibold tabular-nums text-brand; }
+  .notes-page li p { @apply mt-1 whitespace-pre-line; }
+  .progress { @apply mt-1 mb-2 grid gap-1 text-xs text-soft tabular-nums; }
+  .progress-bar { @apply block h-1 overflow-hidden rounded-full bg-line; }
+  .progress-bar > span { @apply block h-full rounded-full bg-brand; }
+  /* The note stands apart from the translation: a line above it and a small, quiet label. */
+  .note-label { @apply mt-4 block border-t border-line pt-3 text-xs font-semibold tracking-wide text-soft uppercase; }
+  .note-label textarea { @apply mt-2 text-base font-normal tracking-normal normal-case text-ink; }
   .where { @apply grid grid-cols-3 items-center gap-3 px-1 pt-3 pb-1 text-sm text-soft; }
   .where > :nth-child(2) { @apply text-center tabular-nums; }
   .where > :last-child { @apply text-end tabular-nums; }
 
   .mushaf { @apply block w-full h-auto cursor-pointer; fill: var(--color-ink); }
-  .mushaf rect.head { fill: none; stroke: var(--color-soft); stroke-width: 8; }
+  .mushaf rect.head { fill: var(--color-chosen); stroke: var(--color-gold); stroke-width: 14; }
+  .mushaf rect.head-in { fill: none; stroke: var(--color-gold); stroke-width: 5; opacity: .7; }
+  .mushaf rect.head-star { fill: var(--color-paper); stroke: var(--color-gold); stroke-width: 9; }
+  .mushaf circle.head-dot { fill: var(--color-gold); }
   .mushaf text.head { fill: var(--color-soft); text-anchor: middle; }
+  .mushaf text.head-ar { fill: var(--color-brand); text-anchor: middle; font-weight: 600; }
   .mushaf rect.mark { fill: var(--color-chosen); } /* behind the letters: a colour on a letter always means tajweed */
 
   .ayat { @apply px-3; font-size: calc(1rem * var(--scale)); line-height: 1.6; }
@@ -172,6 +194,8 @@
   .cards { @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-3; }
   .cards a { @apply flex min-h-14 items-center gap-3 rounded-xl border border-line bg-paper px-3 py-2.5 no-underline transition-[background-color,border-color] hover:border-control hover:bg-raised hover:no-underline; }
   .cards b { @apply block font-medium; }
+  .cards .juz-break { @apply col-span-full mt-2 flex items-center gap-3 text-xs font-medium tracking-wide text-soft uppercase first:mt-0; }
+  .cards .juz-break::after { content: ""; @apply h-px flex-1 bg-line; }
   .cards small { @apply block text-soft; }
   /* An eight-pointed frame around the number, as in many printed mushafs. */
   .cards .number { @apply grid size-9 flex-none place-items-center bg-raised text-sm font-medium text-brand tabular-nums; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
@@ -207,4 +231,4 @@
 
 /* A rule colour is used only while tajweed colours are on. The values follow this file, from the page pack. */
 html:not([data-tajweed="off"]) .mushaf use[class] { fill: var(--rule); }
-@media (forced-colors: active) { .topbar-in, .readerbar, .hero { border: 1px solid CanvasText; } .mushaf, .mushaf use[class], .mushaf text.head { fill: CanvasText; } }
+@media (forced-colors: active) { .topbar-in, .readerbar, .hero { border: 1px solid CanvasText; } .mushaf, .mushaf use[class], .mushaf text.head, .mushaf text.head-ar { fill: CanvasText; } }

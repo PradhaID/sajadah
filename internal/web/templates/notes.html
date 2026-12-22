@@ -1,0 +1,7 @@
+{{template "top" .}}
+<main id="main" class="home prose-page" data-prefix="{{.Prefix}}">
+<div><h1>{{.Notes}}</h1><p class="text-soft">{{.NotesAbout}}</p></div>
+<section id="notes" class="notes-page"><ul></ul><p class="no-notes" hidden>{{.NoNotes}}</p></section>
+<noscript><p>{{.NoNotes}}</p></noscript>
+</main>
+{{template "bottom" .}}

@@ -92,7 +92,7 @@ Each phase ends only when its exit checks pass.
 - [x] Build the `core` pack and manifest ([decision 0005](decisions/0005-content-packs.md)).
 - [ ] Sign the manifest. Needs a key created and kept by the owner.
 - [x] Translation packs from QuranEnc: Indonesian (334 KB) and English (323 KB), with all footnotes.
-- [x] Page drawings for all 604 pages, bold (2.4 MB) and light (3.0 MB). [Loading time](decisions/0005-content-packs.md#loading-time) is measured on one phone. Surah headings are still only a number.
+- [x] Page drawings for all 604 pages, bold (2.4 MB) and light (3.0 MB). [Loading time](decisions/0005-content-packs.md#loading-time) is measured on one phone. Surah headings are a decorated band with the Arabic and Latin names.
 - [x] Review report grouped by rule: 60,057 marks as 21,012 different cases, 716 to check first.
 - [ ] Reviewer checks the tajweed.
 
@@ -105,7 +105,7 @@ Each phase ends only when its exit checks pass.
 - Keep existing URLs in both languages; add `robots.txt`, sitemap and metadata.
 - Keep reading existing browser data: `quran_notes`, `lastReadPosition`, `quran_date_marks`, `quran_font_scale`.
 
-**Progress (21 December 2026):** reader, navigation, translations, themes, text size, page turning, notes and last read are built. Text search was added on 22 December. A tajweed guide with each rule, its colour, counts and examples, but no explanations until a teacher checks them, was added the same day. A waqf signs page followed: signs named by their letters, with counts and examples. Date marks followed: a calendar page that reads and writes `quran_date_marks` in the old format, with Umm al-Qura Hijri dates from the browser. Left: a screen reader test, real phones, and the Light pages over 50 KB.
+**Progress (21 December 2026):** reader, navigation, translations, themes, text size, page turning, notes and last read are built. Text search was added on 22 December. A tajweed guide with each rule, its colour, counts and examples, but no explanations until a teacher checks them, was added the same day. A waqf signs page followed: signs named by their letters, with counts and examples. Date marks followed: a calendar page that reads and writes `quran_date_marks` in the old format, with Umm al-Qura Hijri dates from the browser. Later the same week: a two-page spread and side panel on wide screens, copy and share of ayahs, share images for links ([decision 0007](decisions/0007-share-images.md)), five QuranEnc translations chosen per language, a notes page, and the place of each ayah in its surah. Left: a screen reader test, real phones, and the Light pages over 50 KB.
 
 **Exit:** a loaded page starts turning within one frame and finishes within 200 ms; reader HTML under 50 KB compressed; works with keyboard and screen reader; no old URL breaks.
 
