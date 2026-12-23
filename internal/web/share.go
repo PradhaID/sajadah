@@ -27,14 +27,12 @@ const (
 	shareMargin    = 84  // left and right, in pixels
 	shareTop       = 44  // space above the text
 	shareBottom    = 130 // space below it, for the logo
-	shareCard      = 512 // where the paper ends
 	minPitch       = 46  // smallest distance between rows, in pixels; smaller letters are hard to read in a preview
 	shareKept      = 512
 )
 
 var (
-	sharePaper = color.RGBA{0xff, 0xfc, 0xf5, 0xff}
-	shareInk   = color.RGBA{0x25, 0x2b, 0x25, 0xff}
+	shareInk = color.RGBA{0x25, 0x2b, 0x25, 0xff}
 )
 
 // shareWord is one printed word: its glyphs relative to the word's left edge, and its size, in font units.
@@ -247,19 +245,15 @@ func (s *Server) shareRows(k quran.Key) (*shareRows, bool) {
 // drawShare draws an ayah's rows, or the site image when rows is nil.
 func (s *Server) drawShare(rows *shareRows) ([]byte, error) {
 	img := image.NewRGBA(image.Rect(0, 0, shareW, shareH))
-	// The ground with its scenery, made by design/icons.sh. An ayah stands on plain paper above it.
-	name, size, middle := "share-site.png", 330, shareH/2
+	size, middle := 220, shareH/2
 	if rows != nil {
-		name, size, middle = "share-ayah.png", 92, (shareCard+shareH)/2
+		size, middle = 64, shareH-28-26-32 // under the text
 	}
-	ground, err := picture(name)
+	ground, err := picture("share-ground.png") // paper with a pale mosque, made by design/icons.sh
 	if err != nil {
 		return nil, err
 	}
 	draw.Draw(img, img.Bounds(), ground, image.Point{}, draw.Src)
-	if rows != nil {
-		s.fillRound(img, image.Rect(28, 28, shareW-28, shareCard), 36, sharePaper)
-	}
 	logo, err := picture("share-logo.png")
 	if err != nil {
 		return nil, err
@@ -347,24 +341,6 @@ func outline(r *vector.Rasterizer, ops []int, x, y, scale float64) {
 			i++
 		}
 	}
-}
-
-// fillRound fills a rectangle with rounded corners.
-func (s *Server) fillRound(img *image.RGBA, at image.Rectangle, radius float32, c color.RGBA) {
-	r := vector.NewRasterizer(shareW, shareH)
-	x0, y0, x1, y1 := float32(at.Min.X), float32(at.Min.Y), float32(at.Max.X), float32(at.Max.Y)
-	k := radius * 0.5523
-	r.MoveTo(x0+radius, y0)
-	r.LineTo(x1-radius, y0)
-	r.CubeTo(x1-radius+k, y0, x1, y0+radius-k, x1, y0+radius)
-	r.LineTo(x1, y1-radius)
-	r.CubeTo(x1, y1-radius+k, x1-radius+k, y1, x1-radius, y1)
-	r.LineTo(x0+radius, y1)
-	r.CubeTo(x0+radius-k, y1, x0, y1-radius+k, x0, y1-radius)
-	r.LineTo(x0, y0+radius)
-	r.CubeTo(x0, y0+radius-k, x0+radius-k, y0, x0+radius, y0)
-	r.ClosePath()
-	r.Draw(img, img.Bounds(), image.NewUniform(c), image.Point{})
 }
 
 func picture(name string) (image.Image, error) {

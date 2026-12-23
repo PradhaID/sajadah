@@ -56,16 +56,9 @@ spark = f"M{n(c[0])} {n(c[1]-a)}Q{n(c[0])} {n(c[1])} {n(c[0]+a)} {n(c[1])}Q{n(c[
     + '</svg><svg class="scene-mosque" viewBox="0 0 306 190" width="306" height="190" aria-hidden="true">'
     f'<path d="{mosque(153, 190, 100)}"/></svg>{{{{end}}}}\n')
 
-# The scenery of the share images (internal/web/share.go), as flat shapes; design/icons.sh puts it on a gradation.
-# On an ayah's image the lanterns hang from the paper card, which ends at y 512; the site's image has the whole height.
-def share(name, lights, mx, u, moon_at, scale):
-    sky = "".join(f'<g transform="translate(0 {top})">{lantern(x, cord, s)}<path fill="#e3c77c" d="{box(x-1, 0, x+1, cord+1)}"/></g>' for x, top, cord, s in lights).replace('fill="url(#glow)"', 'fill="none"')
-    stars = "".join(f'<path fill="none" stroke="#c5a04b" stroke-opacity=".2" transform="translate({x} {y})" d="M{star}Z"/>' for y in range(0, 630, 46) for x in range(2, 1200, 46))
-    (Path(__file__).parent / name).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">{stars}'
-        f'<path fill="#04291f" d="{mosque(mx, 630, u)}"/><g fill="none">{sky}</g>'
-        f'<path fill="#e3c77c" transform="translate({moon_at[0]} {moon_at[1]}) scale({scale})" d="{moon}{spark}"/></svg>\n')
-
-
-share("share-ayah.svg", [(84, 512, 24, 26), (278, 512, 14, 20), (338, 512, 30, 17)], 1036, 58, (184, 570), 1.35)
-share("share-site.svg", [(120, 0, 130, 62), (400, 0, 70, 46), (505, 0, 34, 36)], 976, 138, (270, 190), 3)
+# The ground of the share images (internal/web/share.go): the desk, a sheet of paper, and one mosque on it, so pale that
+# the letters and their tajweed colours keep their contrast. No lines, which could be taken for marks of the text.
+(Path(__file__).parent / "share-ground.svg").write_text(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f8f3e8"/>'
+    '<rect x="28" y="28" width="1144" height="574" rx="36" fill="#fffcf5"/>'
+    f'<path fill="#f9f4e8" d="{mosque(600, 602, 235)}"/></svg>\n')
