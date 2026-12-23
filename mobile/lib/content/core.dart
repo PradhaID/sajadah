@@ -164,6 +164,12 @@ class Core {
     return j;
   }
 
+  /// The text of an ayah as stored, without the basmala written before a surah's first ayah.
+  String ayahText(int surah, int ayah) {
+    final text = ayat[indexOf(surah, ayah)];
+    return ayah == 1 ? String.fromCharCodes(text.runes.skip(basmala[surah - 1])) : text;
+  }
+
   int indexOf(int surah, int ayah) => surahs[surah - 1].start + ayah - 1;
 
   /// The ayah of each of [count] drawn words on a printed line, as LineAyat does in Go. Empty for a heading or basmala.

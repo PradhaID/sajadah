@@ -9,7 +9,7 @@ Replacing the old site at https://quran.pradha.id with the Go website. Written 2
 - The old site had no service worker, so no visitor is stuck on a cached copy.
 - Every icon and file the old site's pages linked still answers, under its old address: `/favicon.ico`, the five files under `/img/favicon/`, and `/img/favicon/site.webmanifest`, so phones that added the old site to the home screen keep working. The icons are the owner's new mark, made by `design/icons.sh`.
 - Pages carry Open Graph and Twitter tags (title, description, address, language). There is no preview image yet: see the decisions below.
-- `robots.txt`, `sitemap.xml`, canonical and language links, and a styled 404.
+- `robots.txt`, canonical and language links, structured data, `llms.txt`, a styled 404, and `sitemap.xml`, an index of `sitemap-pages.xml` and `sitemap-ayat.xml` ([decision 0014](decisions/0014-search-and-ai.md)).
 - Security headers: a strict Content-Security-Policy, `nosniff`, a referrer policy, no framing.
 - `/healthz` prints the content version, for a host's health check.
 - The terms (`docs/terms-2026-12-22.md`) say the host may record IP addresses. Nothing else is logged by the server.

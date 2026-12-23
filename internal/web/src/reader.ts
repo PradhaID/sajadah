@@ -284,6 +284,7 @@ function reader(book: HTMLElement) {
     if (!key) {
       history.replaceState(null, "", link.pathname);
       document.title = `${name} — ${ref} | ${data.site}`;
+      document.querySelector("#heading")!.textContent = `${name} ${ref}`;
     }
     // The language link opens the same page and ayah in the other language.
     const prefix = data.prefix ?? "";

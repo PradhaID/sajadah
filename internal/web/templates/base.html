@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="{{if eq .Choice.Theme "auto"}}light dark{{else}}{{.Choice.Theme}}{{end}}">
 <title>{{.Title}}</title>
 {{with .Description}}<meta name="description" content="{{.}}">
-{{end}}{{if or .Status .NoIndex}}<meta name="robots" content="noindex">{{else}}<link rel="canonical" href="https://quran.pradha.id{{.Path}}">
-<link rel="alternate" hreflang="{{.Lang}}" href="https://quran.pradha.id{{.Path}}">
-<link rel="alternate" hreflang="{{.OtherLang}}" href="https://quran.pradha.id{{.OtherPath}}">{{end}}
+{{end}}{{if or .Status .NoIndex}}<meta name="robots" content="noindex">{{else}}<link rel="canonical" href="https://quran.pradha.id{{.Main}}">
+<link rel="alternate" hreflang="{{.Lang}}" href="https://quran.pradha.id{{.Main}}">
+<link rel="alternate" hreflang="{{.OtherLang}}" href="https://quran.pradha.id{{.OtherMain}}">
+<link rel="alternate" hreflang="x-default" href="https://quran.pradha.id{{.Default}}">
+{{with .Graph}}<script type="application/ld+json">{{.}}</script>{{end}}{{end}}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/favicon/favicon-96x96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,7 +18,7 @@
 <meta property="og:site_name" content="{{.Site}}">
 <meta property="og:title" content="{{.Title}}">
 {{with .Description}}<meta property="og:description" content="{{.}}">{{end}}
-<meta property="og:url" content="https://quran.pradha.id{{.Path}}">
+<meta property="og:url" content="https://quran.pradha.id{{.Main}}">
 <meta property="og:locale" content="{{if eq .Lang "id"}}id_ID{{else}}en_US{{end}}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://quran.pradha.id{{or .Image (print "/share/" .Release "/site.png")}}">

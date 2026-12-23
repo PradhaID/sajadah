@@ -1,6 +1,7 @@
 package web
 
 import (
+	"fmt"
 	"html/template"
 	"net/http"
 	"slices"
@@ -86,6 +87,11 @@ func (s *Server) rule(t *Words) http.HandlerFunc {
 			}
 			data.Examples = append(data.Examples, exampleView{p.ayah, p.page, template.HTML(drawing)})
 		}
-		s.show(w, r, "rule.html", t, "/tajweed/"+data.Slug, view{Title: data.Name + " | " + t.Guide + " | " + t.Site, Description: t.GuideAbout, Data: data})
+		s.show(w, r, "rule.html", t, "/tajweed/"+data.Slug, view{
+			Title:       data.Name + ": " + t.RuleTitle + " | " + t.Site,
+			Description: fmt.Sprintf(t.RuleAbout, data.Name, data.Marks, data.Lines, len(data.Examples)),
+			Crumbs:      []link{{"/tajweed", t.Guide}, {"/tajweed/" + data.Slug, data.Name}},
+			Data:        data,
+		})
 	}
 }

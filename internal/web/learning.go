@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"html/template"
+	"maps"
 	"net/http"
 	"slices"
 
@@ -74,7 +75,11 @@ func (s *Server) findExamples() error {
 func (s *Server) learningRoutes(t *Words, pages map[string]info) {
 	for name, page := range pages {
 		s.mux.HandleFunc("GET "+t.Prefix+"/"+name, func(w http.ResponseWriter, r *http.Request) {
-			s.show(w, r, "info.html", t, "/"+name, view{Title: page.Title + " | " + t.Site, Description: page.Intro, Data: struct {
+			about := page.Intro
+			if name != "about" && len(page.Sections) > 0 { // the others start with a date, or with nothing
+				about = page.Sections[0].Text
+			}
+			s.show(w, r, "info.html", t, "/"+name, view{Title: page.Title + " | " + t.Site, Description: about, Data: struct {
 				info
 				Contact, Sources bool
 				Credits          []quran.Credit
@@ -184,7 +189,13 @@ func (s *Server) lesson(t *Words) http.HandlerFunc {
 			}
 			data.Groups = append(data.Groups, g)
 		}
-		s.show(w, r, "lesson.html", t, path, view{Title: data.Lesson + " | " + data.Level + " | " + t.Site, Description: data.Lesson + ". " + e.level.About[t.Lang] + ".", Data: data})
+		v := view{Title: data.Lesson + " | " + data.Level + " | " + t.Site, Description: data.Lesson + ". " + e.level.About[t.Lang] + ".", Data: data}
+		v.Crumbs = []link{{"/learning", t.Learn}, {path, data.Lesson}}
+		if len(data.Explain) > 0 {
+			v.About = map[string]any{"@type": "LearningResource", "name": data.Lesson, "educationalLevel": data.Level, "learningResourceType": "Lesson",
+				"license": "https://creativecommons.org/licenses/by-sa/4.0/", "isBasedOn": slices.Sorted(maps.Keys(seen))}
+		}
+		s.show(w, r, "lesson.html", t, path, v)
 	}
 }
 

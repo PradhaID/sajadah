@@ -950,6 +950,21 @@ class _ReaderState extends State<Reader> {
   }
 }
 
+/// What Copy and Share give for an ayah, laid out as on the website: the text and translation unchanged, the ayah's
+/// address, and the sources.
+String ayahToShare(Core core, Translation translation, String ayah) {
+  final [s, a] = ayah.split(':').map(int.parse).toList();
+  return [
+    '${core.ayahText(s, a)} ($ayah)',
+    '',
+    translation.ayat[core.indexOf(s, a)],
+    '',
+    'Sajadah $ayah: ${sitePage('/$ayah')}',
+    'Teks Al-Quran / Quran text: Tanzil Project, https://tanzil.net',
+    translation.credit,
+  ].join('\n');
+}
+
 /// An ayah's details: its place in its surah and the reader's note.
 class AyahSheet extends StatefulWidget {
   const AyahSheet({
@@ -972,8 +987,25 @@ class AyahSheet extends StatefulWidget {
 class _AyahSheetState extends State<AyahSheet> {
   late final note = TextEditingController(text: widget.notes.values[widget.ayah] ?? '');
 
+  bool copied = false;
+  Timer? reset;
+
+  /// The icon turns into a tick for a moment: a message at the bottom would be hidden behind this sheet.
+  Future<void> copy() async {
+    await Clipboard.setData(ClipboardData(text: ayahToShare(widget.core, widget.translation, widget.ayah)));
+    if (!mounted) return;
+    setState(() => copied = true);
+    reset?.cancel();
+    reset = Timer(const Duration(seconds: 2), () => setState(() => copied = false));
+  }
+
+  Future<void> send() async {
+    if (!await shareText(ayahToShare(widget.core, widget.translation, widget.ayah))) await copy();
+  }
+
   @override
   void dispose() {
+    reset?.cancel();
     widget.notes.set(widget.ayah, note.text);
     note.dispose();
     super.dispose();
@@ -1001,6 +1033,15 @@ class _AyahSheetState extends State<AyahSheet> {
             Row(
               children: [
                 Expanded(child: Text('${surah.latin} · ${widget.ayah}', style: text.titleLarge)),
+                Semantics(
+                  liveRegion: true,
+                  child: IconButton(
+                    tooltip: copied ? t.copied : t.copyAyah,
+                    icon: Icon(copied ? Icons.check : Icons.copy),
+                    onPressed: copy,
+                  ),
+                ),
+                IconButton(tooltip: t.shareAyah, icon: const Icon(Icons.share_outlined), onPressed: send),
                 IconButton(
                   tooltip: t.bookmark,
                   isSelected: widget.bookmarks.has(widget.ayah),

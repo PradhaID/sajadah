@@ -275,6 +275,7 @@ function reader(book) {
         if (!key) {
             history.replaceState(null, "", link.pathname);
             document.title = `${name} — ${ref} | ${data.site}`;
+            document.querySelector("#heading").textContent = `${name} ${ref}`;
         }
         const prefix = data.prefix ?? "";
         for (const other of document.querySelectorAll("a[hreflang]"))

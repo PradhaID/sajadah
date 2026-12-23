@@ -172,7 +172,7 @@ func New(release *quran.Release) (*Server, error) {
 	s.mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, r *http.Request) {
 		send(w, r, http.StatusOK, "text/plain; charset=utf-8", []byte("User-agent: *\nDisallow: /_page/\nSitemap: "+Origin+"/sitemap.xml\n"))
 	})
-	s.mux.HandleFunc("GET /sitemap.xml", s.sitemap)
+	s.searchRoutes()
 	s.mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { s.notFound(w, r) })
 	return s, nil
 }
@@ -278,6 +278,12 @@ type view struct {
 	Choice             choice
 	Title, Description string
 	Path, OtherPath    string
+	Canonical          string         // the main address of the same content, without the language, when it is not the path
+	Crumbs             []link         // the pages above this one and itself, for search engines
+	About              map[string]any // what the page holds, for search engines (schema.org)
+	Graph              any
+	Main, OtherMain    string // the canonical addresses in both languages
+	Default            string // the English one, for other languages
 	Status             int
 	NoIndex            bool
 	Query              string // part of the address after the path
@@ -324,6 +330,7 @@ func (s *Server) show(w http.ResponseWriter, r *http.Request, name string, t *Wo
 		v.OtherPath = "/"
 	}
 	v.Path, v.OtherPath = v.Path+v.Query, v.OtherPath+v.Query
+	v.describe(path)
 	for i, rule := range s.release.Core.Rules {
 		v.Rules = append(v.Rules, ruleView{i + 1, t.Rules[rule], slugOf(rule)})
 	}
@@ -338,6 +345,11 @@ func (s *Server) show(w http.ResponseWriter, r *http.Request, name string, t *Wo
 }
 
 func (s *Server) notFound(w http.ResponseWriter, r *http.Request) {
+	// A slash at the end is a common slip in links.
+	if p := strings.TrimSuffix(r.URL.Path, "/"); p != r.URL.Path && p != "" && ownPath.MatchString(p) {
+		http.Redirect(w, r, p, http.StatusMovedPermanently)
+		return
+	}
 	t := languages["en"]
 	if strings.HasPrefix(r.URL.Path, "/id/") {
 		t = languages["id"]
@@ -368,16 +380,17 @@ func (s *Server) home(t *Words) http.HandlerFunc {
 	}
 	for _, su := range core.Surahs {
 		v := surahView{Surah: su, Page: core.PageOf(su.Start)}
+		v.Latin = t.surah(su)
 		data.Surahs = append(data.Surahs, v)
 	}
 	for n, i := range core.Juz {
 		k := core.At(i)
-		data.Juz = append(data.Juz, juzView{n + 1, k, core.Surahs[k.Surah-1].Latin, core.PageOf(i)})
+		data.Juz = append(data.Juz, juzView{n + 1, k, t.surah(core.Surahs[k.Surah-1]), core.PageOf(i)})
 	}
 	data.Credits, data.Notice = core.Credits, core.Text.Notice
 	data.Translations = s.release.All
 	return func(w http.ResponseWriter, r *http.Request) {
-		s.show(w, r, "home.html", t, "", view{Title: t.Site + ": " + t.Tagline, Description: t.Tagline, Data: data})
+		s.show(w, r, "home.html", t, "", view{Title: t.Site + ": " + t.Tagline, Description: t.HomeAbout, Data: data})
 	}
 }
 
@@ -418,14 +431,14 @@ type pageView struct {
 
 func (s *Server) page(t *Words, weight, translation string, n int) (*pageView, error) {
 	core := s.release.Core
-	name := func(surah int) string { return strconv.Itoa(surah) + ". " + core.Surahs[surah-1].Latin }
+	name := func(surah int) string { return strconv.Itoa(surah) + ". " + t.surah(core.Surahs[surah-1]) }
 	drawing, err := s.drawPage(weight, n, name)
 	if err != nil {
 		return nil, err
 	}
 	from, to := core.PageAyat(n)
 	k := core.At(from)
-	p := &pageView{Words: t, Number: n, Juz: core.JuzOf(from), First: k, Name: core.Surahs[k.Surah-1].Latin, Drawing: template.HTML(drawing), Reviewed: core.Reviewed}
+	p := &pageView{Words: t, Number: n, Juz: core.JuzOf(from), First: k, Name: t.surah(core.Surahs[k.Surah-1]), Drawing: template.HTML(drawing), Reviewed: core.Reviewed}
 	p.Translations = s.shown(translation)
 	for i := from; i < to; i++ {
 		k := core.At(i)
@@ -458,6 +471,7 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 			Next, Previous string
 			Last           int
 			Counts         string // ayat in each surah, for the place of an ayah in its surah
+			Heading        string
 		}{pageView: p, Ayah: k, Last: quran.Pages, Counts: s.counts}
 		if p.Number < quran.Pages {
 			data.Next = t.Prefix + "/" + core.At(core.Pages[p.Number]).String()
@@ -466,12 +480,10 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 			data.Previous = t.Prefix + "/" + core.At(core.Pages[p.Number-2]).String()
 		}
 		su, ref := core.Surahs[k.Surah-1], r.PathValue("ref")
-		s.show(w, r, "reader.html", t, "/"+ref, view{
-			Title:       fmt.Sprintf("%s (%s) — %s | %s", su.Latin, meaningOf(t, su), ref, t.Site),
-			Description: fmt.Sprintf("%s %s %s, %s %d. %s.", t.Surah, su.Latin, k, strings.ToLower(t.Page), p.Number, t.Tagline),
-			Data:        data,
-			Image:       s.shareAddress(k),
-		})
+		v := s.readerView(t, su, k, i, p.Number)
+		data.Heading = v.heading // before data is copied into the view
+		v.Data, v.Image = data, s.shareAddress(k)
+		s.show(w, r, "reader.html", t, "/"+ref, v.view)
 	}
 }
 
@@ -541,28 +553,6 @@ func plain(name string) string {
 		}
 	}
 	return strings.TrimSuffix(string(b), "h")
-}
-
-func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
-	b := []byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
-	paths := []string{"", "/tajweed", "/waqf", "/calendar", "/learning", "/about", "/how-to", "/contact", "/terms", "/privacy"}
-	for _, rule := range s.release.Core.Rules {
-		paths = append(paths, "/tajweed/"+slugOf(rule))
-	}
-	for _, level := range s.release.Lessons {
-		for _, l := range level.Lessons {
-			paths = append(paths, "/learning/"+level.Slug+"/"+l.Slug)
-		}
-	}
-	for n := range s.release.Core.Surahs {
-		paths = append(paths, "/"+strconv.Itoa(n+1))
-	}
-	for _, p := range paths {
-		for _, prefix := range []string{"", "/id"} {
-			b = fmt.Appendf(b, `<url><loc>%s%s%s</loc><xhtml:link rel="alternate" hreflang="en" href="%s%s"/><xhtml:link rel="alternate" hreflang="id" href="%s/id%s"/></url>`+"\n", Origin, prefix, p, Origin, p, Origin, p)
-		}
-	}
-	send(w, r, http.StatusOK, "application/xml; charset=utf-8", append(b, "</urlset>\n"...))
 }
 
 func (s *Server) static(w http.ResponseWriter, r *http.Request) {

@@ -22,6 +22,17 @@ Future<void> openSite(BuildContext context, String path) async {
   }
 }
 
+/// Opens the phone's share menu with [text]. False when the phone has none.
+Future<bool> shareText(String text) async {
+  try {
+    return await _system.invokeMethod<bool>('share', {'text': text}) ?? false;
+  } on PlatformException {
+    return false;
+  } on MissingPluginException {
+    return false; // iOS, for now
+  }
+}
+
 /// What the app is, its version, and links to the privacy policy, terms and contact pages on the website.
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});

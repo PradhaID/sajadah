@@ -75,7 +75,7 @@ class MainActivity : FlutterActivity() {
             }
             result.success(mapOf("days" to days, "months" to months, "labels" to labels, "title" to heads.joinToString(" – ")))
         }
-        // Opens our own web pages (privacy, terms) in the phone's browser, and gives the app's version for About.
+        // Opens our own web pages (privacy, terms) in the phone's browser, shares an ayah's text, and gives the app's version for About.
         MethodChannel(engine.dartExecutor.binaryMessenger, "sajadah/system").setMethodCallHandler { call, result ->
             when (call.method) {
                 "open" -> {
@@ -83,6 +83,15 @@ class MainActivity : FlutterActivity() {
                     if (!url.startsWith("https://quran.pradha.id/")) return@setMethodCallHandler result.error("url", "not our site", null)
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        result.success(true)
+                    } catch (e: Exception) {
+                        result.success(false)
+                    }
+                }
+                "share" -> {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.argument<String>("text")!!)
+                    try {
+                        startActivity(Intent.createChooser(send, null))
                         result.success(true)
                     } catch (e: Exception) {
                         result.success(false)

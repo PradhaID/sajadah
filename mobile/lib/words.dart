@@ -45,6 +45,9 @@ class Words {
       ? 'Belum ada penanda. Ketuk ayat lalu ikon penanda.'
       : 'No bookmarks yet. Tap an ayah, then the bookmark icon.';
   String get noNotes => id ? 'Belum ada catatan. Ketuk ayat untuk menulis.' : 'No notes yet. Tap an ayah to write one.';
+  String get copyAyah => id ? 'Salin ayat' : 'Copy ayah';
+  String get copied => id ? 'Tersalin' : 'Copied';
+  String get shareAyah => id ? 'Bagikan ayat' : 'Share ayah';
   String get bookmark => id ? 'Tandai ayat' : 'Bookmark ayah';
   String juz(int n) => 'Juz $n';
   String ayat(int n) => '$n ${id ? 'ayat' : 'ayat'}';

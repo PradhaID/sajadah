@@ -299,7 +299,7 @@ func (s *Server) search(t *Words) http.HandlerFunc {
 			Next, Previous     string
 		}{Query: q, Total: len(hits), Number: page, All: last, Translation: s.release.Translations[shown]}
 		if page == 1 {
-			data.Surahs = s.surahsNamed(q)
+			data.Surahs = s.surahsNamed(t, q)
 		}
 		address := func(n int) string {
 			return t.Prefix + "/search?" + url.Values{"q": {q}, "p": {strconv.Itoa(n)}}.Encode()
@@ -312,7 +312,7 @@ func (s *Server) search(t *Words) http.HandlerFunc {
 		}
 		for _, h := range hits[(page-1)*each : min(len(hits), page*each)] {
 			k := core.At(h.ayah)
-			v := resultView{Ayah: k, Name: core.Surahs[k.Surah-1].Latin, Page: core.PageOf(h.ayah), Lang: shown}
+			v := resultView{Ayah: k, Name: t.surah(core.Surahs[k.Surah-1]), Page: core.PageOf(h.ayah), Lang: shown}
 			text := data.Translation.Ayat[h.ayah]
 			if lang == "ar" {
 				at := s.index.spots[h.ayah][h.words[0]]
@@ -343,12 +343,14 @@ func (s *Server) search(t *Words) http.HandlerFunc {
 }
 
 // surahsNamed returns surahs whose name is what was typed, or else holds it.
-func (s *Server) surahsNamed(q string) []surahView {
+func (s *Server) surahsNamed(t *Words, q string) []surahView {
 	var exact, part []surahView
 	want := plain(q)
 	arabic := arabicForms([]rune(strings.ReplaceAll(q, " ", "")))
 	for _, su := range s.release.Core.Surahs {
 		v, name := surahView{Surah: su, Page: s.release.Core.PageOf(su.Start)}, plain(su.Latin)
+		local := plain(namesID[su.Number-1]) // sometimes another name: Al-Insyirah, Al-Lahab
+		v.Latin = t.surah(su)
 		if arabic != nil {
 			for _, form := range arabicForms([]rune(strings.ReplaceAll(su.Arabic, " ", ""))) {
 				if slices.Contains(arabic, form) || slices.Contains(arabic, strings.TrimPrefix(form, "ال")) {
@@ -356,9 +358,9 @@ func (s *Server) surahsNamed(q string) []surahView {
 					break
 				}
 			}
-		} else if len(want) >= 2 && (name == want || strings.TrimPrefix(name, "al") == want) {
+		} else if len(want) >= 2 && (name == want || strings.TrimPrefix(name, "al") == want || local == want || strings.TrimPrefix(local, "al") == want) {
 			exact = append(exact, v)
-		} else if len(want) >= 3 && (strings.Contains(name, want) || strings.Contains(plain(su.English), want) || strings.Contains(plain(su.Indonesian), want)) {
+		} else if len(want) >= 3 && (strings.Contains(name, want) || strings.Contains(local, want) || strings.Contains(plain(su.English), want) || strings.Contains(plain(su.Indonesian), want)) {
 			part = append(part, v)
 		}
 	}

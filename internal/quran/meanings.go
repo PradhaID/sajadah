@@ -8,6 +8,7 @@ import (
 )
 
 type meaning struct {
+	name    string // as Indonesian readers write it, e.g. in search engines
 	meaning string
 	ayat    int
 }
@@ -49,10 +50,24 @@ func parseMeanings(data []byte) ([]meaning, error) {
 		if err != nil {
 			return nil, fmt.Errorf("surah meanings: surah %d ayat %q", len(out)+1, cells[4])
 		}
-		out = append(out, meaning{m, ayat})
+		name, ok := strings.CutPrefix(wikiLink.ReplaceAllString(cells[1], "$1"), "Surah ")
+		if !ok || name == "" || strings.ContainsAny(name, "[]{}<>|=") || strings.Contains(name, "''") {
+			return nil, fmt.Errorf("surah meanings: surah %d has markup left: %q", len(out)+1, name)
+		}
+		out = append(out, meaning{name, m, ayat})
 	}
 	if len(out) != 114 {
 		return nil, fmt.Errorf("surah meanings: %d rows, want 114", len(out))
 	}
 	return out, nil
+}
+
+// IndonesianNames reads the surah names as Indonesian Wikipedia writes them. The core pack does not hold them.
+func IndonesianNames(article []byte) ([]string, error) {
+	rows, err := parseMeanings(article)
+	var names []string
+	for _, r := range rows {
+		names = append(names, r.name)
+	}
+	return names, err
 }

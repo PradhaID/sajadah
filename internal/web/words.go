@@ -24,7 +24,10 @@ type Words struct {
 	Search, Results, NoResults, SearchHelp, Surahs                          string
 	NextLesson, PreviousLesson, Menu                                        string
 	Loading, Failed, Retry                                                  string
-	Rules                                                                   map[string]string
+	// For search engines and link previews. The surah names and numbers are filled in.
+	HomeAbout, SurahTitle, SurahAbout, AyahTitle, AyahHeading string
+	RuleTitle, RuleAbout                                      string
+	Rules                                                     map[string]string
 }
 
 var languages = map[string]*Words{
@@ -61,6 +64,10 @@ var languages = map[string]*Words{
 		TranslatedNote:  "Part of this English text is translated from the Indonesian article.",
 		ExamplesFrom:    "Examples from the Quran. Only the letters of this rule are coloured.",
 		About:           "About", HowTo: "How to Use", Contact: "Contact", Privacy: "Privacy", Terms: "Terms & Conditions", NextLesson: "Next lesson", PreviousLesson: "Previous lesson", Menu: "More pages",
+		HomeAbout:  "Read all 114 surahs of the Quran online, page by page as in the printed Madinah mushaf, with tajweed colours, English and Indonesian translations and lessons. Free, without ads.",
+		SurahTitle: "Surah %s (%s): translation and tajweed", SurahAbout: "Read Surah %s (%s): %d ayat, from page %d of the Madinah mushaf, with tajweed colours and an English translation.",
+		AyahTitle: "Surah %s %s: translation and tajweed", AyahHeading: "Surah %s %s", RuleTitle: "tajweed examples from the Quran",
+		RuleAbout: "%s in the Quran: %d places marked in %d printed lines, its tajweed colour, and %d examples to look at.",
 		Rules: map[string]string{
 			"ghunnah": "Ghunnah", "hamzat_wasl": "Hamzat wasl", "idghaam_ghunnah": "Idgham with ghunnah", "idghaam_mutajanisayn": "Idgham mutajanisayn",
 			"idghaam_mutaqaribayn": "Idgham mutaqaribayn", "idghaam_no_ghunnah": "Idgham without ghunnah", "idghaam_shafawi": "Idgham shafawi",
@@ -102,6 +109,10 @@ var languages = map[string]*Words{
 		TranslatedNote:  "Sebagian teks bahasa Indonesia ini diterjemahkan dari artikel bahasa Inggris.",
 		ExamplesFrom:    "Contoh dari Al-Quran. Hanya huruf yang terkena hukum ini yang diberi warna.",
 		About:           "Tentang", HowTo: "Cara Menggunakan", Contact: "Kontak", Privacy: "Privasi", Terms: "Syarat & Ketentuan", NextLesson: "Pelajaran berikutnya", PreviousLesson: "Pelajaran sebelumnya", Menu: "Halaman lain",
+		HomeAbout:  "Baca 114 surah Al-Quran online, halaman demi halaman seperti mushaf Madinah cetak, dengan warna tajwid, terjemahan bahasa Indonesia dan Inggris, serta pelajaran. Gratis, tanpa iklan.",
+		SurahTitle: "Surah %s (%s): terjemahan dan tajwid", SurahAbout: "Baca Surah %s (%s): %d ayat, mulai halaman %d mushaf Madinah, dengan warna tajwid dan terjemahan bahasa Indonesia.",
+		AyahTitle: "Surah %s ayat %s: terjemahan dan tajwid", AyahHeading: "Surah %s ayat %s", RuleTitle: "contoh tajwid dari Al-Quran",
+		RuleAbout: "%s dalam Al-Quran: %d tempat ditandai pada %d baris cetak, warna tajwidnya, dan %d contoh untuk dilihat.",
 		Rules: map[string]string{
 			"ghunnah": "Ghunnah", "hamzat_wasl": "Hamzah washal", "idghaam_ghunnah": "Idgham bighunnah", "idghaam_mutajanisayn": "Idgham mutajanisain",
 			"idghaam_mutaqaribayn": "Idgham mutaqaribain", "idghaam_no_ghunnah": "Idgham bilaghunnah", "idghaam_shafawi": "Idgham syafawi (mimi)",
