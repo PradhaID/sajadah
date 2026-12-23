@@ -99,7 +99,7 @@ func TestDiscovery(t *testing.T) {
 		}
 		if m := graph.FindStringSubmatch(body); m != nil && !json.Valid([]byte(m[1])) {
 			t.Errorf("%s: bad structured data: %s", p, m[1])
-		} else if m == nil && regexp.MustCompile(`\d|learning/|tajweed/`).MatchString(p) {
+		} else if m == nil && regexp.MustCompile(`\d|learning/|tajweed|waqf`).MatchString(p) {
 			t.Errorf("%s: no structured data", p)
 		}
 	}
@@ -127,8 +127,30 @@ func TestDiscovery(t *testing.T) {
 			t.Errorf("%s finds %v", q, found)
 		}
 	}
+	// The waqf and tajweed pages: in the sitemap, their terms as data, and the same as plain text.
+	for path, want := range map[string][]string{
+		"/waqf":       {"Waqf Lazim", "Must stop"},
+		"/id/waqf":    {"Waqaf Lazim", "Harus berhenti"},
+		"/tajweed":    {"Qalqalah", "/tajweed/qalqalah"},
+		"/id/tajweed": {"Qalqalah", "/id/tajweed/qalqalah"},
+	} {
+		body, md := get(s, path).Body.String(), get(s, path+".md")
+		data := graph.FindStringSubmatch(body)
+		if !slices.Contains(paths, path) || data == nil || !strings.Contains(data[1], "DefinedTermSet") || !strings.Contains(body, `href="`+Origin+path+`.md"`) {
+			t.Errorf("%s: not in the sitemap, or without its data or plain text", path)
+			continue
+		}
+		if md.Code != http.StatusOK || strings.Contains(md.Body.String(), "%!") || md.Header().Get("Link") != "<"+Origin+path+`>; rel="canonical"` {
+			t.Errorf("%s.md: %d %v", path, md.Code, md.Header())
+		}
+		for _, x := range want {
+			if !strings.Contains(data[1], x) || !strings.Contains(md.Body.String(), x) {
+				t.Errorf("%s lacks %q in its data or plain text", path, x)
+			}
+		}
+	}
 	guide := get(s, "/llms.txt").Body.String()
-	for _, want := range []string{"Tanzil", "not been checked", "/learning/iqra-1/", strconv.Itoa(36)} {
+	for _, want := range []string{"Tanzil", "not been checked", "/learning/iqra-1/", "/waqf.md", "/tajweed.md", "Waqf Lazim", strconv.Itoa(36)} {
 		if !strings.Contains(guide, want) {
 			t.Errorf("llms.txt lacks %q", want)
 		}

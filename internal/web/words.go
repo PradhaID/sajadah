@@ -16,7 +16,7 @@ type Words struct {
 	LessonUnchecked, AdaptedFrom, AdaptedNote, TranslatedNote               string
 	DrillAbout, NewLetters, ReadAloud, JoinLetters                          string
 	ExamplesFrom, About, HowTo, Contact, Terms, Privacy                     string
-	Guide, GuideAbout, GuideNote, Marked, InLines, SameColour               string
+	GuideTitle, Guide, GuideAbout, GuideNote, Marked, InLines, SameColour   string
 	ColourLight, ColourDark, InLessons, AllRules                            string
 	SignsTitle, SignsQuick, Signs, SignsAbout, SignsNote, Times             string
 	Calendar, CalendarAbout, HijriNote, NeedsScript, DateNote               string
@@ -44,8 +44,8 @@ var languages = map[string]*Words{
 		NotReviewed: "The tajweed colours have not been checked by a scholar yet.", Footnotes: "Footnotes", Note: "Your note", Panel: "Side panel", KeepLearning: "Continue learning", Copy: "Copy", AyahOf: "Ayah %d of %d", NoNotes: "No notes yet. Tap a word in the reader and write in Your note.", NotesAbout: "Every note you wrote, by ayah. They stay in this browser only.", AllNotes: "Notes page", Copied: "Copied", CopyFailed: "Copy failed", Share: "Share", LinkCopied: "Link copied", NextAyah: "Add next ayah", Picked: "ayahs chosen", PickHint: "Shift-click another word to choose several ayahs.", TapWord: "Tap a word on the page to see its tajweed and the translation of its ayah.", NoRule: "No tajweed rule marked in this word.", WordTajweed: "Tajweed in this word",
 		Sources: "Sources and licences", NotFound: "Page not found", NotFoundText: "This surah or ayah does not exist.", Home: "Home", Skip: "Skip to the page",
 		TextFrom: "Quran text", Version: "version", From: "from", Loading: "Loading…", Failed: "This page could not be loaded.", Retry: "Try again",
-		Guide: "Tajweed Guide", GuideAbout: "Every tajweed rule that is coloured in this mushaf, with its colour and examples.",
-		GuideNote: "This guide shows where each rule is marked. What each rule means is taught in the lessons, which a teacher checks first.",
+		GuideTitle: "Tajweed rules with colours and examples from the Quran", Guide: "Tajweed Guide", GuideAbout: "The tajweed rules coloured in this mushaf, such as ghunnah, ikhfa, iqlab, idgham, qalqalah and madd: the colour of each, how often it is marked, and examples from the Quran.",
+		GuideNote: "This guide shows where each rule is marked. What the rules mean is explained in the lessons, which no ustadz has checked yet.",
 		Marked:    "places marked", InLines: "printed lines", SameColour: "Same colour", ColourLight: "light background", ColourDark: "dark background", InLessons: "Lessons", AllRules: "All rules",
 		SignsTitle: "Waqf signs and their meanings: when to stop and when to continue", SignsQuick: "At a glance", Signs: "Waqf Signs", SignsAbout: "What each waqf sign in the Quran means, from must stop to do not stop, with its colour, how often it appears and examples.", Times: "times",
 		SignsNote:   "No ustadz has checked these explanations yet. The colours are for learning here; the mushaf pages do not use them.",
@@ -91,8 +91,8 @@ var languages = map[string]*Words{
 		NotReviewed: "Warna tajwid belum diperiksa oleh ustadz.", Footnotes: "Catatan kaki", Note: "Catatan Anda", Panel: "Panel samping", KeepLearning: "Lanjutkan belajar", Copy: "Salin", AyahOf: "Ayat %d dari %d", NoNotes: "Belum ada catatan. Ketuk kata di halaman baca, lalu tulis di Catatan Anda.", NotesAbout: "Semua catatan Anda, menurut ayat. Catatan hanya tersimpan di peramban ini.", AllNotes: "Halaman catatan", Copied: "Tersalin", CopyFailed: "Gagal menyalin", Share: "Bagikan", LinkCopied: "Tautan tersalin", NextAyah: "Tambah ayat berikutnya", Picked: "ayat dipilih", PickHint: "Shift-klik kata lain untuk memilih beberapa ayat.", TapWord: "Ketuk kata di halaman untuk melihat tajwid dan terjemahan ayatnya.", NoRule: "Tidak ada hukum tajwid yang ditandai pada kata ini.", WordTajweed: "Tajwid pada kata ini",
 		Sources: "Sumber dan lisensi", NotFound: "Halaman tidak ditemukan", NotFoundText: "Surah atau ayat ini tidak ada.", Home: "Beranda", Skip: "Langsung ke halaman",
 		TextFrom: "Teks Al-Quran", Version: "versi", From: "dari", Loading: "Memuat…", Failed: "Halaman ini gagal dimuat.", Retry: "Coba lagi",
-		Guide: "Panduan Tajwid", GuideAbout: "Semua hukum tajwid yang diberi warna di mushaf ini, dengan warna dan contohnya.",
-		GuideNote: "Panduan ini menunjukkan di mana setiap hukum ditandai. Arti setiap hukum diajarkan dalam pelajaran, yang diperiksa guru terlebih dahulu.",
+		GuideTitle: "Hukum tajwid dengan warna dan contoh dalam Al-Quran", Guide: "Panduan Tajwid", GuideAbout: "Hukum tajwid yang diberi warna di mushaf ini, seperti ghunnah, ikhfa, iqlab, idgham, qalqalah, dan mad: warnanya, berapa kali ditandai, dan contohnya dari Al-Quran.",
+		GuideNote: "Panduan ini menunjukkan di mana setiap hukum ditandai. Arti hukum-hukum itu dijelaskan dalam pelajaran, yang belum diperiksa oleh ustadz.",
 		Marked:    "tempat ditandai", InLines: "baris cetak", SameColour: "Warna yang sama", ColourLight: "latar terang", ColourDark: "latar gelap", InLessons: "Pelajaran", AllRules: "Semua hukum",
 		SignsTitle: "Tanda waqaf dan artinya: kapan berhenti dan kapan lanjut", SignsQuick: "Ringkasan", Signs: "Tanda Waqaf", SignsAbout: "Arti setiap tanda waqaf dalam Al-Quran, dari wajib berhenti sampai dilarang berhenti, dengan warna, jumlah kemunculan, dan contohnya.", Times: "kali",
 		SignsNote:   "Penjelasan ini belum diperiksa oleh ustadz. Warnanya untuk belajar di halaman ini; halaman mushaf tidak memakainya.",

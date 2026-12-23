@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/PradhaID/sajadah/internal/quran"
@@ -143,6 +144,18 @@ func (s *Server) signViews(t *Words, weight string, all map[rune][]place, stopsO
 
 func (s *Server) waqf(t *Words) http.HandlerFunc {
 	all := s.signPlaces()
+	var terms []any
+	for _, x := range slices.Concat(waqfText.Signs, waqfText.More, waqfText.Kinds) {
+		v := t.waqf(x)
+		term := map[string]any{"@type": "DefinedTerm", "name": v.Title, "description": v.Text}
+		if v.Mark != "" {
+			term["termCode"], term["description"] = v.Mark, v.Label+". "+v.Text
+		}
+		if x.Code != 0 {
+			term["url"] = fmt.Sprintf("%s%s/waqf#%U", Origin, t.Prefix, x.Code)
+		}
+		terms = append(terms, term)
+	}
 	return func(w http.ResponseWriter, r *http.Request) {
 		data, err := s.signViews(t, choices(r, t.Lang).Weight, all, false)
 		if err != nil {
@@ -160,6 +173,38 @@ func (s *Server) waqf(t *Words) http.HandlerFunc {
 		for _, x := range waqfText.Kinds {
 			page.Kinds = append(page.Kinds, t.waqf(x))
 		}
-		s.show(w, r, "waqf.html", t, "/waqf", view{Title: t.SignsTitle + " | " + t.Site, Description: t.SignsAbout, Data: page})
+		s.show(w, r, "waqf.html", t, "/waqf", view{
+			Title:       t.SignsTitle + " | " + t.Site,
+			Description: t.SignsAbout,
+			Plain:       t.Prefix + "/waqf.md",
+			Crumbs:      []link{{"/waqf", t.Signs}},
+			Subject:     map[string]any{"@type": "DefinedTermSet", "name": t.Signs, "description": waqfText.Intro[t.Lang], "hasDefinedTerm": terms},
+			Data:        page,
+		})
 	}
+}
+
+// waqfPlain is the page as plain text, for AI assistants.
+func (s *Server) waqfPlain(t *Words) http.HandlerFunc {
+	b := fmt.Appendf(nil, "# %s\n\n%s\n\n%s\n\n## %s\n\n", t.SignsTitle, waqfText.Intro[t.Lang], t.SignsNote, t.Signs)
+	all := s.signPlaces()
+	for _, x := range waqfText.Signs {
+		v := t.waqf(x)
+		b = fmt.Appendf(b, "- %s **%s** (%U, %d %s): **%s.** %s", v.Mark, v.Title, x.Code, len(all[x.Code]), t.Times, v.Label, v.Text)
+		if v.Note != "" {
+			b = append(b, " "+v.Note...)
+		}
+		b = append(b, '\n')
+	}
+	b = fmt.Appendf(b, "\n## %s\n\n%s\n\n", waqfText.MoreTitle[t.Lang], waqfText.MoreAbout[t.Lang])
+	for _, x := range waqfText.More {
+		v := t.waqf(x)
+		b = fmt.Appendf(b, "- %s **%s**: **%s.** %s\n", v.Mark, v.Title, v.Label, v.Text)
+	}
+	b = fmt.Appendf(b, "\n## %s\n\n", waqfText.KindsTitle[t.Lang])
+	for _, x := range waqfText.Kinds {
+		v := t.waqf(x)
+		b = fmt.Appendf(b, "- **%s**: %s\n", v.Title, v.Text)
+	}
+	return plainPage(t.Prefix+"/waqf", b)
 }

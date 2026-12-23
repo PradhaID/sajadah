@@ -130,6 +130,8 @@ func New(release *quran.Release) (*Server, error) {
 		s.mux.HandleFunc("GET "+w.Prefix+"/search", s.search(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/tajweed", s.guide(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/waqf", s.waqf(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/tajweed.md", s.guidePlain(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/waqf.md", s.waqfPlain(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/notes", func(rw http.ResponseWriter, r *http.Request) {
 			s.show(rw, r, "notes.html", w, "/notes", view{Title: w.Notes + " | " + w.Site, Description: w.NotesAbout, NoIndex: true})
 		})

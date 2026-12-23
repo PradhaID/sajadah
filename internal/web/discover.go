@@ -215,6 +215,16 @@ func (s *Server) plain(w http.ResponseWriter, r *http.Request, t *Words, k quran
 	send(w, r, http.StatusOK, "text/markdown; charset=utf-8", b)
 }
 
+// plainPage sends a page's plain text, which names the page it belongs to.
+func plainPage(path string, b []byte) http.HandlerFunc {
+	b = fmt.Appendf(b, "\n---\n\n%s%s\n", Origin, path)
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Link", "<"+Origin+path+`>; rel="canonical"`)
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		send(w, r, http.StatusOK, "text/markdown; charset=utf-8", b)
+	}
+}
+
 // llms is a short guide to the site for AI assistants (llmstxt.org): where things are, their sources, and what is not reviewed.
 func (s *Server) llms() []byte {
 	t := languages["en"]
@@ -247,9 +257,14 @@ Published by PT Pradha Karya Nusantara. English pages are at %s, Indonesian page
 	for _, tr := range s.release.All {
 		b = fmt.Appendf(b, "- %s, version %s: %s\n", tr.Name, tr.Version, tr.URL)
 	}
-	b = fmt.Appendf(b, "- [All sources and licences](%s/about#sources)\n\n## Tajweed rules\n\n", Origin)
+	b = fmt.Appendf(b, "- [All sources and licences](%s/about#sources)\n\n## Tajweed rules\n\n[%s](%s/tajweed), as plain text: %s/tajweed.md\n\n", Origin, t.Guide, Origin, Origin)
 	for _, rule := range s.release.Core.Rules {
 		b = fmt.Appendf(b, "- [%s](%s/tajweed/%s)\n", t.Rules[rule], Origin, slugOf(rule))
+	}
+	b = fmt.Appendf(b, "\n## Waqf signs: when to stop and when to continue\n\n[%s](%s/waqf), as plain text: %s/waqf.md. No ustadz has checked these explanations yet.\n\n", t.Signs, Origin, Origin)
+	for _, x := range waqfText.Signs {
+		v := t.waqf(x)
+		b = fmt.Appendf(b, "- %s [%s](%s/waqf#%U): %s\n", v.Mark, v.Title, Origin, x.Code, v.Label)
 	}
 	b = append(b, "\n## Lessons with an explanation or reading practice\n\n"...)
 	for _, level := range s.release.Lessons {
@@ -263,5 +278,5 @@ Published by PT Pradha Karya Nusantara. English pages are at %s, Indonesian page
 	for _, c := range prayer.Cities {
 		b = fmt.Appendf(b, "- [%s](%s/prayer-times/%s): %s\n", c.Name, Origin, c.Slug, prayer.Islands[c.Island]["en"])
 	}
-	return fmt.Appendf(b, "\n## Other\n\n- [%s](%s/waqf)\n- [%s](%s/how-to)\n- [%s](%s/privacy)\n", t.Signs, Origin, t.HowTo, Origin, t.Privacy, Origin)
+	return fmt.Appendf(b, "\n## Other\n\n- [%s](%s/how-to)\n- [%s](%s/privacy)\n", t.HowTo, Origin, t.Privacy, Origin)
 }
