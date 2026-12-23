@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"image/png"
 	"net/http"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -61,6 +62,9 @@ func TestShareImages(t *testing.T) {
 		w := get(s, base+name+".png")
 		if w.Code != http.StatusOK || w.Header().Get("Content-Type") != "image/png" || !strings.Contains(w.Header().Get("Cache-Control"), "immutable") {
 			t.Fatalf("%s: %d %v", name, w.Code, w.Header())
+		}
+		if w.Header().Get("Content-Length") != strconv.Itoa(w.Body.Len()) || w.Header().Get("Accept-Ranges") != "bytes" {
+			t.Errorf("%s: %v", name, w.Header())
 		}
 		img, err := png.Decode(bytes.NewReader(w.Body.Bytes()))
 		if err != nil || img.Bounds().Dx() != 1200 || img.Bounds().Dy() != 630 || w.Body.Len() > 300<<10 {

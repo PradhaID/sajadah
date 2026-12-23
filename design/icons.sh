@@ -21,3 +21,9 @@ mask() { magick -background '#075640' "msvg:icon-square.svg" -resize "$(($1 * 86
 mask 180 "$web/apple-touch-icon.png"; mask 192 "$web/icon-192.png"; mask 512 "$web/icon-512.png"
 magick -background none "msvg:logo.svg" -trim +repage -resize 220x -strip -depth 8 "$web/share-logo.png"
 magick -background none "msvg:icon.svg" -define icon:auto-resize=48,32,16 "$web/favicon.ico"
+
+# The grounds of the share images. Run design/web.py first, which draws the scenery.
+for f in ayah site; do
+  magick \( -size 1200x230 gradient:'#04291f-#064333' \) \( -size 1200x400 gradient:'#064333-#12805f' \) -append \
+    \( -size 1200x630 -background none "msvg:share-$f.svg" \) -composite -alpha off -strip -depth 8 "$web/share-$f.png"
+done

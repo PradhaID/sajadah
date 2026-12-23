@@ -14,6 +14,8 @@ The site had a sitemap, canonical and language links, but Quran pages had no hea
 - **Sitemaps:** the main pages and the 6,122 ayah addresses in each language are separate files, so a search console counts them apart. There is no `lastmod`, because we do not record a true date for each page.
 - **Structured data** (schema.org, JSON-LD): site and publisher, breadcrumbs, surahs, and lessons with an explanation. It claims only what the page shows, and no reviews or ratings.
 - **`llms.txt`** lists the addresses, sources and lessons, and says that the tajweed is not checked. Google says it does not use this file; it costs nothing and other assistants may read it.
+- **Plain text** (added with decision 0015): `/{surah}.md` and `/{surah}:{ayah}.md`, also under `/id`, hold the text, translation, footnotes and sources without the page drawings. Each names the normal page as canonical, and the page names it as its alternate.
+- **`robots.txt`** says `Content-Signal: search=yes, ai-input=yes`: search and answers may use the pages. Nothing is said about training models, which is the owner's choice.
 
 ## Consequences
 

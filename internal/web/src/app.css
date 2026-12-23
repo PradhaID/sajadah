@@ -232,6 +232,7 @@
   .menu a { @apply inline-flex min-h-11 items-center underline; }
   .prose-page :is(p, li) { @apply max-w-prose; } /* the page is as wide as the header; long lines stay readable */
   .prose-page :is(p, li) a { @apply underline; }
+  .prose-page .cards a { @apply no-underline; }
   .prose-page .legend { @apply flex items-center gap-2; }
   .dot { background: var(--rule); @apply size-4 flex-none rounded-full; }
   .results li { @apply border-t border-line py-3; }
@@ -250,6 +251,21 @@
   .month button.noted::after { content: ""; @apply absolute bottom-1 size-1.5 rounded-full bg-brand; }
   #marks li { @apply border-t border-line py-2; }
   #marks button { @apply cursor-pointer text-start underline; }
+  main[data-prayer] { grid-template-columns: minmax(0, 1fr); } /* the wide table scrolls by itself */
+  #prayer-title, #prayer-message { scroll-margin-top: 6rem; }
+  .prayer-next { @apply my-3 flex max-w-none! flex-wrap items-baseline gap-x-3 rounded-2xl bg-brand-deep px-5 py-4 text-white; box-shadow: var(--shadow-page); }
+  .prayer-next[hidden] { display: none; }
+  .prayer-next b { @apply text-2xl font-semibold tabular-nums; }
+  .prayer-next small { @apply text-sm text-white/85 tabular-nums; }
+  .prayer-today { @apply my-3 overflow-hidden rounded-2xl border border-line bg-paper; }
+  .prayer-today li { @apply flex max-w-none justify-between border-line px-5 py-3 not-first:border-t; }
+  .prayer-today b { @apply font-semibold tabular-nums; }
+  .prayer-today li[data-next] { @apply bg-tint font-semibold; box-shadow: inset 3px 0 0 var(--color-brand); }
+  .prayer-month { @apply w-full border-collapse text-sm tabular-nums; }
+  .prayer-month :is(th, td) { @apply border-b border-line px-2 py-2 text-center whitespace-nowrap; }
+  .prayer-month th { @apply font-medium; }
+  .prayer-month thead th { @apply text-soft; }
+  .prayer-month th:first-child { @apply sticky left-0 bg-desk text-start; }
   .example { @apply border-t border-line py-2; }
   .example .mushaf { @apply cursor-auto; }
   .example .mushaf use[class] { fill: var(--rule); } /* the colour is the lesson, even when colours are off */

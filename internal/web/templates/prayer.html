@@ -1,0 +1,33 @@
+{{template "top" .}}{{$t := .}}{{$c := .Data.City}}
+<main id="main" class="home prose-page" data-prayer data-lang="{{.Lang}}" data-names="{{.Data.Names}}" data-day="{{.DayWord}}" data-hours="{{.InHours}}" data-minutes="{{.InMinutes}}"{{with $c}} data-slug="{{.Slug}}" data-lat="{{.Lat}}" data-lng="{{.Lng}}" data-offset="{{.Offset}}" data-date="{{$t.Data.Date}}"{{else}} data-finding="{{.Finding}}" data-denied="{{.Denied}}" data-failed="{{.NotFound2}}"{{end}}>
+{{with $c}}<p><a href="{{$t.Prefix}}/prayer-times">‹ {{$t.OtherCities}}</a></p>
+<h1>{{printf $t.PrayerCityHead .Name}}</h1>
+<p>{{printf $t.PrayerNear $t.Data.Known}}</p>
+{{else}}<h1>{{.PrayerTimes}}</h1>
+<p>{{.PrayerAbout}}</p>
+<section data-script class="grid gap-3"><p>{{.LocationWhy}}</p>
+<p class="flex flex-wrap gap-2"><button type="button" class="button primary" id="prayer-locate"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4-4.500 6.500-7.700 6.500-11a6.500 6.500 0 0 0-13 0c0 3.300 2.500 6.500 6.500 11z"/><circle cx="12" cy="10" r="2.500"/></svg>{{.UseLocation}}</button><a class="button no-underline!" href="#cities">{{.ChooseCity}}</a><a class="button no-underline!" id="prayer-last" hidden>{{.LastCity}}</a></p>
+<p id="prayer-message" role="status" class="font-medium empty:hidden"></p></section>
+{{end}}<section id="prayer" aria-labelledby="prayer-title"{{if not $c}} hidden{{end}}>
+<h2 id="prayer-title" tabindex="-1">{{if $c}}{{.Data.Long}} ({{$c.Zone}}){{else}}<span id="prayer-date"></span> <small class="block font-normal text-soft">{{.YourPlace}}: <span id="prayer-place"></span></small>{{end}}</h2>
+<p id="prayer-next" class="prayer-next" hidden><span>{{.NextPrayer}}</span><b></b><small></small></p>
+<ul id="prayer-today" class="prayer-today">{{range $i, $p := .Data.Today}}<li data-time="{{$i}}"><span>{{$p.Label}}</span><b>{{index $p.Times 0}}</b></li>{{end}}</ul>
+<p class="notice"{{if not $c}} id="prayer-kemenag"{{end}}>{{.KemenagNote}}</p>
+{{if not $c}}<p class="notice" id="prayer-calculated">{{.CalculatedNote}}</p>
+<p class="notice" id="prayer-estimated" hidden>{{.EstimatedNote}}</p>
+<p class="notice" id="prayer-missing" hidden>{{.MissingNote}}</p>
+{{end}}<h2 id="prayer-days" class="mt-6">{{.Next30}}</h2>
+<div class="overflow-x-auto" role="region" tabindex="0" aria-labelledby="prayer-days"><table id="prayer-month" class="prayer-month"><thead>{{if $c}}<tr><th scope="col">{{.DayWord}}</th>{{range .Prayers}}<th scope="col">{{.}}</th>{{end}}</tr>{{end}}</thead>
+<tbody>{{range .Data.Days}}<tr><th scope="row">{{.Label}}</th>{{range .Times}}<td>{{.}}</td>{{end}}</tr>
+{{end}}</tbody></table></div></section>
+{{if not $c}}<section id="prayer-options" class="grid gap-3 sm:grid-cols-2" hidden><label>{{.MethodWord}}<select id="prayer-method" class="field mt-1">{{range .Data.Methods}}<option value="{{index . 0}}">{{index . 1}}</option>{{end}}</select></label>
+<label>{{.AsrWord}}<select id="prayer-asr" class="field mt-1"><option value="1">{{.AsrStandard}}</option><option value="2">Hanafi</option></select></label>
+<p><button type="button" class="button" id="prayer-forget">{{.ForgetPlace}}</button></p></section>
+<section id="cities" aria-labelledby="cities-title" class="scroll-mt-24"><h2 id="cities-title">{{.ChooseCity}}</h2>
+{{range .Data.Islands}}<h3 class="mt-4 mb-2 font-semibold">{{.Name}}</h3>
+<ul class="cards">{{range .Cities}}<li><a href="{{$t.Prefix}}/prayer-times/{{.Slug}}" data-city="{{.Slug}}"><span class="min-w-0 flex-1"><b>{{.Name}}</b><small class="tabular-nums">{{.Next}} {{.Zone}}</small></span></a></li>
+{{end}}</ul>
+{{end}}</section>
+{{end}}<section aria-labelledby="how"><h2 id="how">{{.HowCounted}}</h2><p>{{.HowCountedText}}</p></section>
+</main>
+{{template "bottom" .}}

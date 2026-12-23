@@ -23,5 +23,6 @@ The owner supplied a mockup, a palette, a logo and an app icon. The name stays S
 ## Consequences
 
 - The website has the same colours (`internal/web/src/app.css` `@theme`), logo, icons and header art. A colour is changed in both places. `design/icons.sh` makes the website's icons too, and `design/web.py` draws its pattern and scene with the shapes of `scene.dart`.
+- Share images (decision 0007) have the same green ground and scenery, with the ayah on plain paper, where the tajweed colours were checked.
 - On the website the scene is on the home page only; the reader's bar has the gradation without the pattern, so nothing competes with the page. The layout (left sidebar, no bottom bar) and the site's name stay as they were.
 - The dark theme is not in the mockup; it keeps its earlier colours with the new layout.

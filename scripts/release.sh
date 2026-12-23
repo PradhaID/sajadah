@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 test -f build/content/manifest.json || { echo "build/content is missing: run go run ./cmd/build-content" >&2; exit 1; }
 gofmt -l internal cmd | grep . && { echo "run gofmt first" >&2; exit 1; }
 npm run build >/dev/null
+npm test >/dev/null
 go vet ./...
 go test ./...
 rm -rf release

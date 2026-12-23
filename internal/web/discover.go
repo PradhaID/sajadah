@@ -9,6 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/PradhaID/sajadah/internal/prayer"
 	"github.com/PradhaID/sajadah/internal/quran"
 )
 
@@ -53,6 +54,7 @@ func (s *Server) readerView(t *Words, su quran.Surah, k quran.Key, i, page int) 
 		Crumbs:      []link{{path, "Surah " + name}},
 		About:       about,
 	}, "Surah " + name + " (" + meaningOf(t, su) + ")"}
+	h.Plain = t.Prefix + path + ".md"
 	if k.Ayah == 1 {
 		return h
 	}
@@ -61,6 +63,7 @@ func (s *Server) readerView(t *Words, su quran.Surah, k quran.Key, i, page int) 
 		ref = strconv.Itoa(k.Ayah)
 	}
 	h.Canonical, h.heading = "/"+k.String(), fmt.Sprintf(t.AyahHeading, name, ref)
+	h.Plain = t.Prefix + h.Canonical + ".md"
 	h.Title = fmt.Sprintf(t.AyahTitle, name, ref) + " | " + t.Site
 	h.Description = fmt.Sprintf("%s, %s %d. %s.", h.heading, strings.ToLower(t.Page), page, t.Tagline)
 	// The translation says most about an ayah. It is quoted whole with its source, or not at all.
@@ -131,7 +134,10 @@ func (s *Server) searchRoutes() {
 		}
 		return append(b, "</urlset>\n"...)
 	}
-	pages := []string{"", "/tajweed", "/waqf", "/calendar", "/learning", "/about", "/how-to", "/contact", "/terms", "/privacy"}
+	pages := []string{"", "/tajweed", "/waqf", "/prayer-times", "/calendar", "/learning", "/about", "/how-to", "/contact", "/terms", "/privacy"}
+	for _, c := range prayer.Cities {
+		pages = append(pages, "/prayer-times/"+c.Slug)
+	}
 	for _, rule := range s.release.Core.Rules {
 		pages = append(pages, "/tajweed/"+slugOf(rule))
 	}
@@ -166,6 +172,49 @@ func (s *Server) searchRoutes() {
 	serve("/llms.txt", "text/plain", s.llms())
 }
 
+// plain sends a surah or one ayah as Markdown: the text, the translation with its footnotes, and their sources, without the
+// drawings of the page. Texts are copied as they are.
+func (s *Server) plain(w http.ResponseWriter, r *http.Request, t *Words, k quran.Key, i int, one bool) {
+	core := s.release.Core
+	su, path := core.Surahs[k.Surah-1], "/"+strconv.Itoa(k.Surah)
+	from, to, translations := su.Start, su.Start+su.Ayat, []*quran.Translation{s.release.Translations[t.Lang]}
+	title := "Surah " + t.surah(su) + " (" + meaningOf(t, su) + ")"
+	if one {
+		from, to, path, title = i, i+1, "/"+k.String(), "Surah "+t.surah(su)+" "+k.String()
+		translations = nil
+		for _, tr := range s.release.All {
+			if tr.Language == t.Lang {
+				translations = append(translations, tr)
+			}
+		}
+	}
+	page := Origin + t.Prefix + path
+	b := fmt.Appendf(nil, "# %s\n\n%s\n", title, page)
+	for i := from; i < to; i++ {
+		k := core.At(i)
+		if !one {
+			b = fmt.Appendf(b, "\n## %s\n", k)
+		}
+		b = fmt.Appendf(b, "\n%s\n", core.AyahText(k.Surah, k.Ayah))
+		for _, tr := range translations {
+			if len(translations) > 1 {
+				b = fmt.Appendf(b, "\n%s:", tr.Name)
+			}
+			b = fmt.Appendf(b, "\n%s\n", tr.Ayat[i])
+			if tr.Notes[i] != "" {
+				b = fmt.Appendf(b, "\n%s: %s\n", t.Footnotes, tr.Notes[i])
+			}
+		}
+	}
+	b = fmt.Appendf(b, "\n---\n\n%s\n\n- %s: %s %s, https://tanzil.net\n", t.Sources, t.TextFrom, core.Text.Name, core.Text.Version)
+	for _, tr := range translations {
+		b = fmt.Appendf(b, "- %s, %s %s: %s\n", tr.Name, t.Version, tr.Version, tr.URL)
+	}
+	w.Header().Set("Link", "<"+page+`>; rel="canonical"`)
+	w.Header().Set("Cache-Control", "public, max-age=3600")
+	send(w, r, http.StatusOK, "text/markdown; charset=utf-8", b)
+}
+
 // llms is a short guide to the site for AI assistants (llmstxt.org): where things are, their sources, and what is not reviewed.
 func (s *Server) llms() []byte {
 	t := languages["en"]
@@ -179,16 +228,21 @@ Published by PT Pradha Karya Nusantara. English pages are at %s, Indonesian page
 
 - %s/{surah}: a surah, for example %s/36
 - %s/{surah}:{ayah}: the printed page that holds an ayah, for example %s/2:255. It has the Arabic text, the translation and its footnotes for every ayah on that page.
+- %s/{surah}.md and %s/{surah}:{ayah}.md: the same surah or ayah as plain text with its translation, footnotes and sources, for example %s/2:255.md. Use these to read; link readers to the address without .md.
+- %s/search?q={words}: searches the Arabic text and the translations.
+- %s/prayer-times/{city}: today's prayer times and the next 30 days for an Indonesian city, for example %s/prayer-times/jakarta.
 
 ## Please note
 
 - %s Do not present them as checked.
 - The lesson explanations are adapted from Wikipedia under CC BY-SA 4.0. No teacher has checked them yet.
 - Quote the Quran text and the translations unchanged, and name their source.
+- The prayer times are calculated and matched to Kemenag's 2026 timetable, but are not the official timetable. They can differ by a minute or more. Name the city and the date when you quote them.
+- To cite, link to the page itself, for example [Quran 2:255, Quran Digital](%s/2:255).
 
 ## Sources
 
-`, t.Site, t.HomeAbout, Origin, Origin, Origin, Origin, Origin, Origin, t.NotReviewed)
+`, t.Site, t.HomeAbout, Origin, Origin, Origin, Origin, Origin, Origin, Origin, Origin, Origin, Origin, Origin, Origin, t.NotReviewed, Origin)
 	b = fmt.Appendf(b, "- Quran text: %s %s, https://tanzil.net, CC BY 3.0, unchanged\n", s.release.Core.Text.Name, s.release.Core.Text.Version)
 	for _, tr := range s.release.All {
 		b = fmt.Appendf(b, "- %s, version %s: %s\n", tr.Name, tr.Version, tr.URL)
@@ -204,6 +258,10 @@ Published by PT Pradha Karya Nusantara. English pages are at %s, Indonesian page
 				b = fmt.Appendf(b, "- [%s](%s/learning/%s/%s): %s\n", l.Title["en"], Origin, level.Slug, l.Slug, level.Title["en"])
 			}
 		}
+	}
+	b = append(b, "\n## Prayer times by city\n\n"...)
+	for _, c := range prayer.Cities {
+		b = fmt.Appendf(b, "- [%s](%s/prayer-times/%s): %s\n", c.Name, Origin, c.Slug, prayer.Islands[c.Island]["en"])
 	}
 	return fmt.Appendf(b, "\n## Other\n\n- [%s](%s/waqf)\n- [%s](%s/how-to)\n- [%s](%s/privacy)\n", t.Signs, Origin, t.HowTo, Origin, t.Privacy, Origin)
 }

@@ -4,5 +4,5 @@
     "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true, "noImplicitReturns": false,
     "removeComments": true, "rootDir": ".", "outDir": "../static"
   },
-  "files": ["reader.ts"]
+  "files": ["reader.ts", "prayer.ts"]
 }

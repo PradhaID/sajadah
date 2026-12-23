@@ -129,7 +129,7 @@
    "sections": [
     {
      "title": "What we collect",
-     "text": "We do not collect personal information. There are no accounts, no advertising, no analytics and no tracking. If you use prayer times or the qibla compass, your location stays on your phone, except for a lookup of the place name described below."
+     "text": "We do not collect personal information. There are no accounts, no advertising, no analytics and no tracking. If you use prayer times or the qibla compass, your location stays on your device, except for a lookup of the place name in the app, described below."
     },
     {
      "title": "On the website",
@@ -153,8 +153,9 @@
     },
     {
      "title": "Location, prayer times and qibla",
-     "text": "Location is optional, and is used only for prayer times and the qibla in the app:",
+     "text": "Location is optional, and is used only for prayer times on the website and in the app, and for the qibla in the app:",
      "items": [
+      "On the website, your browser asks before it shares your location, and works out the times itself. The place is kept only in your browser, to about 100 metres, together with your calculation method and the last city you opened. We never receive your location. Forget my location deletes it.",
       "The app asks for your location only when you tap Use my location. After you allow it, it looks again when you open the prayer times or qibla screen. It never uses your location in the background.",
       "The times and the direction are calculated on your phone. The compass reads the phone's sensors only while its screen is open, and nothing from them is saved. The app keeps only your latest place, to about 100 metres. We never receive it.",
       "To find the name of your village or city, the app sends that position to the map service built into Android, which on most phones is run by Google. Google's privacy policy applies to that lookup. Without internet, the app shows coordinates instead of a name.",
@@ -315,7 +316,7 @@
    "sections": [
     {
      "title": "Data yang kami kumpulkan",
-     "text": "Kami tidak mengumpulkan informasi pribadi. Tidak ada akun, iklan, analitik, maupun pelacakan. Jika Anda memakai jadwal salat atau arah kiblat, lokasi Anda tetap di ponsel, kecuali untuk pencarian nama tempat yang dijelaskan di bawah."
+     "text": "Kami tidak mengumpulkan informasi pribadi. Tidak ada akun, iklan, analitik, maupun pelacakan. Jika Anda memakai jadwal salat atau arah kiblat, lokasi Anda tetap di perangkat Anda, kecuali untuk pencarian nama tempat di aplikasi yang dijelaskan di bawah."
     },
     {
      "title": "Di situs",
@@ -339,8 +340,9 @@
     },
     {
      "title": "Lokasi, jadwal salat, dan arah kiblat",
-     "text": "Lokasi bersifat opsional, dan hanya digunakan untuk jadwal salat dan arah kiblat di aplikasi:",
+     "text": "Lokasi bersifat opsional, dan hanya digunakan untuk jadwal salat di situs dan aplikasi, serta arah kiblat di aplikasi:",
      "items": [
+      "Di situs, browser meminta izin sebelum membagikan lokasi, lalu menghitung jadwalnya sendiri. Tempat Anda hanya disimpan di browser, dengan ketelitian sekitar 100 meter, bersama metode perhitungan dan kota terakhir yang Anda buka. Kami tidak pernah menerima lokasi Anda. Lupakan lokasi saya menghapusnya.",
       "Aplikasi meminta lokasi Anda hanya saat Anda mengetuk Gunakan lokasi saya. Setelah Anda mengizinkannya, aplikasi memeriksa lagi saat Anda membuka layar jadwal salat atau arah kiblat. Aplikasi tidak pernah menggunakan lokasi di latar belakang.",
       "Jadwal dan arah kiblat dihitung di ponsel Anda. Kompas membaca sensor ponsel hanya selama layarnya terbuka, dan tidak ada datanya yang disimpan. Aplikasi hanya menyimpan tempat terakhir Anda, dengan ketelitian sekitar 100 meter. Kami tidak pernah menerimanya.",
       "Untuk mencari nama desa atau kota, aplikasi mengirim posisi tersebut ke layanan peta bawaan Android, yang di sebagian besar ponsel dikelola Google. Kebijakan privasi Google berlaku untuk pencarian itu. Tanpa internet, aplikasi menampilkan koordinat sebagai pengganti nama.",

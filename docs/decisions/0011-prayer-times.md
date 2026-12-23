@@ -3,7 +3,7 @@
 Date: 2026-12-23. Status: built in the app; not reviewed by an ustadz.
 
 ## Context
-Readers want prayer times for where they are, by the convention they follow, with minutes added or taken away to match their mosque. The app must work in airplane mode and has no trackers. The website has no prayer times.
+Readers want prayer times for where they are, by the convention they follow, with minutes added or taken away to match their mosque. The app must work in airplane mode and has no trackers. The website got them later (decision 0015).
 
 ## Decision
 - **Calculation** in `mobile/lib/prayer/times.dart`, without a library: the US Naval Observatory's approximate sun position, repeated until the time settles, rounded to a minute. The clock is the phone's own time zone.

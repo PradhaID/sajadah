@@ -14,6 +14,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/PradhaID/sajadah/internal/quran"
 )
@@ -37,7 +38,8 @@ type Server struct {
 	version  string // changes with the content and with how a page is written
 	share    *shareImages
 	counts   string
-	fits     sync.Map // quran.Key: whether its share image can show it
+	now      func() time.Time // for prayer times; tests set it
+	fits     sync.Map         // quran.Key: whether its share image can show it
 }
 
 type asset struct {
@@ -57,7 +59,7 @@ func New(release *quran.Release) (*Server, error) {
 			allowed["translation"] = append(allowed["translation"], t.ID)
 		}
 	}
-	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux(), share: newShareImages(), counts: strings.Join(counts, ",")}
+	s := &Server{release: release, shapes: map[string]map[int]string{}, assets: map[string]asset{}, mux: http.NewServeMux(), share: newShareImages(), counts: strings.Join(counts, ","), now: time.Now}
 	for weight, file := range release.Pages {
 		s.shapes[weight] = makeShapes(file.Outlines)
 	}
@@ -73,7 +75,7 @@ func New(release *quran.Release) (*Server, error) {
 		return nil, err
 	}
 	s.assets["pattern.svg"] = asset{"image/svg+xml", pattern, "/static/" + quran.Hash(pattern)[:12] + "/pattern.svg"}
-	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml"} {
+	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "prayer.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml"} {
 		data, err := files.ReadFile("static/" + name)
 		if err != nil {
 			return nil, err
@@ -134,6 +136,8 @@ func New(release *quran.Release) (*Server, error) {
 		s.mux.HandleFunc("GET "+w.Prefix+"/calendar", func(rw http.ResponseWriter, r *http.Request) {
 			s.show(rw, r, "calendar.html", w, "/calendar", view{Title: w.Calendar + " | " + w.Site, Description: w.CalendarAbout})
 		})
+		s.mux.HandleFunc("GET "+w.Prefix+"/prayer-times", s.prayerTimes(w))
+		s.mux.HandleFunc("GET "+w.Prefix+"/prayer-times/{city}", s.prayerCity(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/tajweed/{rule}", s.rule(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/{$}", s.home(w))
 		s.mux.HandleFunc("GET "+w.Prefix+"/{ref}", s.reader(w))
@@ -170,7 +174,7 @@ func New(release *quran.Release) (*Server, error) {
 		fmt.Fprintln(w, s.release.Version)
 	})
 	s.mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, r *http.Request) {
-		send(w, r, http.StatusOK, "text/plain; charset=utf-8", []byte("User-agent: *\nDisallow: /_page/\nSitemap: "+Origin+"/sitemap.xml\n"))
+		send(w, r, http.StatusOK, "text/plain; charset=utf-8", []byte("# AI assistants may read, quote and link to every page. Start at "+Origin+"/llms.txt\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes\nDisallow: /_page/\n\nSitemap: "+Origin+"/sitemap.xml\n"))
 	})
 	s.searchRoutes()
 	s.mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { s.notFound(w, r) })
@@ -180,6 +184,7 @@ func New(release *quran.Release) (*Server, error) {
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+	h.Set("Permissions-Policy", "geolocation=(self), camera=(), microphone=()") // location: prayer times, in the browser only
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	s.mux.ServeHTTP(w, r)
@@ -290,6 +295,7 @@ type view struct {
 	Data               any
 	Rules              []ruleView
 	Release            string
+	Plain              string // the address of the same content as plain text, for AI assistants
 	Image              string // the share image's address, from the site root
 	Choices            []choiceGroup
 	Section            string // the first part of the path, e.g. learning; home for /; marks the sidebar link
@@ -454,9 +460,14 @@ func (s *Server) page(t *Words, weight, translation string, n int) (*pageView, e
 func (s *Server) reader(t *Words) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		core := s.release.Core
-		k, i, ok := parseRef(core, r.PathValue("ref"))
+		ref, plain := strings.CutSuffix(r.PathValue("ref"), ".md")
+		k, i, ok := parseRef(core, ref)
 		if !ok {
 			s.notFound(w, r)
+			return
+		}
+		if plain {
+			s.plain(w, r, t, k, i, strings.Contains(ref, ":"))
 			return
 		}
 		c := choices(r, t.Lang)
@@ -479,7 +490,7 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 		if p.Number > 1 {
 			data.Previous = t.Prefix + "/" + core.At(core.Pages[p.Number-2]).String()
 		}
-		su, ref := core.Surahs[k.Surah-1], r.PathValue("ref")
+		su := core.Surahs[k.Surah-1]
 		v := s.readerView(t, su, k, i, p.Number)
 		data.Heading = v.heading // before data is copied into the view
 		v.Data, v.Image = data, s.shareAddress(k)
@@ -534,6 +545,10 @@ func (s *Server) find(t *Words) http.HandlerFunc {
 			target = core.At(core.Pages[n-1]).String()
 		} else if n := number("juz"); n >= 1 && n <= len(core.Juz) {
 			target = core.At(core.Juz[n-1]).String()
+		}
+		if path, _, sure := prayerSearch(q); target == "" && sure {
+			http.Redirect(w, r, t.Prefix+path, http.StatusSeeOther)
+			return
 		}
 		if target == "" {
 			http.Redirect(w, r, t.Prefix+"/search?"+url.Values{"q": {r.URL.Query().Get("q")}}.Encode(), http.StatusSeeOther)

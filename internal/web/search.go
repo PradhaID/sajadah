@@ -297,8 +297,10 @@ func (s *Server) search(t *Words) http.HandlerFunc {
 			Results            []resultView
 			Translation        *quran.Translation
 			Next, Previous     string
+			Prayer, PrayerCity string // a page of prayer times that answers the search
 		}{Query: q, Total: len(hits), Number: page, All: last, Translation: s.release.Translations[shown]}
 		if page == 1 {
+			data.Prayer, data.PrayerCity, _ = prayerSearch(q)
 			data.Surahs = s.surahsNamed(t, q)
 		}
 		address := func(n int) string {

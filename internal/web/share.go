@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"golang.org/x/image/draw"
 	"golang.org/x/image/vector"
@@ -26,6 +27,7 @@ const (
 	shareMargin    = 84  // left and right, in pixels
 	shareTop       = 44  // space above the text
 	shareBottom    = 130 // space below it, for the logo
+	shareCard      = 512 // where the paper ends
 	minPitch       = 46  // smallest distance between rows, in pixels; smaller letters are hard to read in a preview
 	shareKept      = 512
 )
@@ -33,7 +35,6 @@ const (
 var (
 	sharePaper = color.RGBA{0xff, 0xfc, 0xf5, 0xff}
 	shareInk   = color.RGBA{0x25, 0x2b, 0x25, 0xff}
-	shareDesk  = color.RGBA{0xf8, 0xf3, 0xe8, 0xff}
 )
 
 // shareWord is one printed word: its glyphs relative to the word's left edge, and its size, in font units.
@@ -131,7 +132,8 @@ func (s *Server) shareRoutes() {
 		}
 		w.Header().Set("Content-Type", "image/png")
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-		w.Write(data)
+		// With its length, and in parts when asked: apps that draw link previews can be strict about both.
+		http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(data))
 	})
 }
 
@@ -245,21 +247,25 @@ func (s *Server) shareRows(k quran.Key) (*shareRows, bool) {
 // drawShare draws an ayah's rows, or the site image when rows is nil.
 func (s *Server) drawShare(rows *shareRows) ([]byte, error) {
 	img := image.NewRGBA(image.Rect(0, 0, shareW, shareH))
-	draw.Draw(img, img.Bounds(), image.NewUniform(shareDesk), image.Point{}, draw.Src)
-	card := image.Rect(28, 28, shareW-28, shareH-28)
-	s.fillRound(img, card, 36, sharePaper)
-	if logo, err := s.logo(); err == nil {
-		size := 64
-		if rows == nil {
-			size = 220
-		}
-		h := size * logo.Bounds().Dy() / logo.Bounds().Dx()
-		at := image.Rect(shareW/2-size/2, shareH-28-26-h, shareW/2+size/2, shareH-28-26)
-		if rows == nil {
-			at = image.Rect(shareW/2-size/2, shareH/2-h/2, shareW/2+size/2, shareH/2+h/2)
-		}
-		draw.CatmullRom.Scale(img, at, logo, logo.Bounds(), draw.Over, nil)
+	// The ground with its scenery, made by design/icons.sh. An ayah stands on plain paper above it.
+	name, size, middle := "share-site.png", 330, shareH/2
+	if rows != nil {
+		name, size, middle = "share-ayah.png", 92, (shareCard+shareH)/2
 	}
+	ground, err := picture(name)
+	if err != nil {
+		return nil, err
+	}
+	draw.Draw(img, img.Bounds(), ground, image.Point{}, draw.Src)
+	if rows != nil {
+		s.fillRound(img, image.Rect(28, 28, shareW-28, shareCard), 36, sharePaper)
+	}
+	logo, err := picture("share-logo.png")
+	if err != nil {
+		return nil, err
+	}
+	h := size * logo.Bounds().Dy() / logo.Bounds().Dx()
+	draw.CatmullRom.Scale(img, image.Rect(shareW/2-size/2, middle-h/2, shareW/2+size/2, middle+h/2), logo, logo.Bounds(), draw.Over, nil)
 	if rows != nil {
 		file := s.release.Pages[shareWeight]
 		colours := map[int]color.RGBA{0: shareInk}
@@ -361,8 +367,8 @@ func (s *Server) fillRound(img *image.RGBA, at image.Rectangle, radius float32, 
 	r.Draw(img, img.Bounds(), image.NewUniform(c), image.Point{})
 }
 
-func (s *Server) logo() (image.Image, error) {
-	data, err := files.ReadFile("static/share-logo.png")
+func picture(name string) (image.Image, error) {
+	data, err := files.ReadFile("static/" + name)
 	if err != nil {
 		return nil, err
 	}
