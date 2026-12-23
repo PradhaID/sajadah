@@ -67,7 +67,7 @@ export function standardMethod(zone) {
         return "karachi";
     return { "Africa/Cairo": "egypt", "Asia/Riyadh": "makkah", "Asia/Tehran": "tehran" }[zone] ?? "mwl";
 }
-const DAY = 86400000, FIVE = [1, 3, 4, 5, 6];
+const SVG = "http://www.w3.org/2000/svg", DAY = 86400000, FIVE = [1, 3, 4, 5, 6];
 function start(main) {
     const byId = (id) => document.getElementById(id);
     const lang = main.dataset.lang, names = main.dataset.names.split(","), say = main.dataset;
@@ -136,7 +136,12 @@ function start(main) {
         byId("prayer-today").replaceChildren(...shown.map((i) => {
             const li = document.createElement("li");
             li.dataset.time = String(i);
-            li.append(el("span", names[i]), el("b", clock(first.at[i] ?? null)));
+            const icon = document.createElementNS(SVG, "svg"), use = document.createElementNS(SVG, "use");
+            icon.setAttribute("class", "icon");
+            icon.setAttribute("aria-hidden", "true");
+            use.setAttribute("href", `#time-${i}`);
+            icon.append(use);
+            li.append(icon, el("span", names[i]), el("b", clock(first.at[i] ?? null)));
             return li;
         }));
         const table = byId("prayer-month"), row = document.createElement("tr");

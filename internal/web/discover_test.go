@@ -74,6 +74,16 @@ func TestDiscovery(t *testing.T) {
 			t.Errorf("%s: %d, %d headings, or an empty one", p, w.Code, strings.Count(body, "<h1"))
 			continue
 		}
+		if strings.Contains(body, "map[") || strings.Contains(body, "%!") {
+			t.Errorf("%s: a Go value is printed on the page", p)
+		}
+		lang := languages["en"]
+		if p == "/id" || strings.HasPrefix(p, "/id/") {
+			lang = languages["id"]
+		}
+		if !strings.Contains(body, `/about">`+lang.About+`</a>`) {
+			t.Errorf("%s: no link to %s", p, lang.About)
+		}
 		if m := canonical.FindStringSubmatch(body); m == nil || m[1] != Origin+p {
 			t.Errorf("%s: canonical %v", p, m)
 		}

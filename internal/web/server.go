@@ -285,7 +285,7 @@ type view struct {
 	Path, OtherPath    string
 	Canonical          string         // the main address of the same content, without the language, when it is not the path
 	Crumbs             []link         // the pages above this one and itself, for search engines
-	About              map[string]any // what the page holds, for search engines (schema.org)
+	Subject            map[string]any // what the page holds, for search engines (schema.org)
 	Graph              any
 	Main, OtherMain    string // the canonical addresses in both languages
 	Default            string // the English one, for other languages

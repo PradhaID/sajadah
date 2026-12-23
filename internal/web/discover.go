@@ -52,7 +52,7 @@ func (s *Server) readerView(t *Words, su quran.Surah, k quran.Key, i, page int) 
 		Description: fmt.Sprintf(t.SurahAbout, name, meaningOf(t, su), su.Ayat, page),
 		Canonical:   path,
 		Crumbs:      []link{{path, "Surah " + name}},
-		About:       about,
+		Subject:     about,
 	}, "Surah " + name + " (" + meaningOf(t, su) + ")"}
 	h.Plain = t.Prefix + path + ".md"
 	if k.Ayah == 1 {
@@ -73,7 +73,7 @@ func (s *Server) readerView(t *Words, su quran.Surah, k quran.Key, i, page int) 
 		h.Description = fmt.Sprintf("%s: “%s” (%s)", h.heading, text, by)
 	}
 	h.Crumbs = append(h.Crumbs, link{h.Canonical, h.heading})
-	h.About = nil // the page is about one ayah, not the whole surah
+	h.Subject = nil // the page is about one ayah, not the whole surah
 	return h
 }
 
@@ -103,9 +103,9 @@ func (v *view) describe(path string) {
 		site["publisher"] = map[string]any{"@type": "Organization", "name": "PT Pradha Karya Nusantara", "logo": Origin + "/img/favicon/web-app-manifest-512x512.png", "sameAs": "https://github.com/PradhaID/sajadah"}
 		graph = append(graph, site)
 	}
-	if v.About != nil {
-		v.About["url"], v.About["inLanguage"], v.About["isAccessibleForFree"] = Origin+v.Main, v.Lang, true
-		graph = append(graph, v.About)
+	if v.Subject != nil {
+		v.Subject["url"], v.Subject["inLanguage"], v.Subject["isAccessibleForFree"] = Origin+v.Main, v.Lang, true
+		graph = append(graph, v.Subject)
 	}
 	if v.Crumbs != nil {
 		items := []any{map[string]any{"@type": "ListItem", "position": 1, "name": v.Home, "item": home}}

@@ -90,7 +90,7 @@ func (s *Server) prayerTimes(t *Words) http.HandlerFunc {
 			data.Islands = append(data.Islands, island)
 		}
 		s.show(w, r, "prayer.html", t, "/prayer-times", view{Title: t.PrayerTitle + " | " + t.Site, Description: t.PrayerAbout,
-			Crumbs: []link{{"/prayer-times", t.PrayerTimes}}, About: map[string]any{"@type": "CollectionPage", "name": t.PrayerTitle}, Data: data})
+			Crumbs: []link{{"/prayer-times", t.PrayerTimes}}, Subject: map[string]any{"@type": "CollectionPage", "name": t.PrayerTitle}, Data: data})
 	}
 }
 
@@ -125,7 +125,7 @@ func (s *Server) prayerCity(t *Words) http.HandlerFunc {
 			s.show(w, r, "prayer.html", t, path, view{Title: title + " | " + t.Site,
 				Description: fmt.Sprintf(t.PrayerCityAbout, c.Name, data.Long, strings.Join(list, ", "), c.Zone()),
 				Crumbs:      []link{{"/prayer-times", t.PrayerTimes}, {path, c.Name}},
-				About: map[string]any{"@type": "WebPage", "name": title, "about": map[string]any{"@type": "City", "name": data.Known,
+				Subject: map[string]any{"@type": "WebPage", "name": title, "about": map[string]any{"@type": "City", "name": data.Known,
 					"containedInPlace": map[string]any{"@type": "Country", "name": "Indonesia"},
 					"geo":              map[string]any{"@type": "GeoCoordinates", "latitude": c.Lat, "longitude": c.Lng},
 					"sameAs":           "https://www.wikidata.org/entity/" + c.Item}},

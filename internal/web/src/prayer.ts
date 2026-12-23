@@ -77,7 +77,7 @@ export function standardMethod(zone: string) {
 }
 
 type Saved = { lat?: number; lng?: number; method?: string; asr?: number; city?: string };
-const DAY = 86400000, FIVE = [1, 3, 4, 5, 6];
+const SVG = "http://www.w3.org/2000/svg", DAY = 86400000, FIVE = [1, 3, 4, 5, 6];
 
 function start(main: HTMLElement) {
   const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -148,7 +148,12 @@ function start(main: HTMLElement) {
     byId("prayer-today").replaceChildren(...shown.map((i) => {
       const li = document.createElement("li");
       li.dataset.time = String(i);
-      li.append(el("span", names[i]!), el("b", clock(first.at[i] ?? null)));
+      const icon = document.createElementNS(SVG, "svg"), use = document.createElementNS(SVG, "use");
+      icon.setAttribute("class", "icon");
+      icon.setAttribute("aria-hidden", "true");
+      use.setAttribute("href", `#time-${i}`);
+      icon.append(use);
+      li.append(icon, el("span", names[i]!), el("b", clock(first.at[i] ?? null)));
       return li;
     }));
     const table = byId("prayer-month"), row = document.createElement("tr");

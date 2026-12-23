@@ -258,7 +258,18 @@
   .prayer-next b { @apply text-2xl font-semibold tabular-nums; }
   .prayer-next small { @apply text-sm text-white/85 tabular-nums; }
   .prayer-today { @apply my-3 overflow-hidden rounded-2xl border border-line bg-paper; }
-  .prayer-today li { @apply flex max-w-none justify-between border-line px-5 py-3 not-first:border-t; }
+  .prayer-today li { @apply flex max-w-none items-center gap-4 border-line px-5 py-3 not-first:border-t; }
+  .prayer-today li span { @apply flex-1; }
+  .prayer-today .icon { @apply text-gold; }
+  .prayer-today li[data-next] .icon { @apply text-brand; }
+  /* Two columns, read down and then across: four times on the left at most, a line between the columns. */
+  @media (min-width: 40rem) {
+    .prayer-today { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: 1fr; }
+    .prayer-today:not(:has(li:nth-child(7))) { grid-template-rows: repeat(3, auto); }
+    .prayer-today:has(li:nth-child(7)) li:nth-child(5), .prayer-today:not(:has(li:nth-child(7))) li:nth-child(4) { border-top: 0; }
+    .prayer-today:has(li:nth-child(7)) li:nth-child(n+5), .prayer-today:not(:has(li:nth-child(7))) li:nth-child(n+4) { @apply border-s; }
+    .prayer-today:has(li:nth-child(7)) li:last-child { @apply border-b; }
+  }
   .prayer-today b { @apply font-semibold tabular-nums; }
   .prayer-today li[data-next] { @apply bg-tint font-semibold; box-shadow: inset 3px 0 0 var(--color-brand); }
   .prayer-month { @apply w-full border-collapse text-sm tabular-nums; }
