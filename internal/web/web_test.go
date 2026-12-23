@@ -364,6 +364,9 @@ func TestSigns(t *testing.T) {
 			k := core.At(i)
 			want += strings.Count(core.AyahText(k.Surah, k.Ayah), string(sg.char))
 		}
+		if sg.char == '\u06DC' {
+			want -= 2 // on a letter in 2:245 and 7:69, where it is not a stop sign; TestWaqfPage names the others
+		}
 		if len(all[sg.char]) != want || want == 0 {
 			t.Errorf("%U: %d places, the text has it %d times", sg.char, len(all[sg.char]), want)
 		}
@@ -373,7 +376,7 @@ func TestSigns(t *testing.T) {
 			text := []rune(core.AyahText(k.Surah, k.Ayah))
 			starts := append(quran.Words(text), len(text))
 			n := slices.IndexFunc(s.index.spots[i], func(x spot) bool { return x.page == p.page && x.line == p.line && x.word == p.word })
-			if n < 0 || n >= len(starts)-1 || !strings.ContainsRune(string(text[starts[n]:starts[n+1]]), sg.char) {
+			if n < 0 || n >= len(starts)-1 || !sg.in(string(text[starts[n]:starts[n+1]])) {
 				t.Fatalf("%U: the example in %v is another word", sg.char, p.ayah)
 			}
 		}

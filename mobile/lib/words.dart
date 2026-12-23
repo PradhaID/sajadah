@@ -100,8 +100,11 @@ class Words {
       : 'Every tajweed rule coloured in this mushaf. Tap an example to see it coloured on its page.';
   String get signs => id ? 'Tanda Waqaf' : 'Waqf Signs';
   String get signsAbout => id
-      ? 'Tanda-tanda yang tercetak di atas teks. Ketuk contoh untuk melihat tandanya di halaman.'
-      : 'The signs printed above the text. Tap an example to see the sign on its page.';
+      ? 'Warna seperti lampu lalu lintas: merah berhenti, hijau lanjut. Ketuk tanda untuk melihat ayat yang memakainya.'
+      : 'Colours as in a traffic light: red to stop, green to continue. Tap a sign to see the ayat that have it.';
+  String get signsNote => id
+      ? 'Penjelasan ini belum diperiksa oleh ustadz. Halaman mushaf tidak memakai warna ini.'
+      : 'No ustadz has checked these explanations yet. The mushaf pages do not use these colours.';
   String times(int n) => id ? '$n kali' : '$n times';
   String examples(int n) => id ? '$n ayat' : '$n ayat';
   String get calendar => id ? 'Kalender' : 'Calendar';

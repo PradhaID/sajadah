@@ -1,11 +1,26 @@
+{{define "advice"}}<span class="advice advice-{{.Advice}}">{{.Label}}</span>{{end}}
+{{define "sign-mark"}}<span class="sign-mark advice-{{.Advice}}" lang="ar" dir="rtl">{{.Mark}}</span>{{end}}
 {{template "top" .}}{{$t := .}}
-<main id="main" class="home prose-page">
+<main id="main" class="home prose-page waqf-page">
 <h1>{{.Signs}}</h1>
-<p>{{.SignsAbout}}</p>
-<p class="notice">{{.SignsNote}}</p>
-{{range .Data}}<section class="sign"><h2>{{.Name}} <small class="font-normal text-soft">{{.Count}} {{$t.Times}} · {{.Code}}</small></h2>
-{{.Big}}
+<p>{{.Data.Intro}}</p>
+<section aria-labelledby="quick"><h2 id="quick">{{.SignsQuick}}</h2>
+<ul class="sign-list">{{range .Data.Signs}}{{if .Advice}}<li><a href="#{{.Code}}">{{template "sign-mark" .}}<span><b>{{.Title}}</b>{{template "advice" .}}</span></a></li>
+{{end}}{{end}}</ul>
+<p class="notice">{{.SignsNote}}</p></section>
+{{range .Data.Signs}}<section class="sign" id="{{.Code}}"><h2>{{.Name}} <small class="font-normal text-soft">{{with .Letters}}{{.}} · {{end}}{{.Count}} {{$t.Times}} · {{.Code}}</small></h2>
+{{if .Advice}}<p>{{template "advice" .}}</p>
+<p>{{.Text}}</p>
+{{with .Note}}<p class="text-sm text-soft">{{.}}</p>
+{{end}}{{end}}{{.Big}}
 {{range .Examples}}<figure class="example">{{.Drawing}}<figcaption><a href="{{$t.Prefix}}/{{.Ayah}}">{{$t.Surah}} {{.Ayah}}, {{$t.Words.Page}} {{.Page}}</a></figcaption></figure>
 {{end}}</section>
-{{end}}</main>
+{{end}}<section class="sign"><h2>{{.Data.MoreTitle}}</h2>
+<p>{{.Data.MoreAbout}}</p>
+<ul class="sign-list">{{range .Data.More}}<li><div>{{template "sign-mark" .}}<span><b>{{.Title}}</b>{{template "advice" .}}<small>{{.Text}}</small></span></div></li>
+{{end}}</ul></section>
+<section class="sign"><h2>{{.Data.KindsTitle}}</h2>
+<dl class="sign-kinds">{{range .Data.Kinds}}<div><dt>{{.Title}}</dt><dd>{{.Text}}</dd></div>
+{{end}}</dl></section>
+</main>
 {{template "bottom" .}}

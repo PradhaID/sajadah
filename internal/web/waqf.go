@@ -1,6 +1,8 @@
 package web
 
 import (
+	_ "embed"
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -9,24 +11,59 @@ import (
 	"github.com/PradhaID/sajadah/internal/quran"
 )
 
-// sign is a mark printed above the text where a reader may stop, or at a sajdah or hizb quarter. Signs are named by the
-// letters they are written with: what each tells the reader is for the lessons, which a teacher checks first.
-type sign struct {
-	char rune
-	name map[string]string
-	stop bool // a waqf sign, rather than a sajdah or hizb mark
+// The explanations of the signs, shared with the app: TestWaqfText keeps mobile/lib/content/waqf_text.dart equal to it.
+//
+//go:embed waqf.json
+var waqfJSON []byte
+
+type signText struct {
+	Code   rune
+	Mark   string // the letters it is written with
+	Advice string // stop, rather-stop, either, rather-go, go, pause or same: its colour, as of a traffic light
+	Name   map[string]string
+	Text   map[string]string
+	Label  map[string]string // instead of the advice's own words
+	Note   map[string]string
 }
 
+var waqfText = func() (t struct {
+	Intro, MoreTitle, MoreAbout, KindsTitle map[string]string
+	Advice                                  map[string]map[string]string
+	Signs, More, Kinds                      []signText
+}) {
+	if err := json.Unmarshal(waqfJSON, &t); err != nil {
+		panic(err)
+	}
+	return t
+}()
+
+// sign is a mark printed above the text where a reader may stop, or at a sajdah or hizb quarter.
+type sign struct {
+	char rune
+	name map[string]string // by the letters it is written with
+	stop bool              // a waqf sign, rather than a sajdah or hizb mark
+}
+
+// The waqf signs go from stop to continue, as in waqf.json.
 var signs = []sign{
-	{'\u06D6', map[string]string{"en": "Small ṣad-lam-ya", "id": "Shad-lam-ya kecil"}, true},
-	{'\u06D7', map[string]string{"en": "Small qaf-lam-ya", "id": "Qaf-lam-ya kecil"}, true},
 	{'\u06D8', map[string]string{"en": "Small mim", "id": "Mim kecil"}, true},
-	{'\u06D9', map[string]string{"en": "Small lam-alif", "id": "Lam-alif kecil"}, true},
+	{'\u06D7', map[string]string{"en": "Small qaf-lam-ya", "id": "Qaf-lam-ya kecil"}, true},
 	{'\u06DA', map[string]string{"en": "Small jim", "id": "Jim kecil"}, true},
 	{'\u06DB', map[string]string{"en": "Three dots", "id": "Tiga titik"}, true},
+	{'\u06D6', map[string]string{"en": "Small ṣad-lam-ya", "id": "Shad-lam-ya kecil"}, true},
+	{'\u06D9', map[string]string{"en": "Small lam-alif", "id": "Lam-alif kecil"}, true},
 	{'\u06DC', map[string]string{"en": "Small sin", "id": "Sin kecil"}, true},
 	{'\u06E9', map[string]string{"en": "Sajdah sign", "id": "Tanda sajdah"}, false},
 	{'\u06DE', map[string]string{"en": "Hizb quarter sign", "id": "Tanda seperempat hizb"}, false},
+}
+
+// in tells whether a word carries the sign. A small sin on a letter (2:245, 7:69) is about that letter, not a stop: the
+// text writes stop signs after a space.
+func (sg sign) in(word string) bool {
+	if sg.char == '\u06DC' {
+		return strings.Contains(word, " "+string(sg.char))
+	}
+	return strings.ContainsRune(word, sg.char)
 }
 
 const signExamples = 2
@@ -40,7 +77,7 @@ func (s *Server) signPlaces() map[rune][]place {
 		starts := append(quran.Words(text), len(text))
 		for n := range len(starts) - 1 {
 			for _, sg := range signs {
-				if strings.ContainsRune(string(text[starts[n]:starts[n+1]]), sg.char) {
+				if sg.in(string(text[starts[n]:starts[n+1]])) {
 					at := s.index.spots[i][n]
 					all[sg.char] = append(all[sg.char], place{at.page, at.line, k, at.word})
 				}
@@ -50,11 +87,24 @@ func (s *Server) signPlaces() map[rune][]place {
 	return all
 }
 
+// waqfView is a sign's explanation in one language.
+type waqfView struct{ Title, Mark, Advice, Label, Text, Note string }
+
+func (t *Words) waqf(x signText) waqfView {
+	label := x.Label
+	if label == nil {
+		label = waqfText.Advice[x.Advice]
+	}
+	return waqfView{x.Name[t.Lang], x.Mark, x.Advice, label[t.Lang], x.Text[t.Lang], x.Note[t.Lang]}
+}
+
 type signView struct {
 	Name, Code string
-	Count      int
-	Big        template.HTML
-	Examples   []exampleView
+	Letters    string // the sign by the letters it is written with, when Name says more
+	waqfView
+	Count    int
+	Big      template.HTML
+	Examples []exampleView
 }
 
 // signViews draws each sign with its examples from the text: every sign, or only the waqf signs.
@@ -66,6 +116,12 @@ func (s *Server) signViews(t *Words, weight string, all map[rune][]place, stopsO
 		}
 		places := all[sg.char]
 		v := signView{Name: sg.name[t.Lang], Code: fmt.Sprintf("%U", sg.char), Count: len(places)}
+		for _, x := range waqfText.Signs {
+			if x.Code == sg.char {
+				v.waqfView, v.Letters = t.waqf(x), v.Name
+				v.Name = v.Title
+			}
+		}
 		for i := range min(signExamples, len(places)) {
 			p := places[(2*i+1)*len(places)/(2*signExamples)]
 			drawing, err := s.drawLine(weight, p.page, p.line, 0, p.word)
@@ -93,6 +149,17 @@ func (s *Server) waqf(t *Words) http.HandlerFunc {
 			http.Error(w, "internal error", http.StatusInternalServerError)
 			return
 		}
-		s.show(w, r, "waqf.html", t, "/waqf", view{Title: t.Signs + " | " + t.Site, Description: t.SignsAbout, Data: data})
+		page := struct {
+			Intro, MoreTitle, MoreAbout, KindsTitle string
+			Signs                                   []signView
+			More, Kinds                             []waqfView
+		}{waqfText.Intro[t.Lang], waqfText.MoreTitle[t.Lang], waqfText.MoreAbout[t.Lang], waqfText.KindsTitle[t.Lang], data, nil, nil}
+		for _, x := range waqfText.More {
+			page.More = append(page.More, t.waqf(x))
+		}
+		for _, x := range waqfText.Kinds {
+			page.Kinds = append(page.Kinds, t.waqf(x))
+		}
+		s.show(w, r, "waqf.html", t, "/waqf", view{Title: t.SignsTitle + " | " + t.Site, Description: t.SignsAbout, Data: page})
 	}
 }

@@ -181,8 +181,12 @@
   .word-info:popover-open.below .arrow { top: -8px; border-right: 0; border-bottom: 0; }
   .word-info:popover-open.above .arrow { bottom: -8px; border-left: 0; border-top: 0; }
   .word-info:popover-open::backdrop { background: transparent; } /* a callout leaves the page as it is */
-  .word-info .translation { @apply my-3 space-y-2 border-t border-line pt-3 leading-relaxed; font-size: calc(1rem * var(--scale)); }
-  .word-info .translation:empty { @apply hidden; }
+  /* The tajweed of the word and the translation of its ayah, set apart; in the callout, the sheet and the side panel. */
+  .word-part { @apply mt-4 border-t border-line pt-3; }
+  .word-part[hidden] { @apply hidden; }
+  .word-part h3 { @apply mb-1.5 text-xs font-semibold tracking-wide text-soft uppercase; }
+  .word-tajweed { @apply text-sm; }
+  .word-part .translation { @apply space-y-2 leading-relaxed; font-size: calc(1rem * var(--scale)); }
   .translation .credit { @apply text-xs text-soft; }
   .translation .credit a { @apply underline; }
   .prose-page .explain p { @apply mb-3 max-w-prose text-pretty leading-relaxed; }
@@ -239,7 +243,29 @@
   .results h3 { @apply flex justify-between gap-3 text-sm text-soft; }
   .results .mushaf { @apply cursor-auto; }
   mark { @apply rounded bg-chosen font-semibold text-ink; }
-  .sign { @apply border-t-2 border-line pt-4; }
+  .sign { @apply scroll-mt-24 border-t-2 border-line pt-4; }
+  /* What a waqf sign asks, as a traffic light: red to stop, green to go on. Always with words. The same colours are in
+     mobile/lib/ui/guide.dart. */
+  .advice-stop { --advice: light-dark(#b3261e, #ff9a90); --lamp: #d0342c; --on-lamp: #fff; }
+  .advice-rather-stop { --advice: light-dark(#a34700, #ffb27a); --lamp: #ee8434; --on-lamp: #1c1a14; }
+  .advice-either { --advice: light-dark(#755b00, #f0cf5a); --lamp: #f4c82e; --on-lamp: #1c1a14; }
+  .advice-rather-go { --advice: light-dark(#4a6b12, #b5d86a); --lamp: #a5cd45; --on-lamp: #1c1a14; }
+  .advice-go { --advice: light-dark(#17702f, #6fdc8c); --lamp: #24823e; --on-lamp: #fff; }
+  .advice-pause { --advice: light-dark(#1f5fa8, #8fc1ff); --lamp: #2f6cbd; --on-lamp: #fff; }
+  .advice-same { --advice: var(--color-soft); --lamp: #6b6a60; --on-lamp: #fff; }
+  .advice { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold; color: var(--advice); background: color-mix(in oklab, var(--advice) 12%, var(--color-paper)); }
+  .advice::before { content: ""; @apply size-2.5 flex-none rounded-full; background: var(--lamp); }
+  .sign-mark { @apply grid size-12 flex-none place-items-center rounded-full text-2xl leading-none; color: var(--on-lamp); background: var(--lamp); }
+  .sign-list { @apply my-3 grid gap-2 sm:grid-cols-2; }
+  .sign-list li { @apply max-w-none; }
+  .sign-list li > * { @apply flex h-full items-center gap-3 rounded-xl border border-line bg-paper px-3 py-2.5 no-underline!; }
+  .sign-list a:hover { @apply bg-raised; }
+  .sign-list li > * > span:last-child { @apply grid flex-1 justify-items-start gap-1; }
+  .sign-list small { @apply text-soft; }
+  .sign > p { @apply mt-2; }
+  .sign-kinds { @apply mt-3 grid gap-3 sm:grid-cols-2; }
+  .sign-kinds dt { @apply font-semibold; }
+  .sign-kinds dd { @apply text-soft; }
   .mushaf.word { @apply mx-auto my-2 h-28 w-auto max-w-full cursor-auto; }
   .month { @apply mt-3 w-full table-fixed border-collapse text-center; }
   .month th { @apply py-1 text-xs font-normal text-soft; }

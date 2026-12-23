@@ -449,7 +449,8 @@ function reader(book: HTMLElement) {
       if (name) li.append(name.cloneNode(true));
       return li;
     }));
-    byId("word-none")!.hidden = !word || rules.length > 0;
+    byId("word-none")!.hidden = rules.length > 0;
+    byId("word-tajweed")!.hidden = !word; // opened from an ayah's note button, not a word
     // The translation already on the page, shown whole; nothing when translations are off.
     const section = (word ?? track).closest(".slide")?.querySelector(`.ayat section[data-ayah="${open}"]`) ?? track.querySelector(`.ayat section[data-ayah="${open}"]`);
     byId("word-text")!.replaceChildren(...[...(section?.querySelectorAll<HTMLElement>(":scope > p[lang]:not([lang=ar]), :scope > details") ?? [])].map((p) => p.cloneNode(true)));
@@ -461,6 +462,7 @@ function reader(book: HTMLElement) {
       p.append(...credits.flatMap((c, i) => (i ? [" · ", c.cloneNode(true)] : [c.cloneNode(true)])));
       byId("word-text")!.append(p);
     }
+    byId("word-translation")!.hidden = !byId("word-text")!.hasChildNodes();
     const saved = (read("quran_notes", isRecord) ?? {})[open];
     note.value = typeof saved === "string" ? saved : "";
     hide();

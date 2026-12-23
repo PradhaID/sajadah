@@ -454,7 +454,8 @@ function reader(book) {
                 li.append(name.cloneNode(true));
             return li;
         }));
-        byId("word-none").hidden = !word || rules.length > 0;
+        byId("word-none").hidden = rules.length > 0;
+        byId("word-tajweed").hidden = !word;
         const section = (word ?? track).closest(".slide")?.querySelector(`.ayat section[data-ayah="${open}"]`) ?? track.querySelector(`.ayat section[data-ayah="${open}"]`);
         byId("word-text").replaceChildren(...[...(section?.querySelectorAll(":scope > p[lang]:not([lang=ar]), :scope > details") ?? [])].map((p) => p.cloneNode(true)));
         const credits = [...(section?.closest(".leaf")?.querySelectorAll(".tr-credit") ?? [])];
@@ -464,6 +465,7 @@ function reader(book) {
             p.append(...credits.flatMap((c, i) => (i ? [" · ", c.cloneNode(true)] : [c.cloneNode(true)])));
             byId("word-text").append(p);
         }
+        byId("word-translation").hidden = !byId("word-text").hasChildNodes();
         const saved = (read("quran_notes", isRecord) ?? {})[open];
         note.value = typeof saved === "string" ? saved : "";
         hide();

@@ -40,9 +40,11 @@
 </div>
 <p id="picked" class="text-sm text-soft" hidden></p>
 <p class="hint text-xs text-soft">{{.PickHint}}</p>
+<section id="word-tajweed" class="word-part word-tajweed" aria-labelledby="word-tajweed-title"><h3 id="word-tajweed-title">{{.WordTajweed}}</h3>
 <ul class="legend" id="word-rules"></ul>
-<p id="word-none">{{.NoRule}}</p>
-<div id="word-text" class="translation"></div>
+<p id="word-none">{{.NoRule}}</p></section>
+<section id="word-translation" class="word-part" aria-labelledby="word-translation-title"><h3 id="word-translation-title">{{.Translation}}</h3>
+<div id="word-text" class="translation"></div></section>
 <p class="notice">{{.NotReviewed}}</p>
 <label class="note-label">{{.Note}}<textarea id="note" rows="4" class="field"></textarea></label>
 <form method="dialog" class="mt-3 flex justify-end"><button class="button primary">{{.Close}}</button></form>
