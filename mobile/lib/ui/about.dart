@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../words.dart';
+import 'scene.dart';
 
 const _system = MethodChannel('sajadah/system');
 
@@ -45,7 +46,7 @@ class AboutPage extends StatelessWidget {
       onTap: () => openSite(context, path),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(t.about)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.about)),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 16),
         children: [

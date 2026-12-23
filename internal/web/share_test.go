@@ -2,6 +2,7 @@ package web
 
 import (
 	"bytes"
+	"image/color"
 	"image/png"
 	"net/http"
 	"strings"
@@ -9,6 +10,49 @@ import (
 
 	"github.com/PradhaID/sajadah/internal/quran"
 )
+
+// A share image uses the same colour for a rule as the page does, and no other colours.
+func TestShareColours(t *testing.T) {
+	s := open(t)
+	file := s.release.Pages[shareWeight]
+	for _, k := range []quran.Key{{Surah: 1, Ayah: 1}, {Surah: 2, Ayah: 255}, {Surah: 112, Ayah: 4}} {
+		rows, _ := s.shareRows(k)
+		want := map[color.RGBA]bool{}
+		for _, row := range rows.rows {
+			for _, w := range row {
+				for _, g := range w.glyphs {
+					if g[3] > 0 {
+						c, err := parseHex(file.Colours[g[3]])
+						if err != nil {
+							t.Fatal(err)
+						}
+						want[c] = true
+					}
+				}
+			}
+		}
+		data, err := s.drawShare(rows)
+		if err != nil {
+			t.Fatal(err)
+		}
+		img, err := png.Decode(bytes.NewReader(data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		seen := map[color.RGBA]int{}
+		for y := range shareH - shareBottom { // above the logo
+			for x := range shareW {
+				seen[color.RGBAModel.Convert(img.At(x, y)).(color.RGBA)]++
+			}
+		}
+		for _, hex := range file.Colours[1:] {
+			c, _ := parseHex(hex)
+			if want[c] != (seen[c] > 20) {
+				t.Errorf("%v: %s: expected %v, %d points", k, hex, want[c], seen[c])
+			}
+		}
+	}
+}
 
 func TestShareImages(t *testing.T) {
 	s := open(t)

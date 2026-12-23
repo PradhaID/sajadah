@@ -10,9 +10,9 @@ import '../words.dart';
 import 'calendar.dart';
 import 'palette.dart';
 import 'place.dart';
+import 'scene.dart';
+import 'web_icons.dart';
 
-/// Today's prayer times where the reader is. They are drawn at once from the last place found; finding a new one and
-/// its name happen in the background.
 /// Shows Prayer Times over the screen in use, or goes back to it when it is already open.
 void openPrayer(BuildContext context, Directory user, {bool animate = true}) {
   final open = _PrayerPageState.route;
@@ -28,6 +28,8 @@ void openPrayer(BuildContext context, Directory user, {bool animate = true}) {
   );
 }
 
+/// Today's prayer times where the reader is. They are drawn at once from the last place found; finding a new one and
+/// its name happen in the background.
 class PrayerPage extends StatefulWidget {
   const PrayerPage({super.key, required this.user});
   final Directory user;
@@ -35,10 +37,9 @@ class PrayerPage extends StatefulWidget {
   State<PrayerPage> createState() => _PrayerPageState();
 }
 
-class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, PlaceFinder {
+class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, PlaceFinder, PrayerClock {
   @override
   late final settings = PrayerSettings.open(widget.user);
-  Timer? clock;
 
   /// The open Prayer Times screen, if any.
   static ModalRoute<Object?>? route;
@@ -49,23 +50,214 @@ class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, Pl
     route = ModalRoute.of(context);
   }
 
+  @override
+  void initState() {
+    super.initState();
+    refreshPlace();
+  }
+
+  Future<void> _settings() async {
+    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => PrayerSettingsPage(settings: settings)));
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = words;
+    if (settings.position == null) {
+      return Scaffold(
+        appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.prayerTimes)),
+        body: askPlace(context),
+      );
+    }
+    return Scaffold(body: _times(context));
+  }
+
+  Widget _times(BuildContext context) {
+    final t = words, theme = Theme.of(context), text = theme.textTheme;
+    final p = Palette.of(theme.brightness);
+    final now = DateTime.now();
+    final (:today, :next) = upcoming();
+    final position = settings.position!, place = settings.place;
+    final small = text.bodySmall?.copyWith(color: p.soft);
+    final card = MediaQuery.textScalerOf(context).scale(92) + 36;
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          flexibleSpace: const BarArt(),
+          pinned: true,
+          titleSpacing: 0,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                place.isEmpty ? '${position.lat.toStringAsFixed(3)}, ${position.lng.toStringAsFixed(3)}' : place.first,
+                style: text.titleMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+              ),
+              if (place.length > 1)
+                Text(
+                  place.skip(1).join(', '),
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySmall?.copyWith(color: Colors.white),
+                ),
+            ],
+          ),
+          actions: [
+            if (locating)
+              const Padding(
+                padding: EdgeInsets.all(14),
+                child: SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                ),
+              )
+            else
+              IconButton(tooltip: t.updateLocation, onPressed: locate, icon: const Icon(Icons.my_location)),
+            IconButton(tooltip: t.prayerSettings, onPressed: _settings, icon: const WebIconView(WebIcon.settings)),
+          ],
+        ),
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 82 + card,
+            child: Stack(
+              children: [
+                Positioned.fill(bottom: card / 2, child: const SkyArt()),
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 4,
+                  height: card - 4,
+                  child: Center(child: next == null ? const SizedBox() : NextPrayerCard(next: next)),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SliverSafeArea(
+          top: false,
+          sliver: SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            sliver: SliverList.list(
+              children: [
+                if (problem != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(problem!, style: TextStyle(color: theme.colorScheme.error)),
+                  ),
+                Card(
+                  elevation: 0,
+                  child: ListTile(
+                    leading: WebIconView(WebIcon.calendar, color: p.brand),
+                    title: Text(t.fullDate(now), style: text.titleSmall),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(builder: (_) => CalendarPage(user: widget.user)),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  child: Column(
+                    children: [
+                      for (final prayer in Prayer.values)
+                        if (prayer != Prayer.imsak || settings.method.hasImsak)
+                          _row(
+                            prayer,
+                            today.at[prayer] == null ? '—' : clockText(context, today.at[prayer]!),
+                            settings.adjust[prayer] ?? 0,
+                            next != null && next.at == today.at[prayer] && next.prayer == prayer,
+                            p,
+                            text,
+                          ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                AlertSwitches(settings: settings),
+                const SizedBox(height: 16),
+                Text('${settings.method.name}: ${settings.method.angles}', style: small),
+                const SizedBox(height: 6),
+                Text(settings.method.hasImsak ? t.kemenagNote : t.calculatedNote, style: small),
+                if (today.estimated)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(t.estimatedNote, style: small),
+                  ),
+                if (today.at[Prayer.sunrise] == null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(t.noTimeNote, style: small),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _row(Prayer prayer, String time, int adjust, bool next, Palette p, TextTheme text) {
+    final style = text.titleMedium?.copyWith(fontWeight: next ? FontWeight.w700 : FontWeight.w400);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+      decoration: BoxDecoration(
+        color: next ? p.tint : null,
+        border: prayer == Prayer.isha ? null : Border(bottom: BorderSide(color: p.line)),
+      ),
+      child: Row(
+        children: [
+          Icon(_icons[prayer.index], size: 22, color: next ? p.brand : p.gold),
+          const SizedBox(width: 16),
+          Expanded(child: Text(words.prayers[prayer.index], style: style)),
+          if (adjust != 0)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: Text(signed(adjust), style: text.bodySmall?.copyWith(color: next ? p.ink : p.soft)),
+            ),
+          Text(time, style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+        ],
+      ),
+    );
+  }
+
+  /// In the order of the Prayer enum: night, first light, sunrise, the sun high, the sun lower, sunset, night.
+  static const _icons = [
+    Icons.nights_stay_outlined,
+    Icons.brightness_4_outlined,
+    Icons.wb_twilight,
+    Icons.wb_sunny,
+    Icons.wb_sunny_outlined,
+    Icons.wb_twilight,
+    Icons.nights_stay,
+  ];
+}
+
+/// A time as the phone writes it, never broken over two lines.
+String clockText(BuildContext context, DateTime d) =>
+    TimeOfDay.fromDateTime(d.toLocal()).format(context).replaceAll(' ', '\u00A0');
+
+/// The times around now, kept up to date while the screen is open.
+mixin PrayerClock<T extends StatefulWidget> on State<T>, WidgetsBindingObserver {
+  PrayerSettings get settings;
+  Timer? _clock;
+
   /// Days of Ramadan near today ("2026-3-1"), for the methods whose Isha is later then.
-  final ramadan = <String>{};
+  final _ramadan = <String>{};
   String _key(DateTime d) => '${d.year}-${d.month}-${d.day}';
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    clock = Timer.periodic(const Duration(seconds: 15), (_) => setState(() {}));
+    _clock = Timer.periodic(const Duration(seconds: 15), (_) => setState(() {}));
     _hijri();
-    refreshPlace();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    clock?.cancel();
+    _clock?.cancel();
     super.dispose();
   }
 
@@ -80,168 +272,85 @@ class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, Pl
       final h = await hijriMonth(m.year, m.month, 'en');
       if (h == null) continue;
       for (var i = 0; i < h.months.length; i++) {
-        if (h.months[i] == 9) ramadan.add('${m.year}-${m.month}-${i + 1}');
+        if (h.months[i] == 9) _ramadan.add('${m.year}-${m.month}-${i + 1}');
       }
     }
     if (mounted) setState(() {});
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final t = words;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(t.prayerTimes),
-        actions: [
-          IconButton(
-            tooltip: t.prayerSettings,
-            icon: const Icon(Icons.tune),
-            onPressed: () async {
-              await Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (_) => PrayerSettingsPage(settings: settings)),
-              );
-              if (mounted) setState(() {});
-            },
-          ),
-        ],
-      ),
-      body: settings.position == null ? askPlace(context) : _times(context),
-    );
-  }
-
-  Widget _times(BuildContext context) {
-    final t = words, theme = Theme.of(context), text = theme.textTheme;
-    final p = Palette.of(theme.brightness);
+  /// Today's times and the next prayer. Needs a position.
+  ({DayTimes today, ({Prayer prayer, DateTime at})? next}) upcoming() {
     final now = DateTime.now();
     final days = [
       for (var i = -1; i < 2; i++)
         () {
           final d = DateTime(now.year, now.month, now.day + i);
-          return settings.times(d, ramadan: ramadan.contains(_key(d)));
+          return settings.times(d, ramadan: _ramadan.contains(_key(d)));
         }(),
     ];
-    final today = days[1], next = nextPrayer(now, days);
-    String clockOf(DateTime d) => TimeOfDay.fromDateTime(d.toLocal()).format(context).replaceAll(' ', '\u00A0');
-    final position = settings.position!, place = settings.place;
-    final left = next == null ? Duration.zero : next.at.difference(now) + const Duration(seconds: 59);
-    final small = text.bodySmall?.copyWith(color: p.soft);
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Container(
-          padding: const EdgeInsets.fromLTRB(20, 16, 8, 20),
-          decoration: BoxDecoration(color: p.brandDeep, borderRadius: BorderRadius.circular(20)),
-          child: DefaultTextStyle.merge(
-            style: const TextStyle(color: Colors.white),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            place.isEmpty
-                                ? '${position.lat.toStringAsFixed(3)}, ${position.lng.toStringAsFixed(3)}'
-                                : place.first,
-                            style: text.titleMedium?.copyWith(color: Colors.white),
-                          ),
-                          if (place.length > 1)
-                            Text(place.skip(1).join(', '), style: text.bodySmall?.copyWith(color: Colors.white70)),
-                        ],
-                      ),
-                    ),
-                    if (locating)
-                      const Padding(
-                        padding: EdgeInsets.all(14),
-                        child: SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                        ),
-                      )
-                    else
-                      IconButton(
-                        tooltip: t.updateLocation,
-                        onPressed: locate,
-                        icon: const Icon(Icons.my_location, color: Colors.white),
-                      ),
-                  ],
-                ),
-                if (next != null) ...[
-                  const SizedBox(height: 16),
-                  Text(
-                    '${t.prayers[next.prayer.index]}  ${clockOf(next.at)}',
-                    style: text.headlineMedium?.copyWith(color: Colors.white),
-                  ),
-                  Text(
-                    t.until(left.inHours, left.inMinutes % 60),
-                    style: text.bodyMedium?.copyWith(color: Colors.white70),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        if (problem != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: Text(problem!, style: TextStyle(color: theme.colorScheme.error)),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-          child: Text(t.fullDate(now), style: text.titleSmall),
-        ),
-        for (final prayer in Prayer.values)
-          if (prayer != Prayer.imsak || settings.method.hasImsak)
-            _row(
-              t.prayers[prayer.index],
-              today.at[prayer] == null ? '—' : clockOf(today.at[prayer]!),
-              settings.adjust[prayer] ?? 0,
-              next != null && next.at == today.at[prayer] && next.prayer == prayer,
-              p,
-              text,
-            ),
-        AlertSwitches(settings: settings),
-        const SizedBox(height: 16),
-        Text('${settings.method.name}: ${settings.method.angles}', style: small),
-        const SizedBox(height: 6),
-        Text(settings.method.hasImsak ? t.kemenagNote : t.calculatedNote, style: small),
-        if (today.estimated)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(t.estimatedNote, style: small),
-          ),
-        if (today.at[Prayer.sunrise] == null)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(t.noTimeNote, style: small),
-          ),
-      ],
-    );
+    return (today: days[1], next: nextPrayer(now, days));
   }
+}
 
-  Widget _row(String name, String time, int adjust, bool next, Palette p, TextTheme text) {
-    final style = text.titleMedium?.copyWith(fontWeight: next ? FontWeight.w700 : FontWeight.w400);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-      decoration: BoxDecoration(
-        color: next ? p.chosen : null,
-        borderRadius: next ? BorderRadius.circular(12) : null,
-        border: next ? Border.all(color: p.gold) : Border(bottom: BorderSide(color: p.line)),
-      ),
-      child: Row(
-        children: [
-          Expanded(child: Text(name, style: style)),
-          if (adjust != 0)
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Text(signed(adjust), style: text.bodySmall?.copyWith(color: p.soft)),
-            ),
-          Text(time, style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
-        ],
+/// The next prayer, its time and how long until then.
+class NextPrayerCard extends StatelessWidget {
+  const NextPrayerCard({super.key, required this.next, this.onTap});
+  final ({Prayer prayer, DateTime at}) next;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = words, theme = Theme.of(context), text = theme.textTheme;
+    final p = Palette.of(theme.brightness);
+    final left = next.at.difference(DateTime.now()) + const Duration(seconds: 59);
+    return Card(
+      elevation: p.dark ? 0 : 3,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+          child: Row(
+            children: [
+              ClipOval(
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  color: p.raised,
+                  alignment: Alignment.bottomCenter,
+                  child: OverflowBox(
+                    maxWidth: 110,
+                    alignment: const Alignment(.42, 1),
+                    child: Skyline(color: p.brand, height: 62),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                // Shrinks instead of breaking over lines when the text is very large.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        t.nextPrayer,
+                        style: text.bodySmall?.copyWith(color: p.gold, fontWeight: FontWeight.w600),
+                      ),
+                      Text(
+                        '${t.prayers[next.prayer.index]}  ${clockText(context, next.at)}',
+                        style: text.headlineSmall?.copyWith(color: p.brand, fontWeight: FontWeight.w700),
+                      ),
+                      Text(t.until(left.inHours, left.inMinutes % 60), style: text.bodyMedium),
+                    ],
+                  ),
+                ),
+              ),
+              if (onTap != null) Icon(Icons.chevron_right, color: p.soft),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -376,7 +485,7 @@ class _PrayerSettingsPageState extends State<PrayerSettingsPage> {
     );
     final adjust = s.adjust;
     return Scaffold(
-      appBar: AppBar(title: Text(t.prayerSettings)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.prayerSettings)),
       body: ListView(
         children: [
           if (s.position != null) ...[heading(t.alerts), AlertSwitches(settings: s, each: true)],

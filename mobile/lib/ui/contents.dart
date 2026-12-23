@@ -7,6 +7,7 @@ import '../content/search.dart';
 import '../content/translation.dart';
 import '../words.dart';
 import 'tracing.dart';
+import 'scene.dart';
 
 /// Surah list, search, bookmarks and notes. Closes with the ayah ("2:255") to open.
 class Contents extends StatefulWidget {
@@ -18,7 +19,9 @@ class Contents extends StatefulWidget {
     required this.bookmarks,
     required this.notes,
     this.user,
+    this.tab = 0,
   });
+  final int tab; // the one shown first: surah, juz or search
   final Directory? user; // where tracing progress is kept
   final Core core;
   final Translation translation;
@@ -97,9 +100,11 @@ class _ContentsState extends State<Contents> {
     }
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
+      initialIndex: widget.tab,
       child: Scaffold(
         appBar: AppBar(
+          flexibleSpace: const BarArt(),
           title: Text(t.contents),
           actions: [
             if (widget.user != null)
@@ -114,6 +119,7 @@ class _ContentsState extends State<Contents> {
             isScrollable: true,
             tabs: [
               Tab(text: t.surah),
+              Tab(text: t.juzTab),
               Tab(text: t.search),
             ],
           ),
@@ -121,6 +127,18 @@ class _ContentsState extends State<Contents> {
         body: TabBarView(
           children: [
             ListView(children: surahRows),
+            ListView(
+              children: [
+                for (final (i, start) in core.juz.indexed)
+                  ListTile(
+                    leading: CircleAvatar(radius: 16, child: Text('${i + 1}', style: text.labelMedium)),
+                    title: Text(t.juz(i + 1)),
+                    subtitle: Text('${core.surahs[core.surahOf(start) - 1].latin} · ${core.keyAt(start)}'),
+                    trailing: Text('${t.pageShort} ${core.pageOf(start)}', style: text.bodySmall),
+                    onTap: () => Navigator.pop(context, core.keyAt(start)),
+                  ),
+              ],
+            ),
             Column(
               children: [
                 Padding(

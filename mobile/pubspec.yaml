@@ -28,4 +28,4 @@ flutter:
         - asset: assets/fonts/madina.otf
   assets:
     - assets/fonts/madina-OFL.txt
-    - assets/icon.png # the website icon (internal/web/static/icon-192.png), for the About screen
+    - assets/icon.png # made from design/icon.svg

@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../words.dart';
+import 'scene.dart';
 
 /// The 29 hijaiyah letters a child learns to write, in their usual order, with their names.
 /// The shapes come from the Madina font in assets/fonts (DigitalKhatt, SIL OFL 1.1), drawn as single letters.
@@ -59,7 +60,7 @@ class _TracingPageState extends State<TracingPage> {
   Widget build(BuildContext context) {
     final t = words, scheme = Theme.of(context).colorScheme, id = appLanguage() == 'id';
     return Scaffold(
-      appBar: AppBar(title: Text(t.writing)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.writing)),
       body: GridView.builder(
         padding: const EdgeInsets.all(16),
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -191,6 +192,7 @@ class _TraceLetterState extends State<TraceLetter> {
     final progress = i == null || i.points.isEmpty ? 0.0 : covered.length / i.points.length;
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const BarArt(),
         title: Text('${id ? idName : enName}  $char', style: const TextStyle(fontFamily: 'Madina')),
       ),
       body: SafeArea(

@@ -7,6 +7,7 @@ import '../content/translation.dart';
 import '../prayer/settings.dart';
 import '../words.dart';
 import 'prayer.dart';
+import 'scene.dart';
 
 /// Reader settings. Each change is handed to [onChange], which downloads what it needs.
 class SettingsPage extends StatefulWidget {
@@ -53,6 +54,7 @@ class _SettingsPageState extends State<SettingsPage> {
       );
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const BarArt(),
         title: Text(t.settings),
         bottom: busy ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator()) : null,
       ),

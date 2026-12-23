@@ -32,8 +32,8 @@ const (
 
 var (
 	sharePaper = color.RGBA{0xff, 0xfc, 0xf5, 0xff}
-	shareInk   = color.RGBA{0x1d, 0x1b, 0x16, 0xff}
-	shareDesk  = color.RGBA{0xf5, 0xee, 0xe0, 0xff}
+	shareInk   = color.RGBA{0x25, 0x2b, 0x25, 0xff}
+	shareDesk  = color.RGBA{0xf8, 0xf3, 0xe8, 0xff}
 )
 
 // shareWord is one printed word: its glyphs relative to the word's left edge, and its size, in font units.
@@ -263,9 +263,9 @@ func (s *Server) drawShare(rows *shareRows) ([]byte, error) {
 	if rows != nil {
 		file := s.release.Pages[shareWeight]
 		colours := map[int]color.RGBA{0: shareInk}
-		for i, hex := range file.Colours {
-			if c, err := parseHex(hex); err == nil {
-				colours[i+1] = c
+		for rule, hex := range file.Colours { // by rule number; 0 is plain text, which keeps shareInk
+			if c, err := parseHex(hex); err == nil && rule > 0 {
+				colours[rule] = c
 			}
 		}
 		total := rows.pitch * float64(len(rows.rows)) * rows.scale

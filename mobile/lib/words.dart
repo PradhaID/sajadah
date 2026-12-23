@@ -73,6 +73,19 @@ class Words {
   String get sources => id ? 'Sumber dan lisensi' : 'Sources and licences';
   String get credit => 'Tanzil Uthmani 1.1 · tanzil.net';
 
+  String get writingShort => id ? 'Menulis' : 'Writing';
+  String get home => id ? 'Beranda' : 'Home';
+  String get quran => 'Quran';
+  String get compass => id ? 'Kiblat' : 'Qibla';
+  String get nextPrayer => id ? 'Salat berikutnya' : 'Next prayer';
+  String get explore => id ? 'Baca & jelajahi' : 'Read & explore';
+  String get pageShort => id ? 'Hal.' : 'Page';
+  String get juzTab => 'Juz';
+  String get bySurah => id ? 'Pilih dari 114 surah' : 'Browse 114 surahs';
+  String get byJuz => id ? 'Pilih dari 30 juz' : 'Browse 30 juz';
+  String get lastRead => id ? 'Terakhir dibaca' : 'Last read';
+  String get continueReading => id ? 'Lanjutkan membaca' : 'Continue reading';
+  String get setPlace => id ? 'Atur lokasi untuk jadwal salat' : 'Set your location for prayer times';
   String get menu => id ? 'Menu' : 'Menu';
   String get learn => id ? 'Belajar' : 'Learn';
   String get learnAbout => id

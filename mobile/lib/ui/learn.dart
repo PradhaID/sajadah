@@ -5,6 +5,7 @@ import '../content/lessons.dart';
 import '../content/translation.dart';
 import '../words.dart';
 import 'guide.dart';
+import 'scene.dart';
 
 /// The six levels and their lessons, from the shared lessons pack.
 class LearnPage extends StatelessWidget {
@@ -28,7 +29,7 @@ class LearnPage extends StatelessWidget {
     final t = words, lang = appLanguage(), text = Theme.of(context).textTheme;
     final l = lessons;
     return Scaffold(
-      appBar: AppBar(title: Text(t.learn)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.learn)),
       body: l == null
           ? Center(
               child: Padding(
@@ -107,7 +108,7 @@ class LessonPage extends StatelessWidget {
           if (part.trim().isNotEmpty) part.trim(),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(x.title.pick(lang))),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(x.title.pick(lang))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [

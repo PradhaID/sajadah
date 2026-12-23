@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../words.dart';
+import 'scene.dart';
 
 /// Notes by day ("2026-12-22"), in the same form as the website's quran_date_marks, kept in the user folder.
 class DateMarks {
@@ -136,7 +137,7 @@ class _CalendarPageState extends State<CalendarPage> {
     final blank = first.weekday % 7; // Sunday first, as on the website
     final days = t.shortWeekdays;
     return Scaffold(
-      appBar: AppBar(title: Text(t.calendar)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.calendar)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -176,20 +177,23 @@ class _CalendarPageState extends State<CalendarPage> {
                           ? theme.colorScheme.primaryContainer
                           : null,
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('$d', style: text.titleSmall),
-                        if (hijri != null && d <= hijri!.days.length)
-                          Text(arabicDigits(hijri!.days[d - 1]), style: text.bodySmall),
-                        if (marks.values.containsKey(keyOf(d)))
-                          Container(
-                            width: 5,
-                            height: 5,
-                            margin: const EdgeInsets.only(top: 2),
-                            decoration: BoxDecoration(color: theme.colorScheme.primary, shape: BoxShape.circle),
-                          ),
-                      ],
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('$d', style: text.titleSmall),
+                          if (hijri != null && d <= hijri!.days.length)
+                            Text(arabicDigits(hijri!.days[d - 1]), style: text.bodySmall),
+                          if (marks.values.containsKey(keyOf(d)))
+                            Container(
+                              width: 5,
+                              height: 5,
+                              margin: const EdgeInsets.only(top: 2),
+                              decoration: BoxDecoration(color: theme.colorScheme.primary, shape: BoxShape.circle),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

@@ -68,7 +68,12 @@ func New(release *quran.Release) (*Server, error) {
 		return nil, err
 	}
 	s.assets["madina.woff2"] = asset{"font/woff2", font, "/static/" + quran.Hash(font)[:12] + "/madina.woff2"}
-	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml", "logo.png": "image/png"} {
+	pattern, err := files.ReadFile("static/pattern.svg")
+	if err != nil {
+		return nil, err
+	}
+	s.assets["pattern.svg"] = asset{"image/svg+xml", pattern, "/static/" + quran.Hash(pattern)[:12] + "/pattern.svg"}
+	for name, kind := range map[string]string{"app.css": "text/css; charset=utf-8", "reader.js": "text/javascript; charset=utf-8", "icon.svg": "image/svg+xml"} {
 		data, err := files.ReadFile("static/" + name)
 		if err != nil {
 			return nil, err
@@ -76,6 +81,7 @@ func New(release *quran.Release) (*Server, error) {
 		if name == "app.css" {
 			data = append(data, s.ruleColours()...)
 			data = fmt.Appendf(data, "@font-face{font-family:Madina;src:url(%s) format(\"woff2\");font-display:swap}\n", s.assets["madina.woff2"].url)
+			data = fmt.Appendf(data, ":root{--pattern:url(%s)}\n", s.assets["pattern.svg"].url)
 		}
 		s.assets[name] = asset{kind, data, "/static/" + quran.Hash(data)[:12] + "/" + name}
 	}
@@ -101,6 +107,13 @@ func New(release *quran.Release) (*Server, error) {
 			}
 		}
 	}
+	// Share images are kept as long, at addresses with the same version.
+	rows, _ := s.shareRows(quran.Key{Surah: 1, Ayah: 1})
+	picture, err := s.drawShare(rows)
+	if err != nil {
+		return nil, err
+	}
+	sample.Write(picture)
 	s.version = release.Version + "-" + quran.Hash(sample.Bytes())[:12]
 	s.index = newIndex(release)
 	texts, err := readInfo()
@@ -136,7 +149,7 @@ func New(release *quran.Release) (*Server, error) {
 	}
 	for path, name := range map[string]string{
 		"/apple-touch-icon.png": "apple-touch-icon.png", "/img/favicon/apple-touch-icon.png": "apple-touch-icon.png",
-		"/img/favicon/favicon-96x96.png": "favicon-96x96.png", "/img/favicon/favicon.svg": "favicon-old.svg",
+		"/img/favicon/favicon-96x96.png": "favicon-96x96.png", "/img/favicon/favicon.svg": "icon.svg",
 		"/img/favicon/web-app-manifest-192x192.png": "icon-192.png", "/img/favicon/web-app-manifest-512x512.png": "icon-512.png",
 	} {
 		kind := "image/png"

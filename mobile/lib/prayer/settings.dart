@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import '../words.dart';
 import 'times.dart';
 
@@ -9,6 +11,8 @@ class PrayerSettings {
   PrayerSettings(this.file, this.values);
   final File file;
   final Map<String, dynamic> values;
+
+  PrayerSettings.empty() : this(File(''), {});
 
   static PrayerSettings open(Directory user) {
     final f = File('${user.path}/prayer.json');
@@ -19,10 +23,14 @@ class PrayerSettings {
     }
   }
 
+  /// Changes with every save, so that a screen behind the one in use shows the new times.
+  static final changes = ValueNotifier(0);
+
   void _save() {
     file.parent.createSync(recursive: true);
     final tmp = File('${file.path}.tmp')..writeAsStringSync(jsonEncode(values), flush: true);
     tmp.renameSync(file.path);
+    changes.value++;
   }
 
   /// Where the reader was last found, or null before the first time.

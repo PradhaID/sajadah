@@ -2,21 +2,26 @@
 @source "../templates";
 
 @theme {
+  /* The owner's redesign, the same set as the app (mobile/lib/ui/palette.dart, decision 0013). Soft and gold are darker than
+     the design's #77766b and #c5a04b, which are too pale for small text on the desk; the design's gold is gold-line. */
   /* Warm paper around the page, as on the old site. The page itself stays nearly white (dark: deep green-grey), because the
      tajweed colours in content/colours.json were checked for contrast against those. */
-  --color-desk: light-dark(#f5eee0, #101310);
+  --color-desk: light-dark(#f8f3e8, #101310);
   --color-paper: light-dark(#fffcf5, #181c18);
-  --color-ink: light-dark(#1d1b16, #ece7da);
-  --color-soft: light-dark(#5d5546, #b0b5a8);
-  --color-line: light-dark(#e6dcc8, #303630);
+  --color-ink: light-dark(#252b25, #ece7da);
+  --color-soft: light-dark(#6b6a60, #b0b5a8);
+  --color-line: light-dark(#e9e1cf, #303630);
   --color-control: light-dark(#8c7b5c, #7d887d);
-  --color-raised: light-dark(#f3ebda, #222822);
-  --color-brand: light-dark(#0b6b4f, #6fd3b1);
-  --color-brand-deep: light-dark(#064e3b, #0d2b22);
+  --color-raised: light-dark(#f1ead9, #222822);
+  --color-brand: light-dark(#075640, #6fd3b1);
+  --color-brand-deep: light-dark(#064333, #0d2b22);
   --color-on-brand: light-dark(#ffffff, #06281d);
-  --color-gold: light-dark(#9a7421, #d9b55a);
+  --color-gold: light-dark(#8a6a1e, #d9b55a);
+  --color-brand-light: light-dark(#12805f, #17513f);
+  --color-gold-line: #c5a04b;
+  --color-tint: light-dark(#e0ebcf, #1f3a2c);
   --color-chosen: light-dark(#fbf4e2, #2c291c);
-  --shadow-page: 0 1px 2px rgb(60 45 20 / .06), 0 8px 24px -12px rgb(60 45 20 / .18);
+  --shadow-page: 0 1px 2px rgb(37 43 37 / .07), 0 8px 24px -12px rgb(37 43 37 / .2);
 }
 
 @layer base {
@@ -40,6 +45,9 @@
   /* The top bar: a rounded green band, as on the old site. */
   .topbar { @apply sticky top-0 z-10 px-3 pt-3; }
   .topbar-in { @apply mx-auto flex max-w-5xl items-center gap-2 rounded-2xl bg-brand-deep py-2 ps-3 pe-2 text-white; box-shadow: var(--shadow-page); }
+  /* The green ground of the headers: a gradation, under a fine star pattern (--pattern comes from server.go). */
+  :is(.topbar-in, .readerbar, .hero) { --deep: color-mix(in oklab, var(--color-brand-deep), black 25%); }
+  .topbar-in { background-image: var(--pattern), linear-gradient(to bottom, var(--deep), var(--color-brand-deep)); background-position: center; }
   .brand { @apply flex min-h-11 flex-1 items-center gap-2 font-semibold no-underline hover:no-underline; }
   .brand img { @apply size-7 rounded-lg; }
   .toplinks { @apply flex items-center gap-1 text-sm; }
@@ -58,7 +66,7 @@
   /* The reader fills the window. Pages lie side by side, right to left, and each scrolls up and down by itself. */
   .reader { @apply flex h-dvh flex-col; }
   .reader > main { @apply relative min-h-0 flex-1 outline-none; }
-  .readerbar { @apply mx-2 mt-2 rounded-2xl bg-brand-deep text-white; box-shadow: var(--shadow-page); }
+  .readerbar { @apply mx-2 mt-2 rounded-2xl bg-brand-deep text-white; box-shadow: var(--shadow-page); background-image: linear-gradient(to bottom, var(--deep), var(--color-brand-deep)); }
   .readerbar .field { @apply min-h-10 border-transparent bg-white/12 text-white placeholder:text-white/70; }
   .reader > nav { @apply justify-between; }
   .reader > nav output { @apply text-center text-sm text-soft tabular-nums; }
@@ -191,11 +199,15 @@
   .legend li::before { content: ""; background: var(--rule); @apply size-4 flex-none rounded-full; }
 
   .home { @apply mx-auto grid max-w-5xl gap-6 px-4 py-6; }
-  .hero { @apply grid gap-4 rounded-3xl bg-brand-deep p-6 text-white sm:p-8; background-image: radial-gradient(circle at 90% 10%, rgb(217 181 90 / .25), transparent 45%); }
+  .hero { @apply relative isolate grid gap-4 overflow-hidden rounded-3xl bg-brand-deep px-6 pt-32 pb-6 text-white sm:px-8 sm:pb-8; box-shadow: var(--shadow-page);
+    background-image: radial-gradient(circle at 80% 75%, rgb(197 160 75 / .3), transparent 55%), var(--pattern), linear-gradient(to bottom, var(--deep), var(--color-brand-deep) 45%, var(--color-brand-light)); }
+  /* The moon and lanterns on the left, one mosque on the right, behind the words. */
+  .scene-sky { @apply absolute top-0 left-2 -z-10 h-28 w-auto sm:left-4; fill: none; }
+  .scene-mosque { @apply absolute right-2 bottom-0 -z-10 h-44 w-auto sm:right-6 sm:h-52; fill: var(--deep); }
   .hero h1 { @apply text-3xl sm:text-4xl; }
-  .hero .field { @apply border-transparent bg-white text-[#1d1b16]; }
-  .hero .button.primary { @apply bg-[#d9b55a] text-[#1d1b16] hover:bg-[#e4c46c]; }
-  .hero :is(#continue a, #keep-learning) { @apply bg-white/12 text-white border-white/30; }
+  .hero .field { @apply border-transparent bg-white text-[#252b25]; }
+  .hero .button.primary { @apply bg-[#d5ad4f] text-[#252b25] hover:bg-[#e3c77c]; }
+  .hero :is(#continue a, #keep-learning) { @apply bg-black/25 text-white border-white/50 hover:bg-black/40; } /* white text needs a darker ground than the light end of the gradation */
   .home h1 { @apply text-2xl font-semibold text-balance; }
   .home h2 { @apply mb-3 text-lg font-semibold; }
   .cards { @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-3; }
@@ -212,7 +224,7 @@
   .sidebar { @apply hidden px-3 pt-4 target:block lg:sticky lg:top-24 lg:block lg:self-start lg:px-0 lg:pt-6; }
   :is(.sidebar, .sidelinks) ul { @apply grid gap-1; }
   :is(.sidebar, .sidelinks) a { @apply flex min-h-11 items-center gap-3 rounded-xl px-3 text-soft no-underline hover:bg-raised hover:text-ink hover:no-underline; }
-  :is(.sidebar, .sidelinks) a[aria-current="page"] { @apply bg-chosen font-semibold text-ink; box-shadow: inset 3px 0 0 var(--color-brand); }
+  :is(.sidebar, .sidelinks) a[aria-current="page"] { @apply bg-tint font-semibold text-ink; box-shadow: inset 3px 0 0 var(--color-brand); }
   :is(.sidebar, .sidelinks) .icon { @apply size-5 shrink-0; }
   .drawer-more { @apply mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm text-soft; }
   .drawer-more a { @apply underline; }
@@ -233,7 +245,8 @@
   .month td { @apply p-0.5; }
   .month button { @apply relative flex aspect-square w-full sm:aspect-[3/2] lg:aspect-[2/1] cursor-pointer flex-col items-center justify-center rounded-lg leading-tight hover:bg-raised; }
   .month button small { @apply text-[0.7em] text-soft; }
-  .month button[aria-current="date"] { @apply bg-chosen font-semibold; }
+  .month button[aria-current="date"] { @apply bg-tint font-semibold; }
+  .month button[aria-current="date"] small { @apply text-ink; }
   .month button.noted::after { content: ""; @apply absolute bottom-1 size-1.5 rounded-full bg-brand; }
   #marks li { @apply border-t border-line py-2; }
   #marks button { @apply cursor-pointer text-start underline; }
@@ -247,7 +260,7 @@
 
 /* A rule colour is used only while tajweed colours are on. The values follow this file, from the page pack. */
 html:not([data-tajweed="off"]) .mushaf use[class] { fill: var(--rule); }
-@media (forced-colors: active) { .topbar-in, .readerbar, .hero { border: 1px solid CanvasText; } .mushaf, .mushaf use[class], .mushaf text.head, .mushaf text.head-ar { fill: CanvasText; } }
+@media (forced-colors: active) { .scene-sky, .scene-mosque { display: none; } .topbar-in, .readerbar, .hero { border: 1px solid CanvasText; } .mushaf, .mushaf use[class], .mushaf text.head, .mushaf text.head-ar { fill: CanvasText; } }
 
 /* Notes drawer: a modal dialog filling the viewport, with a sheet on the left and a spacer; snapping between them
    opens and closes it. */

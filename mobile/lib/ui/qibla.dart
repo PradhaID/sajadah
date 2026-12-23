@@ -10,6 +10,7 @@ import '../prayer/settings.dart';
 import '../words.dart';
 import 'palette.dart';
 import 'place.dart';
+import 'scene.dart';
 
 const _compass = EventChannel('sajadah/compass');
 
@@ -93,6 +94,7 @@ class _QiblaPageState extends State<QiblaPage> with WidgetsBindingObserver, Plac
     if (at != null) _listen();
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const BarArt(),
         title: Text(words.qibla),
         actions: [
           if (at != null)
@@ -120,7 +122,7 @@ class _QiblaPageState extends State<QiblaPage> with WidgetsBindingObserver, Plac
     final status = turn == null ? '${qibla.round()}°' : (facing ? t.qiblaFacing : t.qiblaTurn(turn));
     final dial = LayoutBuilder(
       builder: (context, box) {
-        final side = min(min(box.maxWidth, MediaQuery.sizeOf(context).height * .6), 380.0);
+        final side = min(min(box.maxWidth, MediaQuery.sizeOf(context).height * .5), 380.0);
         return Center(
           child: ExcludeSemantics(
             child: CustomPaint(
@@ -133,22 +135,45 @@ class _QiblaPageState extends State<QiblaPage> with WidgetsBindingObserver, Plac
     );
     final details = Column(
       children: [
-        Text(
-          status,
-          textAlign: TextAlign.center,
-          style: text.headlineSmall?.copyWith(color: facing ? p.brand : p.ink, fontWeight: FontWeight.w600),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  status,
+                  textAlign: TextAlign.center,
+                  style: text.headlineSmall?.copyWith(color: p.brand, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  t.qiblaDetail(qibla.toStringAsFixed(1), distanceToKaaba(at.lat, at.lng).round().toString()),
+                  textAlign: TextAlign.center,
+                  style: text.bodyMedium,
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          t.qiblaDetail(qibla.toStringAsFixed(1), distanceToKaaba(at.lat, at.lng).round().toString()),
-          textAlign: TextAlign.center,
-          style: text.bodyMedium?.copyWith(color: p.soft),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          place.isEmpty ? '${at.lat.toStringAsFixed(3)}, ${at.lng.toStringAsFixed(3)}' : place.take(3).join(', '),
-          textAlign: TextAlign.center,
-          style: text.bodyMedium?.copyWith(color: p.soft),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          decoration: BoxDecoration(color: p.raised, borderRadius: BorderRadius.circular(14)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.place, size: 20, color: p.brand),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  place.isEmpty
+                      ? '${at.lat.toStringAsFixed(3)}, ${at.lng.toStringAsFixed(3)}'
+                      : place.take(3).join(', '),
+                ),
+              ),
+            ],
+          ),
         ),
         for (final note in [warning, problem])
           if (note != null)
@@ -171,19 +196,24 @@ class _QiblaPageState extends State<QiblaPage> with WidgetsBindingObserver, Plac
       ],
     );
     final wide = MediaQuery.orientationOf(context) == Orientation.landscape;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: wide
-            ? Row(
-                children: [
-                  Expanded(child: dial),
-                  const SizedBox(width: 24),
-                  Expanded(child: details),
-                ],
-              )
-            : Column(children: [dial, const SizedBox(height: 24), details]),
-      ),
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        const ArchTop(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+          child: wide
+              ? Row(
+                  children: [
+                    Expanded(child: dial),
+                    const SizedBox(width: 24),
+                    Expanded(child: details),
+                  ],
+                )
+              : Column(children: [dial, const SizedBox(height: 20), details]),
+        ),
+        Skyline(color: p.tint, back: p.tint.withValues(alpha: .5)),
+      ],
     );
   }
 }
@@ -246,7 +276,10 @@ class _Dial extends CustomPainter {
           ),
           textDirection: TextDirection.ltr,
         )..layout();
-        letter.paint(canvas, Offset(-letter.width / 2, -r * .84));
+        // Upright at any turn of the dial.
+        canvas.translate(0, -r * .77);
+        canvas.rotate(-(i * 90 - heading) * pi / 180);
+        letter.paint(canvas, Offset(-letter.width / 2, -letter.height / 2));
         letter.dispose();
       });
     }

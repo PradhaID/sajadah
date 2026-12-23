@@ -1,6 +1,6 @@
 {{template "top" .}}
 <main id="main" class="home" data-prefix="{{.Prefix}}" data-label="{{.Words.Page}}">
-<section class="hero"><h1>{{.Tagline}}</h1>
+<section class="hero">{{template "scene"}}<h1>{{.Tagline}}</h1>
 <form action="{{.Prefix}}/go" class="flex gap-2"><input type="search" name="q" required aria-label="{{.GoHint}}" placeholder="{{.GoHint}}" class="field"><button class="button primary">{{.Go}}</button></form>
 <p class="flex flex-wrap gap-2"><span id="continue" hidden><a class="button">{{.Continue}}: <span></span></a></span><a id="keep-learning" class="button" data-script hidden>{{.KeepLearning}}</a></p></section>
 <section aria-labelledby="surahs"><h2 id="surahs">{{.Surah}}</h2>

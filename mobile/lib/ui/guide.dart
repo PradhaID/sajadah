@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../content/core.dart';
 import '../content/translation.dart';
 import '../words.dart';
+import 'scene.dart';
 
 /// Opens the reader at an ayah ("2:255").
 typedef OpenAyah = void Function(String key);
@@ -36,7 +37,7 @@ class TajweedGuidePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = words;
     return Scaffold(
-      appBar: AppBar(title: Text(t.guide)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.guide)),
       body: ListView(
         children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: Text(t.guideAbout)),
@@ -91,7 +92,7 @@ class AyahList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(title)),
       body: ListView.builder(
         itemCount: ayat.length.clamp(0, 200),
         itemBuilder: (context, i) {
@@ -154,7 +155,7 @@ class WaqfPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = words;
     return Scaffold(
-      appBar: AppBar(title: Text(t.signs)),
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.signs)),
       body: ListView(
         children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: Text(t.signsAbout)),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -15,6 +16,7 @@ import 'content/translation.dart';
 import 'ui/calendar.dart';
 import 'ui/contents.dart';
 import 'ui/guide.dart';
+import 'ui/home.dart';
 import 'ui/learn.dart';
 import 'ui/about.dart';
 import 'ui/page_painter.dart';
@@ -27,6 +29,7 @@ import 'ui/web_icons.dart';
 import 'prayer/alerts.dart';
 import 'prayer/settings.dart';
 import 'words.dart';
+import 'ui/scene.dart';
 
 /// Where packs are downloaded from. A debug build can point at a computer: --dart-define=CONTENT_URL=http://127.0.0.1:8765/packs/
 const contentUrl = String.fromEnvironment('CONTENT_URL', defaultValue: 'https://quran.pradha.id/packs/');
@@ -313,8 +316,7 @@ class _StartState extends State<Start> {
   Widget build(BuildContext context) {
     final t = words;
     if (core != null && pages != null) {
-      return Reader(
-        key: ValueKey('${pages!.weight} ${translation!.id}'),
+      return Shell(
         onSettings: change,
         core: core!,
         pages: pages!,
@@ -334,6 +336,11 @@ class _StartState extends State<Start> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.asset('assets/icon.png', width: 96, height: 96),
+              ),
+              const SizedBox(height: 16),
               Text(t.title, style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 12),
               Text(t.firstRun, textAlign: TextAlign.center),
@@ -361,9 +368,9 @@ class _StartState extends State<Start> {
   }
 }
 
-/// The printed pages, turned right to left like a mushaf.
-class Reader extends StatefulWidget {
-  const Reader({
+/// The four places at the bottom of the screen, and the menu beside them.
+class Shell extends StatefulWidget {
+  const Shell({
     super.key,
     required this.core,
     required this.pages,
@@ -385,42 +392,110 @@ class Reader extends StatefulWidget {
   final Notes notes;
   final Bookmarks bookmarks;
   @override
-  State<Reader> createState() => _ReaderState();
+  State<Shell> createState() => _ShellState();
 }
 
-class _ReaderState extends State<Reader> {
-  late final paths = GlyphPaths(widget.pages);
-  late final controller = PageController(initialPage: widget.settings.page - 1);
-  late int current = widget.settings.page;
-  final drawn = <int, List<DrawnLine>>{};
+class _ShellState extends State<Shell> {
+  final scaffold = GlobalKey<ScaffoldState>();
+  var reader = GlobalKey<_ReaderState>();
+  int tab = 0; // home, Quran, qibla, calendar
+  bool menuOpen = false;
 
-  List<DrawnLine> lines(int n) => drawn[n] ??= widget.pages.page(n);
-
-  final boxes = <int, List<WordBox>>{};
-  List<WordBox> boxesOf(int n) => boxes[n] ??= wordBoxes(
-    lines(n),
-    paths,
-    (line, words) => widget.core.lineAyat(widget.core.lines[n - 1][line], words),
-  );
+  // Other letters or another translation need a new reader; the tab in use stays.
+  @override
+  void didUpdateWidget(Shell old) {
+    super.didUpdateWidget(old);
+    if (old.core != widget.core || old.pages != widget.pages || old.translation != widget.translation) {
+      reader = GlobalKey<_ReaderState>();
+      _index = null;
+    }
+  }
 
   SearchIndex? _index;
   SearchIndex get index => _index ??= SearchIndex(widget.core, widget.translation.ayat, widget.translation.language);
 
-  /// Opens the page of an ayah and marks it.
-  void goTo(String key) {
-    final [s, a] = key.split(':').map(int.parse).toList();
-    final page = widget.core.pageOf(widget.core.indexOf(s, a));
-    controller.jumpToPage(page - 1);
-    setState(() => chosen = key);
+  /// Closes the menu and shows one of the four places.
+  void show(int to) {
+    Navigator.pop(context);
+    setState(() => tab = to);
   }
 
-  Future<void> openContents() async {
+  void go(Widget Function() page) => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page()));
+
+  Future<void> switchLanguage() async {
+    final ok = await widget.onSettings('language', appLanguage() == 'id' ? 'en' : 'id');
+    if (!ok && mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(words.offline)));
+  }
+
+  void openSettings() => go(
+    () => SettingsPage(
+      values: widget.settings.values,
+      credits: widget.core.credits,
+      user: widget.user,
+      onChange: (k, v) async {
+        final ok = await widget.onSettings(k, v);
+        if (mounted) setState(() {});
+        return ok;
+      },
+    ),
+  );
+
+  Widget bookmarksPage() {
+    final t = words;
+    return Scaffold(
+      appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.bookmarks)),
+      body: widget.bookmarks.keys.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Text(t.noBookmarks, textAlign: TextAlign.center),
+              ),
+            )
+          : ListView(
+              children: [
+                for (final k in widget.bookmarks.keys)
+                  ListTile(
+                    leading: const Icon(Icons.bookmark),
+                    title: Text('${widget.core.surahs[int.parse(k.split(':')[0]) - 1].latin} $k'),
+                    subtitle: Text(
+                      widget.translation.ayat[widget.core.indexOf(
+                        int.parse(k.split(':')[0]),
+                        int.parse(k.split(':')[1]),
+                      )],
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () => openAyah(k),
+                  ),
+              ],
+            ),
+    );
+  }
+
+  Widget learnPage() {
+    final colours = widget.pages.colours, dark = widget.pages.dark;
+    return ValueListenableBuilder(
+      valueListenable: widget.lessons,
+      builder: (_, l, _) => LearnPage(
+        lessons: l,
+        core: widget.core,
+        translation: widget.translation,
+        colours: colours,
+        dark: dark,
+        open: openAyah,
+      ),
+    );
+  }
+
+  /// Opens the contents on a tab (0 surah, 1 juz, 2 search), then the ayah chosen there.
+  Future<void> openContents([int tab = 0]) async {
     final key = await Navigator.push<String>(
       context,
       MaterialPageRoute(
         builder: (_) => Contents(
           core: widget.core,
           translation: widget.translation,
+          tab: tab,
           index: () => index,
           bookmarks: widget.bookmarks.keys,
           notes: widget.notes.values,
@@ -428,13 +503,14 @@ class _ReaderState extends State<Reader> {
         ),
       ),
     );
-    if (key != null) goTo(key);
+    if (key != null) openAyah(key);
   }
 
   /// Goes back to the reader from any screen and opens an ayah there.
   void openAyah(String key) {
     Navigator.popUntil(context, (r) => r.isFirst);
-    goTo(key);
+    setState(() => tab = 1);
+    reader.currentState?.goTo(key);
   }
 
   void push(Widget Function() page) {
@@ -450,8 +526,18 @@ class _ReaderState extends State<Reader> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
-          child: Text(t.title, style: Theme.of(context).textTheme.titleMedium),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset('assets/icon.png', width: 40, height: 40),
+              ),
+              const SizedBox(width: 12),
+              Text(t.title, style: Theme.of(context).textTheme.titleLarge),
+            ],
+          ),
         ),
+        ListTile(leading: const Icon(Icons.home_outlined), title: Text(t.home), onTap: () => show(0)),
         ListTile(
           leading: const Icon(Icons.menu_book),
           title: Text(t.contents),
@@ -463,54 +549,9 @@ class _ReaderState extends State<Reader> {
         ListTile(
           leading: const Icon(Icons.bookmark_border),
           title: Text(t.bookmarks),
-          onTap: () => push(
-            () => Scaffold(
-              appBar: AppBar(title: Text(t.bookmarks)),
-              body: widget.bookmarks.keys.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Text(t.noBookmarks, textAlign: TextAlign.center),
-                      ),
-                    )
-                  : ListView(
-                      children: [
-                        for (final k in widget.bookmarks.keys)
-                          ListTile(
-                            leading: const Icon(Icons.bookmark),
-                            title: Text('${widget.core.surahs[int.parse(k.split(':')[0]) - 1].latin} $k'),
-                            subtitle: Text(
-                              widget.translation.ayat[widget.core.indexOf(
-                                int.parse(k.split(':')[0]),
-                                int.parse(k.split(':')[1]),
-                              )],
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            onTap: () => openAyah(k),
-                          ),
-                      ],
-                    ),
-            ),
-          ),
+          onTap: () => push(bookmarksPage),
         ),
-        ListTile(
-          leading: const Icon(Icons.school),
-          title: Text(t.learn),
-          onTap: () => push(
-            () => ValueListenableBuilder(
-              valueListenable: widget.lessons,
-              builder: (_, l, _) => LearnPage(
-                lessons: l,
-                core: widget.core,
-                translation: widget.translation,
-                colours: colours,
-                dark: dark,
-                open: openAyah,
-              ),
-            ),
-          ),
-        ),
+        ListTile(leading: const Icon(Icons.school), title: Text(t.learn), onTap: () => push(learnPage)),
         ListTile(
           leading: const Icon(Icons.palette_outlined),
           title: Text(t.guide),
@@ -529,21 +570,16 @@ class _ReaderState extends State<Reader> {
           title: Text(t.signs),
           onTap: () => push(() => WaqfPage(core: widget.core, translation: widget.translation, open: openAyah)),
         ),
-        ListTile(
-          leading: const WebIconView(WebIcon.calendar),
-          title: Text(t.calendar),
-          onTap: () => push(() => CalendarPage(user: widget.user)),
-        ),
+        ListTile(leading: const WebIconView(WebIcon.calendar), title: Text(t.calendar), onTap: () => show(3)),
         ListTile(
           leading: const Icon(Icons.schedule),
           title: Text(t.prayerTimes),
-          onTap: () => push(() => PrayerPage(user: widget.user)),
+          onTap: () {
+            Navigator.pop(context);
+            openPrayer(context, widget.user);
+          },
         ),
-        ListTile(
-          leading: const Icon(Icons.explore_outlined),
-          title: Text(t.qibla),
-          onTap: () => push(() => QiblaPage(user: widget.user)),
-        ),
+        ListTile(leading: const Icon(Icons.explore_outlined), title: Text(t.qibla), onTap: () => show(2)),
         const Divider(indent: 16, endIndent: 16),
         ListTile(
           leading: const Icon(Icons.draw),
@@ -574,7 +610,7 @@ class _ReaderState extends State<Reader> {
       context,
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
-          appBar: AppBar(title: Text(t.notes)),
+          appBar: AppBar(flexibleSpace: const BarArt(), title: Text(t.notes)),
           body: notes.isEmpty
               ? Center(
                   child: Padding(
@@ -595,6 +631,149 @@ class _ReaderState extends State<Reader> {
         ),
       ),
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = words;
+    final wide = MediaQuery.orientationOf(context) == Orientation.landscape;
+    void menuTap() => scaffold.currentState?.openDrawer();
+    return PopScope(
+      canPop: tab == 0 || menuOpen, // Back closes the menu, then goes home, then leaves the app
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) setState(() => tab = 0);
+      },
+      child: Scaffold(
+        key: scaffold,
+        drawer: menu(),
+        onDrawerChanged: (open) => setState(() => menuOpen = open),
+        drawerEnableOpenDragGesture: false, // an edge drag turns pages and goes back
+        // The reader stays alive beside the others, at its page. The others start again when shown, so that the
+        // compass rests while it is not seen.
+        body: IndexedStack(
+          index: tab == 1 ? 0 : 1,
+          sizing: StackFit.expand,
+          children: [
+            Reader(
+              key: reader,
+              core: widget.core,
+              pages: widget.pages,
+              translation: widget.translation,
+              settings: widget.settings,
+              notes: widget.notes,
+              bookmarks: widget.bookmarks,
+              onLanguage: switchLanguage,
+              onMenu: menuTap,
+              onNotes: openNotes,
+              onSettings: openSettings,
+            ),
+            switch (tab) {
+              2 => QiblaPage(user: widget.user),
+              3 => CalendarPage(user: widget.user),
+              0 => HomePage(
+                user: widget.user,
+                core: widget.core,
+                page: widget.settings.page,
+                onMenu: menuTap,
+                onSettings: openSettings,
+                onRead: () => setState(() => tab = 1),
+                onContents: openContents,
+                more: [
+                  (icon: Icons.school, label: t.learn, open: () => go(learnPage)),
+                  (icon: Icons.bookmark, label: t.bookmarks, open: () => go(bookmarksPage)),
+                  (icon: Icons.edit_note, label: t.notes, open: openNotes),
+                  (icon: Icons.draw, label: t.writingShort, open: () => go(() => TracingPage(user: widget.user))),
+                ],
+              ),
+              _ => const SizedBox(),
+            },
+          ],
+        ),
+        // Not while reading: a page needs the height for its fifteen lines.
+        bottomNavigationBar: tab == 1
+            ? null
+            : NavigationBar(
+                height: wide ? 48 : 64,
+                labelBehavior: wide
+                    ? NavigationDestinationLabelBehavior.alwaysHide
+                    : NavigationDestinationLabelBehavior.alwaysShow,
+                selectedIndex: tab,
+                onDestinationSelected: (i) => setState(() => tab = i),
+                destinations: [
+                  NavigationDestination(
+                    icon: const Icon(Icons.home_outlined),
+                    selectedIcon: const Icon(Icons.home),
+                    label: t.home,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.menu_book_outlined),
+                    selectedIcon: const Icon(Icons.menu_book),
+                    label: t.quran,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.explore_outlined),
+                    selectedIcon: const Icon(Icons.explore),
+                    label: t.compass,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.calendar_month_outlined),
+                    selectedIcon: const Icon(Icons.calendar_month),
+                    label: t.calendar,
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// The printed pages, turned right to left like a mushaf.
+class Reader extends StatefulWidget {
+  const Reader({
+    super.key,
+    required this.core,
+    required this.pages,
+    required this.translation,
+    required this.settings,
+    required this.notes,
+    required this.bookmarks,
+    required this.onLanguage,
+    required this.onMenu,
+    required this.onNotes,
+    required this.onSettings,
+  });
+  final VoidCallback onLanguage, onMenu, onNotes, onSettings;
+  final Core core;
+  final PageFile pages;
+  final Translation translation;
+  final Settings settings;
+  final Notes notes;
+  final Bookmarks bookmarks;
+  @override
+  State<Reader> createState() => _ReaderState();
+}
+
+class _ReaderState extends State<Reader> {
+  late final paths = GlyphPaths(widget.pages);
+  late final controller = PageController(initialPage: widget.settings.page - 1);
+  late int current = widget.settings.page;
+  final drawn = <int, List<DrawnLine>>{};
+
+  List<DrawnLine> lines(int n) => drawn[n] ??= widget.pages.page(n);
+
+  final boxes = <int, List<WordBox>>{};
+  List<WordBox> boxesOf(int n) => boxes[n] ??= wordBoxes(
+    lines(n),
+    paths,
+    (line, words) => widget.core.lineAyat(widget.core.lines[n - 1][line], words),
+  );
+
+  /// Opens the page of an ayah and marks it.
+  void goTo(String key) {
+    final [s, a] = key.split(':').map(int.parse).toList();
+    final page = widget.core.pageOf(widget.core.indexOf(s, a));
+    controller.jumpToPage(page - 1);
+    setState(() => chosen = key);
   }
 
   /// The chosen ayah, highlighted on its pages.
@@ -640,145 +819,131 @@ class _ReaderState extends State<Reader> {
     final t = words;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final count = widget.pages.pageCount;
-    return Scaffold(
-      drawer: menu(),
-      drawerEnableOpenDragGesture: false, // an edge drag turns pages and goes back
-      body: SafeArea(
-        child: Column(
-          children: [
-            // The website's reader bar: deep green with white icons and text, in light and dark themes.
-            Container(
-              margin: const EdgeInsets.fromLTRB(8, 6, 8, 2),
-              decoration: BoxDecoration(
-                color: Palette.of(Theme.of(context).brightness).brandDeep,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: IconTheme.merge(
-                data: const IconThemeData(color: Colors.white),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-                  child: Row(
-                    children: [
-                      Builder(
-                        builder: (context) => IconButton(
-                          icon: const WebIconView(WebIcon.menu),
-                          tooltip: t.menu,
-                          onPressed: () => Scaffold.of(context).openDrawer(),
-                        ),
-                      ),
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                surahOf(current).latin,
-                                style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            // The surah's Arabic name is its title, not Quran text.
-                            Text(
-                              surahOf(current).arabic,
-                              textDirection: TextDirection.rtl,
-                              style: Theme.of(context).textTheme.titleSmall
-                                  ?.copyWith(color: const Color(0xff9be3c6)), // brand on the deep green bar,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Text('$current', style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white)),
-                      // The language to switch to, as a flag, like the website's chip.
-                      IconButton(
-                        tooltip: t.switchLanguage,
-                        onPressed: () async {
-                          final ok = await widget.onSettings('language', appLanguage() == 'id' ? 'en' : 'id');
-                          if (!ok && context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(words.offline)));
-                          }
-                        },
-                        icon: Text(appLanguage() == 'id' ? '🇬🇧' : '🇮🇩', style: const TextStyle(fontSize: 20)),
-                      ),
-                      IconButton(icon: const WebIconView(WebIcon.notes), tooltip: t.notes, onPressed: openNotes),
-                      IconButton(
-                        icon: const WebIconView(WebIcon.settings),
-                        tooltip: t.settings,
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => SettingsPage(
-                              values: widget.settings.values,
-                              credits: widget.core.credits,
-                              user: widget.user,
-                              onChange: (k, v) async {
-                                final ok = await widget.onSettings(k, v);
-                                if (mounted) setState(() {});
-                                return ok;
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              // The website's reader bar: deep green with white icons and text, in light and dark themes.
+              Container(
+                margin: const EdgeInsets.fromLTRB(8, 6, 8, 2),
+                decoration: BoxDecoration(
+                  color: Palette.of(Theme.of(context).brightness).brandDeep,
+                  borderRadius: BorderRadius.circular(16),
                 ),
-              ),
-            ),
-            Expanded(
-              child: PageView.builder(
-                controller: controller,
-                reverse: true, // page 1 on the right, the next page comes from the left
-                itemCount: count,
-                onPageChanged: (i) {
-                  setState(() => current = i + 1);
-                  widget.settings.set('page', i + 1);
-                },
-                itemBuilder: (context, i) => Semantics(
-                  label: t.page(i + 1, count),
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
-                    decoration: BoxDecoration(
-                      color: Palette.of(Theme.of(context).brightness).paper,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    // The page fills the width times the chosen size, and scrolls when that is taller than the
-                    // screen, as in landscape. It is never shrunk to fit the height.
-                    child: LayoutBuilder(
-                      builder: (context, box) {
-                        final full = pageSize(widget.pages, lines(i + 1).length);
-                        final size = Size(box.maxWidth, box.maxWidth * widget.settings.size * full.height / full.width);
-                        return SingleChildScrollView(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTapUp: (d) => tapped(i + 1, d.localPosition, size),
-                            child: RepaintBoundary(
-                              child: CustomPaint(
-                                painter: PagePainter(
-                                  lines: lines(i + 1),
-                                  paths: paths,
-                                  dark: dark,
-                                  tajweed: widget.settings.values['tajweed'] as bool? ?? true,
-                                  heading: (s) => (widget.core.surahs[s - 1].latin, widget.core.surahs[s - 1].arabic),
-                                  marked: chosen == null ? const [] : bands(boxesOf(i + 1), chosen!),
+                child: IconTheme.merge(
+                  data: const IconThemeData(color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                    child: Row(
+                      children: [
+                        IconButton(icon: const WebIconView(WebIcon.menu), tooltip: t.menu, onPressed: widget.onMenu),
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  surahOf(current).latin,
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                size: size,
                               ),
-                            ),
+                              const SizedBox(width: 8),
+                              // The surah's Arabic name is its title, not Quran text.
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    surahOf(current).arabic,
+                                    textDirection: TextDirection.rtl,
+                                    style: Theme.of(context).textTheme.titleSmall
+                                        ?.copyWith(color: const Color(0xffe3c77c)),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        );
-                      },
+                        ),
+                        Text('$current', style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white)),
+                        // The language to switch to, as a flag, like the website's chip.
+                        IconButton(
+                          tooltip: t.switchLanguage,
+                          onPressed: widget.onLanguage,
+                          icon: Text(appLanguage() == 'id' ? '🇬🇧' : '🇮🇩', style: const TextStyle(fontSize: 20)),
+                        ),
+                        IconButton(icon: const WebIconView(WebIcon.notes), tooltip: t.notes, onPressed: widget.onNotes),
+                        IconButton(
+                          icon: const WebIconView(WebIcon.settings),
+                          tooltip: t.settings,
+                          onPressed: widget.onSettings,
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(t.page(current, count), style: Theme.of(context).textTheme.bodySmall),
-            ),
-          ],
+              Expanded(
+                child: PageView.builder(
+                  controller: controller,
+                  reverse: true, // page 1 on the right, the next page comes from the left
+                  itemCount: count,
+                  onPageChanged: (i) {
+                    setState(() => current = i + 1);
+                    widget.settings.set('page', i + 1);
+                  },
+                  itemBuilder: (context, i) => Semantics(
+                    label: t.page(i + 1, count),
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
+                      decoration: BoxDecoration(
+                        color: Palette.of(Theme.of(context).brightness).paper,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      // The page fills the width times the chosen size, and scrolls when that is taller than the
+                      // screen, as in landscape. It is never shrunk to fit the height.
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          final full = pageSize(widget.pages, lines(i + 1).length);
+                          final size = Size(
+                            box.maxWidth,
+                            box.maxWidth * widget.settings.size * full.height / full.width,
+                          );
+                          return SingleChildScrollView(
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTapUp: (d) => tapped(i + 1, d.localPosition, size),
+                              child: RepaintBoundary(
+                                child: CustomPaint(
+                                  painter: PagePainter(
+                                    lines: lines(i + 1),
+                                    paths: paths,
+                                    dark: dark,
+                                    tajweed: widget.settings.values['tajweed'] as bool? ?? true,
+                                    heading: (s) => (widget.core.surahs[s - 1].latin, widget.core.surahs[s - 1].arabic),
+                                    marked: chosen == null ? const [] : bands(boxesOf(i + 1), chosen!),
+                                  ),
+                                  size: size,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(t.page(current, count), style: Theme.of(context).textTheme.bodySmall),
+              ),
+            ],
+          ),
         ),
       ),
     );
