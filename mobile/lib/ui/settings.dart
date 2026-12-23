@@ -1,12 +1,17 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../content/core.dart';
 import '../content/translation.dart';
+import '../prayer/settings.dart';
 import '../words.dart';
+import 'prayer.dart';
 
 /// Reader settings. Each change is handed to [onChange], which downloads what it needs.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, required this.values, required this.onChange, this.credits = const []});
+  const SettingsPage({super.key, required this.values, required this.onChange, this.credits = const [], this.user});
+  final Directory? user;
   final Map<String, dynamic> values;
   final List<Credit> credits;
   final Future<bool> Function(String key, Object value) onChange;
@@ -122,6 +127,17 @@ class _SettingsPageState extends State<SettingsPage> {
               value: v['tajweed'] as bool? ?? true,
               onChanged: (on) => set('tajweed', on),
             ),
+            if (widget.user != null)
+              ListTile(
+                title: Text(t.prayerSettings),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => PrayerSettingsPage(settings: PrayerSettings.open(widget.user!)),
+                  ),
+                ),
+              ),
             heading(t.translationLabel),
             RadioGroup<String>(
               groupValue: translation,

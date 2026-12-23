@@ -19,9 +19,13 @@ import 'ui/learn.dart';
 import 'ui/about.dart';
 import 'ui/page_painter.dart';
 import 'ui/palette.dart';
+import 'ui/prayer.dart';
+import 'ui/qibla.dart';
 import 'ui/settings.dart';
 import 'ui/tracing.dart';
 import 'ui/web_icons.dart';
+import 'prayer/alerts.dart';
+import 'prayer/settings.dart';
 import 'words.dart';
 
 /// Where packs are downloaded from. A debug build can point at a computer: --dart-define=CONTENT_URL=http://127.0.0.1:8765/packs/
@@ -168,7 +172,16 @@ class _StartState extends State<Start> {
   @override
   void initState() {
     super.initState();
+    alertChannel.setMethodCallHandler((call) async {
+      if (call.method == 'tapped') await _tapped();
+    });
     _begin();
+  }
+
+  /// A tapped notification opens Prayer Times. When it also started the app, that comes before the Quran page.
+  Future<void> _tapped({bool animate = true}) async {
+    if (store == null || !await alertTapped() || !mounted) return; // while starting, _begin asks
+    openPrayer(context, store!.user, animate: animate);
   }
 
   Future<void> _begin() async {
@@ -177,6 +190,8 @@ class _StartState extends State<Start> {
     settings = Settings.open(store!.user);
     themeChoice.value = themeOf(settings!.values['theme']);
     languageChoice.value = settings!.values['language'] as String?;
+    unawaited(saveAlerts(PrayerSettings.open(store!.user)));
+    await _tapped(animate: false);
     final here = store!.installed(needed);
     if (here != null) return _open(here);
     await _ask();
@@ -241,6 +256,7 @@ class _StartState extends State<Start> {
       languageChoice.value = settings!.values['language'] as String?;
       return false;
     }
+    if (key == 'language') unawaited(saveAlerts(PrayerSettings.open(store!.user)));
     await _open(here);
     return true;
   }
@@ -518,6 +534,16 @@ class _ReaderState extends State<Reader> {
           title: Text(t.calendar),
           onTap: () => push(() => CalendarPage(user: widget.user)),
         ),
+        ListTile(
+          leading: const Icon(Icons.schedule),
+          title: Text(t.prayerTimes),
+          onTap: () => push(() => PrayerPage(user: widget.user)),
+        ),
+        ListTile(
+          leading: const Icon(Icons.explore_outlined),
+          title: Text(t.qibla),
+          onTap: () => push(() => QiblaPage(user: widget.user)),
+        ),
         const Divider(indent: 16, endIndent: 16),
         ListTile(
           leading: const Icon(Icons.draw),
@@ -684,6 +710,7 @@ class _ReaderState extends State<Reader> {
                             builder: (_) => SettingsPage(
                               values: widget.settings.values,
                               credits: widget.core.credits,
+                              user: widget.user,
                               onChange: (k, v) async {
                                 final ok = await widget.onSettings(k, v);
                                 if (mounted) setState(() {});

@@ -94,8 +94,8 @@ class Words {
       ? 'Sajadah adalah aplikasi gratis tanpa iklan untuk membaca Al-Quran dan belajar tajwid, dengan halaman, warna, terjemahan, dan pelajaran yang sama dengan situs quran.pradha.id. Setelah unduhan pertama, aplikasi bisa digunakan tanpa internet.'
       : 'Sajadah is a free app without ads for reading the Quran and learning tajweed, with the same pages, colours, translations and lessons as the quran.pradha.id website. After the first download it works without internet.';
   String get aboutData => id
-      ? 'Tidak ada akun, iklan, maupun pelacakan. Catatan dan pengaturan Anda hanya disimpan di ponsel ini.'
-      : 'No account, ads or tracking. Your notes and settings are stored only on this phone.';
+      ? 'Tidak ada akun, iklan, maupun pelacakan. Catatan, pengaturan, dan tempat Anda hanya disimpan di ponsel ini.'
+      : 'No account, ads or tracking. Your notes, settings and place are stored only on this phone.';
   String get privacy => id ? 'Kebijakan Privasi' : 'Privacy Policy';
   String get terms => id ? 'Syarat & Ketentuan' : 'Terms & Conditions';
   String get contact => id ? 'Kontak' : 'Contact';
@@ -219,4 +219,88 @@ class Words {
   String get pageSizeNote => id
       ? 'Halaman memenuhi lebar layar. Saat ponsel diputar, halaman menjadi besar dan bisa digulir ke bawah.'
       : 'Pages fill the width of the screen. With the phone turned sideways, pages are larger and scroll down.';
+  String get prayerTimes => id ? 'Jadwal Salat' : 'Prayer Times';
+  String get prayerSettings => id ? 'Pengaturan jadwal salat' : 'Prayer time settings';
+
+  /// In the order of the Prayer enum.
+  List<String> get prayers => id
+      ? const ['Imsak', 'Subuh', 'Terbit', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya']
+      : const ['Imsak', 'Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+  String get useLocation => id ? 'Gunakan lokasi saya' : 'Use my location';
+  String get locationWhy => id
+      ? 'Jadwal salat dan arah kiblat dihitung di ponsel ini dari lokasi Anda. Kami tidak menerima lokasi Anda. Untuk mencari nama desa atau kota, posisi Anda dikirim ke layanan peta Android (biasanya Google).'
+      : 'Prayer times and the qibla are worked out on this phone from your location. We never receive it. To find the name of your village or city, your position is sent to Android’s map service (usually Google).';
+  String get locating => id ? 'Mencari lokasi…' : 'Finding your location…';
+  String get updateLocation => id ? 'Perbarui lokasi' : 'Update location';
+  String get locationDenied => id
+      ? 'Izin lokasi belum diberikan. Izinkan lokasi untuk Sajadah di pengaturan ponsel, lalu coba lagi.'
+      : 'Location is not allowed yet. Allow location for Sajadah in the phone’s settings, then try again.';
+  String get locationOff =>
+      id ? 'Lokasi ponsel mati. Nyalakan, lalu coba lagi.' : 'The phone’s location is off. Turn it on, then try again.';
+  String get locationFailed => id
+      ? 'Lokasi tidak ditemukan. Coba lagi di dekat jendela atau di luar ruangan.'
+      : 'Your location was not found. Try again near a window or outdoors.';
+  String until(int hours, int minutes) =>
+      id ? '${hours > 0 ? '$hours jam ' : ''}$minutes menit lagi' : 'in ${hours > 0 ? '$hours h ' : ''}$minutes min';
+  String get method => id ? 'Metode perhitungan' : 'Calculation method';
+  String get methodAngles => id ? 'Sudut Subuh / Isya' : 'Fajr / Isha angle';
+  String get asrMethod => id ? 'Awal Ashar' : 'Start of Asr';
+  String get asrStandard => id ? 'Syafi’i, Maliki, Hanbali' : 'Shafi’i, Maliki, Hanbali';
+  String get asrHanafi => 'Hanafi';
+  String get adjustments => id ? 'Koreksi waktu (menit)' : 'Adjust times (minutes)';
+  String get adjustmentsNote => id
+      ? 'Tambah atau kurangi menit agar sesuai dengan jadwal masjid Anda.'
+      : 'Add or take away minutes to match your mosque’s timetable.';
+  String get resetAdjustments => id ? 'Hapus semua koreksi' : 'Clear all adjustments';
+  String minus(String p) => id ? 'Kurangi satu menit, $p' : 'One minute earlier, $p';
+  String plus(String p) => id ? 'Tambah satu menit, $p' : 'One minute later, $p';
+  String get kemenagNote => id
+      ? 'Dicocokkan dengan jadwal Kemenag 2026 di beberapa kota, tetapi bukan jadwal resmi. Selisih satu menit atau lebih bisa terjadi, karena Kemenag memakai satu titik acuan untuk setiap kota.'
+      : 'Matched to Kemenag’s 2026 timetable in several cities, but not the official timetable. It can differ by a minute or more, as Kemenag uses one reference point for each city.';
+  String get calculatedNote => id
+      ? 'Waktu ini hasil perhitungan. Utamakan jadwal masjid setempat.'
+      : 'These times are calculated. Your local mosque’s timetable comes first.';
+  String get estimatedNote => id
+      ? 'Di tempat ini senja berlangsung sangat lama pada tanggal ini, jadi Subuh atau Isya diperkirakan dari panjang malam.'
+      : 'Twilight lasts very long here on this date, so Fajr or Isha is estimated from the length of the night.';
+  String get noTimeNote => id
+      ? 'Matahari tidak terbit atau tidak terbenam di sini pada tanggal ini, jadi sebagian waktu tidak dapat dihitung.'
+      : 'The sun does not rise or set here on this date, so some times cannot be calculated.';
+  String get alerts => id ? 'Notifikasi waktu salat' : 'Prayer time notifications';
+  String get alertsNote => id
+      ? 'Bekerja tanpa internet. Jadwal 60 hari disimpan di ponsel setiap kali aplikasi dibuka.'
+      : 'Works without internet. 60 days of times are saved on the phone each time you open the app.';
+  String alertText(String p) => id ? 'Waktu salat $p telah tiba' : 'It is time to pray $p';
+  String get alertsEnd => id
+      ? 'Buka Sajadah untuk melanjutkan notifikasi waktu salat.'
+      : 'Open Sajadah to keep the prayer time notifications going.';
+  String get alertsDenied => id
+      ? 'Notifikasi untuk Sajadah belum diizinkan di ponsel ini.'
+      : 'Notifications for Sajadah are not allowed on this phone.';
+  String get alertsLate => id
+      ? 'Notifikasi bisa terlambat beberapa menit. Izinkan alarm agar tepat waktu.'
+      : 'Notifications can be some minutes late. Allow alarms to get them on time.';
+  String get phoneSettings => id ? 'Buka pengaturan' : 'Open settings';
+  String get qibla => id ? 'Arah Kiblat' : 'Qibla';
+
+  /// North, east, south and west on the compass.
+  List<String> get compassPoints => id ? const ['U', 'T', 'S', 'B'] : const ['N', 'E', 'S', 'W'];
+  String get qiblaFacing => id ? 'Anda menghadap kiblat' : 'You are facing the qibla';
+  String qiblaTurn(int degrees) {
+    final n = degrees.abs();
+    return id ? 'Putar $n° ke ${degrees > 0 ? 'kanan' : 'kiri'}' : 'Turn $n° to the ${degrees > 0 ? 'right' : 'left'}';
+  }
+
+  String qiblaDetail(String degrees, String km) =>
+      id ? '$degrees° dari utara sejati · $km km ke Ka’bah' : '$degrees° from true north · $km km to the Kaaba';
+  String get compassFlat => id ? 'Pegang ponsel mendatar.' : 'Hold the phone flat.';
+  String get compassWeak => id
+      ? 'Kompas kurang akurat. Gerakkan ponsel membentuk angka 8, dan jauhkan dari logam atau magnet.'
+      : 'The compass is not accurate now. Move the phone in a figure 8, away from metal and magnets.';
+  String get compassNone => id
+      ? 'Ponsel ini tidak memiliki sensor kompas. Gambar menunjukkan arah kiblat dengan utara di atas.'
+      : 'This phone has no compass sensor. The drawing shows the qibla with north at the top.';
+  String get qiblaNote => id
+      ? 'Kompas ponsel bisa meleset beberapa derajat. Casing bermagnet, mobil, dan rangka besi mengganggunya. Di masjid, ikuti arah safnya.'
+      : 'A phone compass can be some degrees off. Magnetic cases, cars and steel frames disturb it. In a mosque, follow its rows.';
 }

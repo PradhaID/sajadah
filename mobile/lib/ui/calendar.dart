@@ -36,12 +36,17 @@ class DateMarks {
 const _hijri = MethodChannel('sajadah/hijri');
 
 /// A month's Hijri days from the phone's Umm al-Qura calendar, or null where the phone has none.
-Future<({List<int> days, List<String> labels, String title})?> hijriMonth(int year, int month, String lang) async {
+Future<({List<int> days, List<int> months, List<String> labels, String title})?> hijriMonth(
+  int year,
+  int month,
+  String lang,
+) async {
   try {
     final r = await _hijri.invokeMapMethod<String, Object?>('month', {'year': year, 'month': month, 'lang': lang});
     if (r == null) return null;
     return (
       days: (r['days'] as List).cast<int>(),
+      months: (r['months'] as List).cast<int>(),
       labels: (r['labels'] as List).cast<String>(),
       title: r['title'] as String,
     );
@@ -64,7 +69,7 @@ class _CalendarPageState extends State<CalendarPage> {
   late final marks = DateMarks.open(widget.user);
   final now = DateTime.now();
   late int year = now.year, month = now.month;
-  ({List<int> days, List<String> labels, String title})? hijri;
+  ({List<int> days, List<int> months, List<String> labels, String title})? hijri;
 
   @override
   void initState() {

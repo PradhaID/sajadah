@@ -2,7 +2,7 @@
  "en": {
   "terms": {
    "title": "Terms & Conditions",
-   "intro": "Last updated: 22 December 2026",
+   "intro": "Last updated: 23 December 2026",
    "sections": [
     {
      "title": "Using this website and app",
@@ -10,7 +10,7 @@
     },
     {
      "title": "Accuracy",
-     "text": "We take care to show the Quran text and translations exactly as their publishers provide them. The tajweed colours have not been checked by a scholar yet. Mistakes are still possible, so please compare with a printed mushaf and learn recitation with a teacher. If you find a mistake, please tell us."
+     "text": "We take care to show the Quran text and translations exactly as their publishers provide them. The tajweed colours have not been checked by a scholar yet. Mistakes are still possible, so please compare with a printed mushaf and learn recitation with a teacher. If you find a mistake, please tell us. Prayer times in the app are calculated and are not an official timetable; follow your local mosque or authority where they differ. The qibla compass depends on the phone's sensors and can be some degrees off."
     },
     {
      "title": "Quran text",
@@ -125,11 +125,11 @@
   },
   "privacy": {
    "title": "Privacy Policy",
-   "intro": "Last updated: 22 December 2026. This policy covers the Quran Digital website (quran.pradha.id) and the Sajadah app for Android. Both are free, have no ads and need no account.",
+   "intro": "Last updated: 23 December 2026. This policy covers the Quran Digital website (quran.pradha.id) and the Sajadah app for Android. Both are free, have no ads and need no account.",
    "sections": [
     {
      "title": "What we collect",
-     "text": "We do not collect personal information. There are no accounts, no advertising, no analytics and no tracking."
+     "text": "We do not collect personal information. There are no accounts, no advertising, no analytics and no tracking. If you use prayer times or the qibla compass, your location stays on your phone, except for a lookup of the place name described below."
     },
     {
      "title": "On the website",
@@ -144,11 +144,22 @@
      "title": "In the app",
      "text": "What you save stays on your phone:",
      "items": [
-      "Your notes, bookmarks, calendar notes, last-read page and settings are stored only on your device. They are not sent to us.",
-      "The app connects to quran.pradha.id only to download the Quran pages, translations and lessons, and to check for updates to them. It sends nothing about you or what you read.",
-      "The app asks for no permissions other than internet access. It does not use your location, contacts, camera, microphone or files.",
+      "Your notes, bookmarks, calendar notes, last-read page, settings and the place used for prayer times and the qibla are stored only on your device. They are not sent to us.",
+      "The app connects to quran.pradha.id only to download the Quran pages, translations and lessons, and to check for updates to them. It sends us nothing about you, your location or what you read.",
+      "The app needs internet access for its downloads. It asks for your location only for prayer times and the qibla, and for permission to show notifications only if you turn on prayer time notifications. It does not use your contacts, camera, microphone or files.",
       "If Android backup is turned on for your Google account, Android may include the app's data in that backup. This is controlled by your phone settings and Google, not by us.",
       "Uninstalling the app, or clearing its storage, deletes all your data from the device."
+     ]
+    },
+    {
+     "title": "Location, prayer times and qibla",
+     "text": "Location is optional, and is used only for prayer times and the qibla in the app:",
+     "items": [
+      "The app asks for your location only when you tap Use my location. After you allow it, it looks again when you open the prayer times or qibla screen. It never uses your location in the background.",
+      "The times and the direction are calculated on your phone. The compass reads the phone's sensors only while its screen is open, and nothing from them is saved. The app keeps only your latest place, to about 100 metres. We never receive it.",
+      "To find the name of your village or city, the app sends that position to the map service built into Android, which on most phones is run by Google. Google's privacy policy applies to that lookup. Without internet, the app shows coordinates instead of a name.",
+      "Prayer time notifications are made by the app on your phone, from about two months of times saved there. They do not pass through any server.",
+      "You can remove the permission at any time in your phone's settings. Clearing the app's storage, or uninstalling it, deletes the saved place."
      ]
     },
     {
@@ -177,7 +188,7 @@
  "id": {
   "terms": {
    "title": "Syarat & Ketentuan",
-   "intro": "Terakhir diperbarui: 22 Desember 2026",
+   "intro": "Terakhir diperbarui: 23 Desember 2026",
    "sections": [
     {
      "title": "Penggunaan situs dan aplikasi",
@@ -185,7 +196,7 @@
     },
     {
      "title": "Ketepatan",
-     "text": "Kami berusaha menampilkan teks Al-Quran dan terjemahan persis seperti yang disediakan penerbitnya. Warna tajwid belum diperiksa oleh ustadz. Kesalahan masih mungkin terjadi, jadi bandingkanlah dengan mushaf cetak dan belajarlah membaca bersama guru. Jika Anda menemukan kesalahan, mohon beri tahu kami."
+     "text": "Kami berusaha menampilkan teks Al-Quran dan terjemahan persis seperti yang disediakan penerbitnya. Warna tajwid belum diperiksa oleh ustadz. Kesalahan masih mungkin terjadi, jadi bandingkanlah dengan mushaf cetak dan belajarlah membaca bersama guru. Jika Anda menemukan kesalahan, mohon beri tahu kami. Jadwal salat di aplikasi adalah hasil perhitungan, bukan jadwal resmi; ikuti masjid atau lembaga setempat jika berbeda. Kompas kiblat bergantung pada sensor ponsel dan bisa meleset beberapa derajat."
     },
     {
      "title": "Teks Al-Quran",
@@ -300,11 +311,11 @@
   },
   "privacy": {
    "title": "Kebijakan Privasi",
-   "intro": "Terakhir diperbarui: 22 Desember 2026. Kebijakan ini berlaku untuk situs Al-Quran Digital (quran.pradha.id) dan aplikasi Sajadah untuk Android. Keduanya gratis, tanpa iklan, dan tidak memerlukan akun.",
+   "intro": "Terakhir diperbarui: 23 Desember 2026. Kebijakan ini berlaku untuk situs Al-Quran Digital (quran.pradha.id) dan aplikasi Sajadah untuk Android. Keduanya gratis, tanpa iklan, dan tidak memerlukan akun.",
    "sections": [
     {
      "title": "Data yang kami kumpulkan",
-     "text": "Kami tidak mengumpulkan informasi pribadi. Tidak ada akun, iklan, analitik, maupun pelacakan."
+     "text": "Kami tidak mengumpulkan informasi pribadi. Tidak ada akun, iklan, analitik, maupun pelacakan. Jika Anda memakai jadwal salat atau arah kiblat, lokasi Anda tetap di ponsel, kecuali untuk pencarian nama tempat yang dijelaskan di bawah."
     },
     {
      "title": "Di situs",
@@ -319,11 +330,22 @@
      "title": "Di aplikasi",
      "text": "Yang Anda simpan tetap ada di ponsel Anda:",
      "items": [
-      "Catatan, penanda, catatan kalender, halaman terakhir dibaca, dan pengaturan hanya disimpan di perangkat Anda. Semuanya tidak dikirim kepada kami.",
-      "Aplikasi terhubung ke quran.pradha.id hanya untuk mengunduh halaman Al-Quran, terjemahan, dan pelajaran, serta memeriksa pembaruannya. Aplikasi tidak mengirim apa pun tentang Anda atau bacaan Anda.",
-      "Aplikasi tidak meminta izin selain akses internet. Aplikasi tidak menggunakan lokasi, kontak, kamera, mikrofon, atau file Anda.",
+      "Catatan, penanda, catatan kalender, halaman terakhir dibaca, pengaturan, dan tempat untuk jadwal salat dan arah kiblat hanya disimpan di perangkat Anda. Semuanya tidak dikirim kepada kami.",
+      "Aplikasi terhubung ke quran.pradha.id hanya untuk mengunduh halaman Al-Quran, terjemahan, dan pelajaran, serta memeriksa pembaruannya. Aplikasi tidak mengirim kepada kami apa pun tentang Anda, lokasi Anda, atau bacaan Anda.",
+      "Aplikasi memerlukan akses internet untuk mengunduh. Aplikasi meminta lokasi hanya untuk jadwal salat dan arah kiblat, dan izin menampilkan notifikasi hanya jika Anda menyalakan notifikasi waktu salat. Aplikasi tidak menggunakan kontak, kamera, mikrofon, atau file Anda.",
       "Jika cadangan Android aktif untuk akun Google Anda, Android dapat menyertakan data aplikasi dalam cadangan tersebut. Hal ini diatur oleh pengaturan ponsel Anda dan Google, bukan oleh kami.",
       "Menghapus aplikasi, atau menghapus penyimpanannya, menghapus semua data Anda dari perangkat."
+     ]
+    },
+    {
+     "title": "Lokasi, jadwal salat, dan arah kiblat",
+     "text": "Lokasi bersifat opsional, dan hanya digunakan untuk jadwal salat dan arah kiblat di aplikasi:",
+     "items": [
+      "Aplikasi meminta lokasi Anda hanya saat Anda mengetuk Gunakan lokasi saya. Setelah Anda mengizinkannya, aplikasi memeriksa lagi saat Anda membuka layar jadwal salat atau arah kiblat. Aplikasi tidak pernah menggunakan lokasi di latar belakang.",
+      "Jadwal dan arah kiblat dihitung di ponsel Anda. Kompas membaca sensor ponsel hanya selama layarnya terbuka, dan tidak ada datanya yang disimpan. Aplikasi hanya menyimpan tempat terakhir Anda, dengan ketelitian sekitar 100 meter. Kami tidak pernah menerimanya.",
+      "Untuk mencari nama desa atau kota, aplikasi mengirim posisi tersebut ke layanan peta bawaan Android, yang di sebagian besar ponsel dikelola Google. Kebijakan privasi Google berlaku untuk pencarian itu. Tanpa internet, aplikasi menampilkan koordinat sebagai pengganti nama.",
+      "Notifikasi waktu salat dibuat oleh aplikasi di ponsel Anda, dari jadwal sekitar dua bulan yang tersimpan di sana. Notifikasi tidak melewati server mana pun.",
+      "Anda dapat mencabut izin kapan saja di pengaturan ponsel. Menghapus penyimpanan aplikasi, atau menghapus aplikasinya, juga menghapus tempat yang tersimpan."
      ]
     },
     {
