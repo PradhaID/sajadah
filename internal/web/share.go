@@ -107,7 +107,7 @@ func (s *Server) shareAddress(k quran.Key) string {
 func (s *Server) shareRoutes() {
 	s.mux.HandleFunc("GET /share/{version}/{name}", func(w http.ResponseWriter, r *http.Request) {
 		name := r.PathValue("name")
-		if r.PathValue("version") != s.version || !strings.HasSuffix(name, ".png") {
+		if !strings.HasSuffix(name, ".png") {
 			http.NotFound(w, r)
 			return
 		}
@@ -135,7 +135,7 @@ func (s *Server) shareRoutes() {
 			return
 		}
 		w.Header().Set("Content-Type", "image/png")
-		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		s.keep(w, r) // links shared before a release still name the old version
 		// With its length, and in parts when asked: apps that draw link previews can be strict about both.
 		http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(data))
 	})

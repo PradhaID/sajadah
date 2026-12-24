@@ -2,6 +2,7 @@ package web
 
 import (
 	"bytes"
+	"fmt"
 	"image/color"
 	"image/png"
 	"net/http"
@@ -88,9 +89,6 @@ func TestShareImages(t *testing.T) {
 			t.Errorf("%s: %d", bad, w.Code)
 		}
 	}
-	if w := get(s, "/share/old/1-1.png"); w.Code != http.StatusNotFound {
-		t.Errorf("old version: %d", w.Code)
-	}
 	// A long ayah is never cut short: its page names the site image instead.
 	if _, fits := s.shareRows(quran.Key{Surah: 2, Ayah: 282}); fits {
 		t.Error("2:282 should not fit")
@@ -119,4 +117,21 @@ func TestVersion(t *testing.T) {
 		t.Fatalf("version %q", s.version)
 	}
 	t.Logf("version: %s", s.version)
+}
+
+// TestOldVersion: a page opened before a release keeps working, and nothing is stored at the old address.
+func TestOldVersion(t *testing.T) {
+	s := open(t)
+	for _, address := range []string{"/_page/%s/en/bold/both/50", "/_page/%s/id/bold/both/604", "/share/%s/1-1.png", "/share/%s/site.png"} {
+		now, old := get(s, fmt.Sprintf(address, s.version)), get(s, fmt.Sprintf(address, "513345d1f79c-a3b80a297f36"))
+		if now.Code != http.StatusOK || old.Code != http.StatusOK || !bytes.Equal(now.Body.Bytes(), old.Body.Bytes()) {
+			t.Errorf("%s: %d now, %d old, same %v", address, now.Code, old.Code, bytes.Equal(now.Body.Bytes(), old.Body.Bytes()))
+		}
+		if c := now.Header().Get("Cache-Control"); !strings.Contains(c, "immutable") {
+			t.Errorf("%s now: %q", address, c)
+		}
+		if c := old.Header().Get("Cache-Control"); c != "no-store" {
+			t.Errorf("%s old: %q", address, c)
+		}
+	}
 }

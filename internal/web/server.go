@@ -508,11 +508,12 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 }
 
 // fragment sends one page for the script. Its address holds everything it depends on, so it can be kept forever.
+// Any other version is a page opened before a release, or on a server not updated yet: it gets the current text.
 func (s *Server) fragment(t *Words) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		n, err := strconv.Atoi(r.PathValue("page"))
 		weight, translation := r.PathValue("weight"), r.PathValue("translation")
-		if err != nil || n < 1 || n > quran.Pages || r.PathValue("version") != s.version ||
+		if err != nil || n < 1 || n > quran.Pages ||
 			!slices.Contains(allowed["weight"], weight) || !slices.Contains(allowed["translation"], translation) {
 			http.Error(w, "not found", http.StatusNotFound)
 			return
@@ -526,10 +527,19 @@ func (s *Server) fragment(t *Words) http.HandlerFunc {
 			http.Error(w, "internal error", http.StatusInternalServerError)
 			return
 		}
-		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		s.keep(w, r)
 		w.Header().Set("X-Robots-Tag", "noindex")
 		send(w, r, http.StatusOK, "text/html; charset=utf-8", b.Bytes())
 	}
+}
+
+// keep lets a page or share image be stored for a year, but only at an address with the current version.
+func (s *Server) keep(w http.ResponseWriter, r *http.Request) {
+	if r.PathValue("version") != s.version {
+		w.Header().Set("Cache-Control", "no-store")
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 }
 
 // find opens what a reader typed: 2, 2:255, "page 50" or "juz 3". Anything else is searched for.
