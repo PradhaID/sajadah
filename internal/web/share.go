@@ -3,6 +3,7 @@ package web
 import (
 	"bytes"
 	"container/list"
+	_ "embed"
 	"fmt"
 	"image"
 	"image/color"
@@ -30,6 +31,11 @@ const (
 	minPitch       = 46  // smallest distance between rows, in pixels; smaller letters are hard to read in a preview
 	shareKept      = 512
 )
+
+// shareSource is this file: a change to the drawing changes the version (see New).
+//
+//go:embed share.go
+var shareSource string
 
 var (
 	shareInk = color.RGBA{0x25, 0x2b, 0x25, 0xff}

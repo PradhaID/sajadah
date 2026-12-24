@@ -12,10 +12,15 @@ git pull --ff-only --quiet
 tag=${1:-$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')}
 test -n "$tag" || { echo "no release found" >&2; exit 1; }
 dir=releases/$tag
+case $(uname -m) in
+	x86_64) arch=amd64 ;;
+	aarch64) arch=arm64 ;;
+	*) echo "no release for $(uname -m)" >&2; exit 1 ;;
+esac
 if [ ! -x "$dir/quran-server" ]; then
 	tmp=$(mktemp -d)
 	trap 'rm -rf "$tmp"' EXIT
-	base=https://github.com/$repo/releases/download/$tag/sajadah-linux-amd64.tar.gz
+	base=https://github.com/$repo/releases/download/$tag/sajadah-linux-$arch.tar.gz
 	curl -fsSL -o "$tmp/r.tar.gz" "$base"
 	curl -fsSL -o "$tmp/r.sha256" "$base.sha256"
 	[ "$(sha256sum "$tmp/r.tar.gz" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$tmp/r.sha256")" ] || { echo "download does not match its checksum" >&2; exit 1; }
@@ -25,8 +30,13 @@ if [ ! -x "$dir/quran-server" ]; then
 fi
 previous=$(readlink current 2>/dev/null || true)
 ln -sfn "$dir" current
+# A systemd user service called sajadah (docs/LAUNCH.md) wins; it has its own address in the unit file.
+XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+export XDG_RUNTIME_DIR
 start() {
-	if command -v pm2 >/dev/null; then
+	if systemctl --user is-enabled "$name" >/dev/null 2>&1; then
+		systemctl --user restart "$name"
+	elif command -v pm2 >/dev/null; then
 		pm2 describe "$name" >/dev/null 2>&1 && pm2 delete "$name" >/dev/null
 		pm2 start "$PWD/current/quran-server" --name "$name" --cwd "$PWD" -- -addr "$addr" -content "$PWD/current/content" >/dev/null
 		pm2 save >/dev/null

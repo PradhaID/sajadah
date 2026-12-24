@@ -109,13 +109,20 @@ func New(release *quran.Release) (*Server, error) {
 			}
 		}
 	}
-	// Share images are kept as long, at addresses with the same version.
+	// Share images are kept as long, at addresses with the same version. What they are drawn from counts, not
+	// the drawn pixels: processors round differently, and every server must have the same version.
 	rows, _ := s.shareRows(quran.Key{Surah: 1, Ayah: 1})
-	picture, err := s.drawShare(rows)
-	if err != nil {
+	if _, err := s.drawShare(rows); err != nil {
 		return nil, err
 	}
-	sample.Write(picture)
+	sample.WriteString(shareSource)
+	for _, name := range []string{"static/share-ground.png", "static/share-logo.png"} {
+		b, err := files.ReadFile(name)
+		if err != nil {
+			return nil, err
+		}
+		sample.Write(b)
+	}
 	s.version = release.Version + "-" + quran.Hash(sample.Bytes())[:12]
 	s.index = newIndex(release)
 	texts, err := readInfo()

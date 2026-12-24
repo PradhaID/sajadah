@@ -27,10 +27,12 @@ It builds and tests the Linux release, tags the commit, pushes, and attaches `sa
 On a server, the site lives in a clone of the repository. Deploy the newest release with:
 
 ```bash
-ssh SERVER 'cd /app/web/quran.pradha.id-v2 && scripts/deploy.sh'
+ssh SERVER 'cd /app/web/quran.pradha.id && scripts/deploy.sh'
 ```
 
-`deploy.sh` pulls the code, downloads the release, checks both checksums, switches the `current` link, restarts the site (pm2 if present), and switches back if `/healthz` does not answer within 10 seconds. It keeps the newest three releases. `SAJADAH_ADDR` sets the address (default `127.0.0.1:3022`). The site needs about 200 MB of memory. Put a proxy in front that adds HTTPS; once it works, the proxy should add `Strict-Transport-Security`.
+`deploy.sh` pulls the code, downloads the release for the processor (Intel/AMD or ARM; both give pages the same version, and `publish.sh` checks it), checks both checksums, switches the `current` link, restarts the site (the systemd user service `sajadah` if enabled, else pm2 if present), and switches back if `/healthz` does not answer within 10 seconds. It keeps the newest three releases. `SAJADAH_ADDR` sets the address (default `127.0.0.1:3022`). The site needs about 200 MB of memory. Put a proxy in front that adds HTTPS; once it works, the proxy should add `Strict-Transport-Security`.
+
+The instabox test copy runs as the systemd user service `~/.config/systemd/user/sajadah.service` (address `0.0.0.0:8080`, restarts after a crash; logs: `journalctl --user -u sajadah`). The service cannot keep the box itself awake: on the free plan instabox pauses it when idle and after a maximum runtime, and its address does not accept a CNAME from another domain.
 
 ## Before switching the address
 

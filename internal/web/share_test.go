@@ -111,3 +111,12 @@ func TestShareImages(t *testing.T) {
 	}
 	t.Logf("%d of %d ayat use the site image", fall, len(s.release.Core.Ayat))
 }
+
+// TestVersion prints the version for scripts/publish.sh, which compares it on both processors.
+func TestVersion(t *testing.T) {
+	s := open(t)
+	if shareSource == "" || !strings.HasPrefix(s.version, s.release.Version+"-") {
+		t.Fatalf("version %q", s.version)
+	}
+	t.Logf("version: %s", s.version)
+}
