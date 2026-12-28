@@ -48,7 +48,7 @@ function home(main) {
     const last = read("lastReadPosition", isLastRead), place = byId("continue");
     if (last && place) {
         const link = place.querySelector("a");
-        link.href = `${prefix}/${last.surah}:${last.ayah}`;
+        link.href = `${prefix}/${last.surah}:${last.ayah}#mushaf`;
         link.querySelector("span").textContent = `${last.surahName ?? ""} ${last.surah}:${last.ayah}`;
         place.hidden = false;
     }
@@ -159,7 +159,7 @@ function reader(book) {
             slide.removeAttribute("aria-hidden");
         else
             slide.setAttribute("aria-hidden", "true");
-        for (const part of slide.querySelectorAll(":scope > p, .where, .ayat, .source"))
+        for (const part of slide.querySelectorAll(":scope > p, .own-ayah, .where, .ayat, .source"))
             part.inert = !on;
     }
     const before = document.createDocumentFragment(), after = document.createDocumentFragment();
@@ -643,7 +643,12 @@ function reader(book) {
         if (sideOn())
             show(asked, null, false, true);
         const slide = slides[current - 1], mark = slide.querySelector("rect.mark");
-        if (mark) {
+        const toPage = location.hash === "#mushaf", own = slide.querySelector(".own-ayah");
+        if (toPage) {
+            slide.scrollTop += byId("mushaf").getBoundingClientRect().top - slide.getBoundingClientRect().top;
+            history.replaceState(null, "", location.pathname + location.search);
+        }
+        if (mark && (toPage || !own?.offsetHeight)) {
             const at = mark.getBoundingClientRect(), box = slide.getBoundingClientRect();
             if (at.bottom > box.bottom)
                 slide.scrollTop += at.top - box.top - box.height / 4;

@@ -54,7 +54,7 @@ function home(main: HTMLElement) {
   const last = read("lastReadPosition", isLastRead), place = byId("continue");
   if (last && place) {
     const link = place.querySelector("a")!;
-    link.href = `${prefix}/${last.surah}:${last.ayah}`;
+    link.href = `${prefix}/${last.surah}:${last.ayah}#mushaf`; // on with the page, past the ayah shown above it
     link.querySelector("span")!.textContent = `${last.surahName ?? ""} ${last.surah}:${last.ayah}`;
     place.hidden = false;
   }
@@ -177,7 +177,7 @@ function reader(book: HTMLElement) {
     slide.tabIndex = on ? 0 : -1;
     if (on) slide.removeAttribute("aria-hidden");
     else slide.setAttribute("aria-hidden", "true");
-    for (const part of slide.querySelectorAll<HTMLElement>(":scope > p, .where, .ayat, .source")) part.inert = !on;
+    for (const part of slide.querySelectorAll<HTMLElement>(":scope > p, .own-ayah, .where, .ayat, .source")) part.inert = !on;
   }
 
   // One empty place for every page, so the scroll position alone says which page is open.
@@ -628,7 +628,13 @@ function reader(book: HTMLElement) {
     if (sideOn()) show(asked, null, false, true); // an ayah address opens its details in the panel
     // Only this page scrolls, never the row of pages.
     const slide = slides[current - 1]!, mark = slide.querySelector("rect.mark");
-    if (mark) {
+    // The ayah above the page is what the address asked for, unless a link leads on to the page itself (#mushaf).
+    const toPage = location.hash === "#mushaf", own = slide.querySelector<HTMLElement>(".own-ayah");
+    if (toPage) {
+      slide.scrollTop += byId("mushaf")!.getBoundingClientRect().top - slide.getBoundingClientRect().top;
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (mark && (toPage || !own?.offsetHeight)) {
       const at = mark.getBoundingClientRect(), box = slide.getBoundingClientRect();
       if (at.bottom > box.bottom) slide.scrollTop += at.top - box.top - box.height / 4;
     }

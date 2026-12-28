@@ -170,7 +170,7 @@ func TestFind(t *testing.T) {
 	t.Parallel()
 	s := open(t)
 	for q, want := range map[string]string{
-		"2:255": "/2:255", " 2 : 255 ": "/2:255", "36": "/36", "": "/search?q=", "yasin": "/search?q=yasin", "page 605": "/search?q=page+605", "//evil.example": "/search?q=%2F%2Fevil.example", "page 604": "/112:1", "halaman 1": "/1:1", "juz 30": "/78:1",
+		"2:255": "/2:255", " 2 : 255 ": "/2:255", "36": "/36", "": "/search?q=", "yasin": "/search?q=yasin", "page 605": "/search?q=page+605", "//evil.example": "/search?q=%2F%2Fevil.example", "page 604": "/112:1#mushaf", "halaman 1": "/1:1#mushaf", "juz 30": "/78:1#mushaf",
 	} {
 		if w := get(s, "/go?q="+url.QueryEscape(q)); w.Header().Get("Location") != want {
 			t.Errorf("%q: %q, expected %q", q, w.Header().Get("Location"), want)

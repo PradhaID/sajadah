@@ -7,7 +7,7 @@
 <ol class="cards">{{$t := .}}{{range .Data.Surahs}}<li><a href="{{$t.Prefix}}/{{.Number}}"><span class="number">{{.Number}}</span><span class="min-w-0 flex-1"><b>{{.Latin}}</b><small>{{if eq $t.Lang "id"}}{{.Indonesian}}{{else}}{{.English}}{{end}} · {{.Ayat}} {{$t.Ayat}} · {{$t.Words.Page}} {{.Page}}</small></span><span lang="ar" dir="rtl">{{.Arabic}}</span></a></li>
 {{end}}</ol></section>
 <section aria-labelledby="juz"><h2 id="juz">{{.Juz}}</h2>
-<ol class="cards">{{range .Data.Juz}}<li><a href="{{$t.Prefix}}/{{.Start}}"><span class="number">{{.Number}}</span><span class="flex-1"><b>{{.Name}} {{.Start}}</b><small>{{$t.Words.Page}} {{.Page}}</small></span></a></li>
+<ol class="cards">{{range .Data.Juz}}<li><a href="{{$t.Prefix}}/{{.Start}}#mushaf"><span class="number">{{.Number}}</span><span class="flex-1"><b>{{.Name}} {{.Start}}</b><small>{{$t.Words.Page}} {{.Page}}</small></span></a></li>
 {{end}}</ol></section>
 <p class="source px-0!"><a href="{{.Prefix}}/about#sources">{{.Sources}}</a></p>
 </main>

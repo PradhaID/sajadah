@@ -142,8 +142,8 @@ func (s *Server) shareRoutes() {
 }
 
 // shareWords collects the printed words of an ayah, with its number, in reading order.
-func (s *Server) shareWords(k quran.Key) ([]shareWord, error) {
-	core, file := s.release.Core, s.release.Pages[shareWeight]
+func (s *Server) shareWords(weight string, k quran.Key) ([]shareWord, error) {
+	core, file := s.release.Core, s.release.Pages[weight]
 	i, _ := core.Index(k)
 	var out []shareWord
 	for page := core.PageOf(i); page <= quran.Pages; page++ {
@@ -209,7 +209,7 @@ type shareRows struct {
 
 // shareRows sets the words in rows. fits is false when the letters would be too small.
 func (s *Server) shareRows(k quran.Key) (*shareRows, bool) {
-	words, err := s.shareWords(k)
+	words, err := s.shareWords(shareWeight, k)
 	if err != nil {
 		return nil, false
 	}

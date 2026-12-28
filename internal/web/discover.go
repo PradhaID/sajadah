@@ -149,17 +149,9 @@ func (s *Server) searchRoutes() {
 	for n := range s.release.Core.Surahs {
 		pages = append(pages, "/"+strconv.Itoa(n+1))
 	}
-	var ayat []string
-	for i := range s.release.Core.Ayat {
-		if k := s.release.Core.At(i); k.Ayah > 1 {
-			ayat = append(ayat, "/"+k.String())
-		}
-	}
-	// Two files, so that a search console counts the ayat apart from the main pages.
-	index := head + `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n"
-	for _, name := range []string{"pages", "ayat"} {
-		index += "<sitemap><loc>" + Origin + "/sitemap-" + name + ".xml</loc></sitemap>\n"
-	}
+	// An index, so that groups of ayat can be added as files of their own. For now search engines get the main pages first
+	// (decision 0014); they still find the ayat through links.
+	index := head + `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n<sitemap><loc>" + Origin + "/sitemap-pages.xml</loc></sitemap>\n"
 	serve := func(path, kind string, data []byte) {
 		s.mux.HandleFunc("GET "+path, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Cache-Control", "public, max-age=3600")
@@ -168,7 +160,6 @@ func (s *Server) searchRoutes() {
 	}
 	serve("/sitemap.xml", "application/xml", []byte(index+"</sitemapindex>\n"))
 	serve("/sitemap-pages.xml", "application/xml", sitemap(pages))
-	serve("/sitemap-ayat.xml", "application/xml", sitemap(ayat))
 	serve("/llms.txt", "text/plain", s.llms())
 }
 

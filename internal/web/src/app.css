@@ -80,7 +80,14 @@
   .leaf > .frame { @apply rounded-2xl border border-line bg-paper px-2 pb-3 sm:px-4; box-shadow: var(--shadow-page); }
   /* Two facing pages on a wide landscape screen (reader.ts pairs them): each page half the width, the right page odd,
      the pair meeting at a spine. The page buttons move to the screen edges so the pages can be taller. */
+  /* The ayah an address names, by itself above its page. Two facing pages must stay level, so there the side panel shows it. */
+  .own-ayah { @apply mx-auto mt-3 space-y-2 rounded-2xl border border-line bg-paper px-4 py-3 leading-relaxed; width: calc(100% - .5rem); max-width: calc(43.5rem * var(--scale)); font-size: calc(1rem * var(--scale)); }
+  .own-ayah h2 { @apply text-sm font-semibold text-soft; }
+  .own-ayah .mushaf { @apply cursor-auto; }
+  .own-ayah .credit { @apply text-xs text-soft; }
+  .own-ayah .credit a { @apply underline; }
   @media (min-width: 64rem) and (orientation: landscape) {
+    .own-ayah { display: none; }
     .reader .slide { width: 50%; }
     .reader .slide:nth-child(even) { scroll-snap-align: none; }
     .reader .slide:nth-child(odd) { scroll-snap-align: start; }

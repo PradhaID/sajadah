@@ -492,12 +492,23 @@ func (s *Server) reader(t *Words) http.HandlerFunc {
 			Last           int
 			Counts         string // ayat in each surah, for the place of an ayah in its surah
 			Heading        string
+			Own            *ayahView // the ayah the address names, shown above its page; none for a whole surah
+			OwnDrawing     template.HTML
 		}{pageView: p, Ayah: k, Last: quran.Pages, Counts: s.counts}
 		if p.Number < quran.Pages {
-			data.Next = t.Prefix + "/" + core.At(core.Pages[p.Number]).String()
+			data.Next = t.Prefix + "/" + core.At(core.Pages[p.Number]).String() + "#mushaf"
 		}
 		if p.Number > 1 {
-			data.Previous = t.Prefix + "/" + core.At(core.Pages[p.Number-2]).String()
+			data.Previous = t.Prefix + "/" + core.At(core.Pages[p.Number-2]).String() + "#mushaf"
+		}
+		if k.Ayah > 1 {
+			from, _ := core.PageAyat(p.Number)
+			drawing, err := s.drawAyah(c.Weight, k)
+			if err != nil {
+				http.Error(w, "internal error", http.StatusInternalServerError)
+				return
+			}
+			data.Own, data.OwnDrawing = &p.Ayat[i-from], template.HTML(drawing)
 		}
 		su := core.Surahs[k.Surah-1]
 		v := s.readerView(t, su, k, i, p.Number)
@@ -547,7 +558,7 @@ func (s *Server) find(t *Words) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		core := s.release.Core
 		q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
-		target := ""
+		target, part := "", ""
 		number := func(prefixes ...string) int {
 			for _, p := range prefixes {
 				if rest, ok := strings.CutPrefix(q, p); ok {
@@ -561,9 +572,9 @@ func (s *Server) find(t *Words) http.HandlerFunc {
 		if _, _, ok := parseRef(core, strings.ReplaceAll(q, " ", "")); ok {
 			target = strings.ReplaceAll(q, " ", "")
 		} else if n := number("page", "halaman", "hal.", "hal", "p"); n >= 1 && n <= quran.Pages {
-			target = core.At(core.Pages[n-1]).String()
+			target, part = core.At(core.Pages[n-1]).String(), "#mushaf" // the page, not the ayah shown above it
 		} else if n := number("juz"); n >= 1 && n <= len(core.Juz) {
-			target = core.At(core.Juz[n-1]).String()
+			target, part = core.At(core.Juz[n-1]).String(), "#mushaf"
 		}
 		if path, _, sure := prayerSearch(q); target == "" && sure {
 			http.Redirect(w, r, t.Prefix+path, http.StatusSeeOther)
@@ -573,7 +584,7 @@ func (s *Server) find(t *Words) http.HandlerFunc {
 			http.Redirect(w, r, t.Prefix+"/search?"+url.Values{"q": {r.URL.Query().Get("q")}}.Encode(), http.StatusSeeOther)
 			return
 		}
-		http.Redirect(w, r, t.Prefix+"/"+url.PathEscape(target), http.StatusSeeOther)
+		http.Redirect(w, r, t.Prefix+"/"+url.PathEscape(target)+part, http.StatusSeeOther)
 	}
 }
 

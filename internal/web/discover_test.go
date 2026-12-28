@@ -2,12 +2,16 @@ package web
 
 import (
 	"encoding/json"
+	"fmt"
+	"html/template"
 	"net/http"
 	"os"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 
 	"github.com/PradhaID/sajadah/internal/quran"
@@ -42,6 +46,47 @@ var (
 	title     = regexp.MustCompile(`<title>([^<]*)`)
 )
 
+// TestOwnAyah: an ayah's address shows that ayah, its translation and its source before the page. A surah's address does not.
+func TestOwnAyah(t *testing.T) {
+	t.Parallel()
+	s := open(t)
+	core := s.release.Core
+	var long atomic.Int32
+	var wait sync.WaitGroup
+	const parts = 4
+	for part := range parts {
+		wait.Go(func() {
+			for i := part; i < len(core.Ayat); i += parts {
+				drawing, err := s.drawAyah("bold", core.At(i))
+				if err != nil {
+					t.Error(err)
+				} else if drawing == nil {
+					long.Add(1)
+				}
+			}
+		})
+	}
+	wait.Wait()
+	t.Logf("%d ayat are too long to draw apart from their page", long.Load())
+	for _, ref := range []string{"2:255", "2:256", "2:282", "114:6"} {
+		k, i, _ := parseRef(core, ref)
+		_, rest, _ := strings.Cut(get(s, "/"+ref).Body.String(), `<section class="own-ayah"`)
+		own, _, ok := strings.Cut(rest, `<div id="mushaf">`)
+		tr := s.release.Translations["en"]
+		if !ok || !strings.Contains(own, template.HTMLEscapeString(tr.Ayat[i])) || !strings.Contains(own, core.AyahText(k.Surah, k.Ayah)) || !strings.Contains(own, tr.URL) {
+			t.Errorf("%s does not begin with its ayah, translation and source", ref)
+		}
+		if strings.Contains(own, "<svg") != (ref != "2:282") {
+			t.Errorf("%s: drawn or not, against its length", ref)
+		}
+	}
+	for _, p := range []string{"/2", "/2:1", "/id/36"} {
+		if strings.Contains(get(s, p).Body.String(), "own-ayah") {
+			t.Errorf("%s shows one ayah above its page", p)
+		}
+	}
+}
+
 // TestDiscovery opens every page of the first sitemap, and one ayah of each surah: each names itself as the main address,
 // has one heading, valid structured data, and its own title and description.
 func TestDiscovery(t *testing.T) {
@@ -54,17 +99,17 @@ func TestDiscovery(t *testing.T) {
 		}
 		return paths
 	}
-	if index := list("/sitemap.xml"); !slices.Equal(index, []string{"/sitemap-pages.xml", "/sitemap-ayat.xml"}) {
+	if index := list("/sitemap.xml"); !slices.Equal(index, []string{"/sitemap-pages.xml"}) {
 		t.Fatal(index)
 	}
-	paths, ayat := list("/sitemap-pages.xml"), list("/sitemap-ayat.xml")
-	if len(ayat) != 2*(6236-114) {
-		t.Errorf("%d ayat", len(ayat))
-	}
-	for _, p := range ayat {
-		if strings.HasSuffix(p, ":2") {
-			paths = append(paths, p)
+	paths := list("/sitemap-pages.xml")
+	for _, p := range paths {
+		if strings.Contains(p, ":") {
+			t.Errorf("%s is in the sitemap of main pages", p)
 		}
+	}
+	for n := range 114 {
+		paths = append(paths, fmt.Sprintf("/%d:2", n+1), fmt.Sprintf("/id/%d:2", n+1))
 	}
 	seen := map[string]string{}
 	for _, p := range paths {

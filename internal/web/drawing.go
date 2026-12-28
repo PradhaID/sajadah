@@ -115,6 +115,47 @@ func (s *Server) drawLine(weight string, page, n, rule int, words ...int) ([]byt
 	return d.end(), nil
 }
 
+// Longer ayat are not drawn apart from their page: they fill much of it already.
+const ayahRows = 6
+
+// drawAyah writes one ayah by itself: its printed words in centred rows as wide as a page. It returns nothing for a long one.
+func (s *Server) drawAyah(weight string, k quran.Key) ([]byte, error) {
+	words, err := s.shareWords(weight, k)
+	if err != nil {
+		return nil, err
+	}
+	width := s.release.Pages[weight].Width
+	gap := width * 9 / unit
+	var rows [][]shareWord
+	var widths []int
+	for _, w := range words {
+		if n := len(rows) - 1; n >= 0 && widths[n]+gap+w.width <= width {
+			rows[n], widths[n] = append(rows[n], w), widths[n]+gap+w.width
+		} else {
+			rows, widths = append(rows, []shareWord{w}), append(widths, w.width)
+		}
+	}
+	if len(rows) > ayahRows {
+		return nil, nil
+	}
+	d := s.newDrawing(weight, "a", firstLine+(len(rows)-1)*lineStep+below)
+	for n, row := range rows {
+		y, x := d.unit(firstLine+n*lineStep), (width+widths[n])/2 // right to left
+		for _, w := range row {
+			x -= w.width
+			d.b = append(d.b, `<g>`...)
+			for _, g := range w.glyphs {
+				if err := d.glyph(g[0], round(x+g[1]), y+round(g[2]), g[3]); err != nil {
+					return nil, fmt.Errorf("ayah %v: %w", k, err)
+				}
+			}
+			d.b = append(d.b, `</g>`...)
+			x -= gap
+		}
+	}
+	return d.end(), nil
+}
+
 // drawWord writes one printed word, as large as it can be.
 func (s *Server) drawWord(weight string, page, n, word int) ([]byte, error) {
 	lines, err := s.release.Pages[weight].Page(page)
@@ -186,25 +227,37 @@ func (d *drawing) line(line quran.DrawnLine, y int, ayat []quran.Key, only int, 
 		d.b = append(d.b, '>')
 		for i := 0; i < len(word); i += 4 {
 			x += word[i+1]
-			id, seen := d.ids[word[i]]
-			if !seen {
-				shape, ok := d.shapes[word[i]]
-				if !ok {
-					return fmt.Errorf("glyph %d has no shape", word[i])
-				}
-				id = len(d.ids)
-				d.ids[word[i]] = id
-				d.defs = fmt.Appendf(d.defs, `<path id="p%s-%d" d="%s"/>`, d.name, id, shape)
+			rule := word[i+3]
+			if only != 0 && rule != only {
+				rule = 0
 			}
-			d.b = fmt.Appendf(d.b, `<use href="#p%s-%d" x="%d" y="%d"`, d.name, id, round(x), round(-word[i+2]))
-			if rule := word[i+3]; rule > 0 && (only == 0 || rule == only) {
-				d.b = fmt.Appendf(d.b, ` class="r%d"`, rule)
+			if err := d.glyph(word[i], round(x), round(-word[i+2]), rule); err != nil {
+				return err
 			}
-			d.b = append(d.b, `/>`...)
 		}
 		d.b = append(d.b, `</g>`...)
 	}
 	d.b = append(d.b, `</g>`...)
+	return nil
+}
+
+// glyph places one shape, coloured when rule is not 0.
+func (d *drawing) glyph(glyph, x, y, rule int) error {
+	id, seen := d.ids[glyph]
+	if !seen {
+		shape, ok := d.shapes[glyph]
+		if !ok {
+			return fmt.Errorf("glyph %d has no shape", glyph)
+		}
+		id = len(d.ids)
+		d.ids[glyph] = id
+		d.defs = fmt.Appendf(d.defs, `<path id="p%s-%d" d="%s"/>`, d.name, id, shape)
+	}
+	d.b = fmt.Appendf(d.b, `<use href="#p%s-%d" x="%d" y="%d"`, d.name, id, x, y)
+	if rule > 0 {
+		d.b = fmt.Appendf(d.b, ` class="r%d"`, rule)
+	}
+	d.b = append(d.b, `/>`...)
 	return nil
 }
 
