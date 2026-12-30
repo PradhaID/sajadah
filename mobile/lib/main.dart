@@ -152,6 +152,23 @@ class Bookmarks {
   }
 }
 
+/// The packs the reader needs, with [translation] in place of the chosen one.
+List<String> packsFor(Settings s, {String? translation}) => [
+  'core',
+  'pages-${s.weight}',
+  'translation-${translation ?? s.translation}',
+];
+
+/// The phone's language can change while the app is closed, perhaps offline, and with it the standard translation.
+/// Then the one already on the phone is used, so that a reader who has the Quran never meets the download again.
+String? spareTranslation(ContentStore store, Settings s) {
+  if (store.installed(packsFor(s)) != null) return null;
+  for (final id in translationNames.keys) {
+    if (store.installed(packsFor(s, translation: id)) != null) return id;
+  }
+  return null;
+}
+
 /// Opens local content at once when it is there; otherwise offers the first download.
 class Start extends StatefulWidget {
   const Start({super.key});
@@ -170,7 +187,10 @@ class _StartState extends State<Start> {
   String? error;
   double? progress;
 
-  List<String> get needed => ['core', 'pages-${settings!.weight}', 'translation-${settings!.translation}'];
+  /// The translation in use while the one that fits a newly changed phone language is not here yet.
+  String? spare;
+
+  List<String> get needed => packsFor(settings!, translation: spare);
 
   @override
   void initState() {
@@ -195,6 +215,7 @@ class _StartState extends State<Start> {
     languageChoice.value = settings!.values['language'] as String?;
     unawaited(saveAlerts(PrayerSettings.open(store!.user)));
     await _tapped(animate: false);
+    spare = spareTranslation(store!, settings!);
     final here = store!.installed(needed);
     if (here != null) return _open(here);
     await _ask();
@@ -239,6 +260,8 @@ class _StartState extends State<Start> {
       setState(() {});
       return true;
     }
+    final held = spare;
+    spare = null;
     var here = store!.installed(needed);
     if (here == null) {
       try {
@@ -250,6 +273,7 @@ class _StartState extends State<Start> {
       }
     }
     if (here == null) {
+      spare = held;
       if (old == null) {
         settings!.values.remove(key);
         settings!.set('page', settings!.page); // saves the file without the key
@@ -303,8 +327,9 @@ class _StartState extends State<Start> {
     _checked = true;
     try {
       final m = await ContentStore.fetchManifest(Uri.parse(contentUrl));
-      if (m.version == now.version) return;
-      await store!.sync(Uri.parse(contentUrl), m, [...needed, if (m.pack('lessons') != null) 'lessons']);
+      if (m.version == now.version && spare == null) return;
+      await store!.sync(Uri.parse(contentUrl), m, [...packsFor(settings!), if (m.pack('lessons') != null) 'lessons']);
+      if (store!.installed(packsFor(settings!)) != null) spare = null;
       final here = store!.installed(needed);
       if (here != null && mounted) await _open(here);
     } on Object {

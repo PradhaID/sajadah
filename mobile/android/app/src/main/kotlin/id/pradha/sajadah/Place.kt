@@ -16,7 +16,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.Locale
 import kotlin.concurrent.thread
 
-/// The phone's position and the name of the place, for prayer times. Only while the app is open, and never in the
+/// The phone's approximate position and the name of the place, for prayer times. Only while the app is open, and never in the
 /// background. Uses Android's own LocationManager and Geocoder, so no extra library is needed.
 class Place(private val activity: Activity) : MethodChannel.MethodCallHandler {
     private val main = Handler(Looper.getMainLooper())
@@ -76,7 +76,7 @@ class Place(private val activity: Activity) : MethodChannel.MethodCallHandler {
             override fun onLocationChanged(l: Location) {
                 if (waiting == null) return
                 if (best == null || l.accuracy < best!!.accuracy) best = l
-                if (l.accuracy <= 100f) return finish()
+                if (l.accuracy <= GOOD) return finish()
                 if (!grace) {
                     grace = true
                     main.removeCallbacks(timeout)
@@ -102,7 +102,7 @@ class Place(private val activity: Activity) : MethodChannel.MethodCallHandler {
                 manager.requestLocationUpdates(p, 0L, 0f, listener, Looper.getMainLooper())
                 asked++
             } catch (e: SecurityException) {
-                // GPS needs the precise permission; the reader may have allowed only the approximate one.
+                // Before Android 12, GPS needs the precise permission, which the app never asks for.
             }
         }
         if (asked == 0) finish()
@@ -129,7 +129,6 @@ class Place(private val activity: Activity) : MethodChannel.MethodCallHandler {
             // The first answer is the closest; the others fill in what it leaves out.
             fun first(pick: (android.location.Address) -> String?) = found.firstNotNullOfOrNull { a -> pick(a)?.takeIf { it.isNotBlank() } }
             val out = if (found.isEmpty()) null else mapOf(
-                "village" to first { it.subLocality },
                 "district" to first { it.locality },
                 "city" to first { it.subAdminArea },
                 "province" to first { it.adminArea },
@@ -141,6 +140,7 @@ class Place(private val activity: Activity) : MethodChannel.MethodCallHandler {
 
     private companion object {
         const val REQUEST = 7301
-        val PERMISSIONS = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        const val GOOD = 3000f // metres; Android gives an approximate position to about 2 km
+        val PERMISSIONS = arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION)
     }
 }

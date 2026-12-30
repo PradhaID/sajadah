@@ -63,6 +63,8 @@ Run the website: `npm install` once, `npm run build` after changing `internal/we
 
 Release: `scripts/publish.sh vX.Y.Z` builds, tests, tags and puts the Linux release on GitHub; on a server, `scripts/deploy.sh` pulls, downloads, checks and switches. `scripts/release.sh [GOOS] [GOARCH]` only builds `release/`. Launch steps and open decisions: [docs/LAUNCH.md](docs/LAUNCH.md).
 
+Google Play: `scripts/bundle.sh` tests and builds the signed bundle; it needs the owner's upload key. Steps, form answers and store files (`store/`): [docs/PLAY.md](docs/PLAY.md).
+
 Report what you actually ran. Say plainly when a device or check was unavailable.
 
 ## Old project

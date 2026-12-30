@@ -1,0 +1,33 @@
+Sajadah is a free app for reading the Quran and learning tajweed. No ads, no account, no tracking. After the first download, you can read the Quran without internet.
+
+READ THE QURAN
+• 604 mushaf pages with a colour for each tajweed rule
+• Bold or light letters, light or dark theme
+• English and Indonesian translations, each with its source
+• Tap an ayah to read its translation, write a note, bookmark, copy or share it
+• Search for a word, a surah, or an ayah number such as 2:255
+• Continue from the page you last read
+
+LEARN TAJWEED
+• A guide to every coloured tajweed rule, with example ayat
+• Waqf signs and what they mean: when to stop and when to continue
+• Lessons in six levels, from the Arabic letters to the tajweed rules
+• Practise writing the Arabic letters with your finger
+
+EVERY DAY
+• Prayer times worked out on your phone, with several methods and minute adjustments
+• Prayer time notifications, also without internet
+• Qibla compass
+• Gregorian and Hijri calendar with notes
+
+YOUR PRIVACY
+Notes, bookmarks and settings are stored only on your phone. Location is optional, approximate only, and never sent to us. To show the name of your city, the approximate position is sent to Android's map service, usually Google's.
+
+GOOD TO KNOW
+• The tajweed colours and lesson explanations have not been checked by a teacher (ustadz) yet. Please learn with a teacher too, and tell us if you find a mistake.
+• Some lessons do not have an explanation yet.
+• Prayer times are calculated and can differ by some minutes from official timetables. Sajadah is not an official app of any government body.
+
+Quran text: Tanzil Uthmani 1.1 (tanzil.net). Other sources and licences are listed in the app.
+
+Suggestions and questions: quran@pradha.id

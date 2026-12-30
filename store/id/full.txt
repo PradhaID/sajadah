@@ -1,0 +1,33 @@
+Sajadah adalah aplikasi gratis untuk membaca Al-Quran dan belajar tajwid. Tanpa iklan, tanpa akun, dan tanpa pelacakan. Setelah unduhan pertama, Al-Quran bisa dibaca tanpa internet.
+
+MEMBACA AL-QURAN
+• 604 halaman mushaf dengan warna untuk setiap hukum tajwid
+• Huruf tebal atau tipis, tema terang atau gelap
+• Terjemahan bahasa Indonesia dan Inggris, lengkap dengan sumbernya
+• Ketuk ayat untuk membaca terjemahan, menulis catatan, menandai, menyalin, atau membagikannya
+• Cari kata, surah, atau nomor ayat seperti 2:255
+• Buka lagi di halaman terakhir yang dibaca
+
+BELAJAR TAJWID
+• Panduan setiap hukum tajwid yang diwarnai, dengan contoh ayatnya
+• Tanda waqaf dan artinya: kapan berhenti, kapan melanjutkan
+• Pelajaran dalam enam level, dari huruf hijaiyah sampai hukum tajwid
+• Latihan menulis huruf hijaiyah dengan jari
+
+IBADAH SEHARI-HARI
+• Jadwal salat dihitung di ponsel Anda, dengan beberapa pilihan metode dan penyesuaian menit
+• Notifikasi waktu salat, juga saat tanpa internet
+• Kompas arah kiblat
+• Kalender Masehi dan Hijriah dengan catatan
+
+PRIVASI ANDA
+Catatan, penanda, dan pengaturan hanya disimpan di ponsel Anda. Lokasi bersifat opsional, hanya perkiraan, dan tidak pernah dikirim kepada kami. Untuk menampilkan nama kota, perkiraan posisi dikirim ke layanan peta Android, biasanya milik Google.
+
+PERLU DIKETAHUI
+• Warna tajwid dan penjelasan pelajaran belum diperiksa oleh ustadz. Belajarlah juga dengan guru. Jika menemukan kesalahan, beri tahu kami.
+• Beberapa pelajaran belum memiliki penjelasan.
+• Jadwal salat adalah hasil perhitungan dan bisa berbeda beberapa menit dari jadwal resmi. Sajadah bukan aplikasi resmi Kementerian Agama.
+
+Teks Al-Quran: Tanzil Uthmani 1.1 (tanzil.net). Sumber dan lisensi lainnya tercantum di aplikasi.
+
+Saran dan pertanyaan: quran@pradha.id

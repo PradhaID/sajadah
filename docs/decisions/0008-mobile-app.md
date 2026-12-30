@@ -44,3 +44,6 @@ HTTP and gzip come from `dart:io`.
 - Content code in `lib/content/` imports no Flutter, so `flutter test` checks it against the real `build/content` packs and a local test server.
 - A test compares the ayah of every word on the required pages with a fixture written by a Go test, so the two readers cannot drift apart.
 - Debug builds allow plain HTTP, for a phone reaching the computer through `adb reverse`. Release builds do not.
+
+## 2026-12-31: a changed phone language
+Without a chosen translation the app uses the standard one of the phone's language. When that language changes while the app is closed, the translation already on the phone is used until the new one has been downloaded in the background. Before this the app showed the first download again, and was unusable offline.

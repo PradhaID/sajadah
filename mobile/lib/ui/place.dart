@@ -52,13 +52,13 @@ mixin PlaceFinder<T extends StatefulWidget> on State<T> {
     }
   }
 
-  /// The village or city; without internet the coordinates stay, and the next opening tries again.
+  /// The district or city, not the village, which an approximate position can get wrong; without internet the coordinates stay, and the next opening tries again.
   Future<void> _name() async {
     final at = settings.position!, language = appLanguage();
     final r = await _place.invokeMapMethod<String, String?>('name', {'lat': at.lat, 'lng': at.lng, 'lang': language});
     if (r == null) return;
     final names = <String>[];
-    for (final k in ['village', 'district', 'city', 'province']) {
+    for (final k in ['district', 'city', 'province']) {
       final n = r[k];
       if (n != null && !names.contains(n)) names.add(n);
     }

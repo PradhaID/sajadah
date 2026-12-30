@@ -1,9 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Downloads the content packs once; reading needs no network afterwards. -->
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Prayer times: asked only when the reader taps "Use my location", and only while the app is open. -->
+    <!-- Prayer times and qibla: asked only when the reader taps "Use my location", and only while the app is open.
+         Approximate only: 2 km changes the times by seconds, and Google Play wants a justification for more. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <!-- The qibla compass; a phone without the sensor still shows the direction in degrees. -->
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false"/>
     <uses-feature android:name="android.hardware.location" android:required="false"/>

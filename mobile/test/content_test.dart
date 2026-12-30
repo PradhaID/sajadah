@@ -7,6 +7,8 @@ import 'package:sajadah/content/core.dart';
 import 'package:sajadah/content/manifest.dart';
 import 'package:sajadah/content/pages.dart';
 import 'package:sajadah/content/store.dart';
+import 'package:sajadah/main.dart';
+import 'package:sajadah/words.dart';
 
 // These tests read the real packs in ../build/content (run `go run ./cmd/build-content` first).
 final built = Directory('../build/content');
@@ -139,6 +141,19 @@ void main() {
       expect(now.version, m.version);
       expect((await Core.open(store.file(now.pack('core')!).path)).ayat.length, 6236);
       expect(note.readAsStringSync(), '{"2:255":"keep me"}');
+    });
+
+    test('a changed phone language, offline, keeps the translation that is on the phone', () async {
+      final settings = Settings.open(store.user);
+      languageChoice.value = 'id';
+      addTearDown(() => languageChoice.value = null);
+      expect(spareTranslation(store, settings), isNull); // nothing here yet: the first download
+      await store.sync(srv.base, await ContentStore.fetchManifest(srv.base), packsFor(settings));
+      expect(spareTranslation(store, settings), isNull);
+      languageChoice.value = 'en';
+      final spare = spareTranslation(store, settings);
+      expect(spare, 'indonesian_affairs');
+      expect(store.installed(packsFor(settings, translation: spare)), isNotNull);
     });
 
     test('an interrupted download resumes where it stopped', () async {

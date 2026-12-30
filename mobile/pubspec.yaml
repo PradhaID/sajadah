@@ -1,7 +1,8 @@
 name: sajadah
-description: "A new Flutter project."
+description: "Quran reading, tajweed learning, prayer times and qibla. Free, without ads."
 publish_to: 'none'
-version: 0.1.0+1
+# The number after + must grow with every upload to Google Play.
+version: 1.0.0+1
 
 environment:
   sdk: ^3.14.0

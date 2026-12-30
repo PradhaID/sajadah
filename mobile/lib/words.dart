@@ -247,8 +247,8 @@ class Words {
       : const ['Imsak', 'Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
   String get useLocation => id ? 'Gunakan lokasi saya' : 'Use my location';
   String get locationWhy => id
-      ? 'Jadwal salat dan arah kiblat dihitung di ponsel ini dari lokasi Anda. Kami tidak menerima lokasi Anda. Untuk mencari nama desa atau kota, posisi Anda dikirim ke layanan peta Android (biasanya Google).'
-      : 'Prayer times and the qibla are worked out on this phone from your location. We never receive it. To find the name of your village or city, your position is sent to Android’s map service (usually Google).';
+      ? 'Jadwal salat dan arah kiblat dihitung di ponsel ini dari perkiraan lokasi Anda. Kami tidak menerima lokasi Anda. Untuk mencari nama kecamatan atau kota, posisi Anda dikirim ke layanan peta Android (biasanya Google).'
+      : 'Prayer times and the qibla are worked out on this phone from your approximate location. We never receive it. To find the name of your district or city, your position is sent to Android’s map service (usually Google).';
   String get locating => id ? 'Mencari lokasi…' : 'Finding your location…';
   String get updateLocation => id ? 'Perbarui lokasi' : 'Update location';
   String get locationDenied => id

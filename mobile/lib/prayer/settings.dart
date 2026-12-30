@@ -102,7 +102,7 @@ class PrayerSettings {
     _save();
   }
 
-  /// Keeps a new position, to about 100 metres, which is enough for the times and the village. A name that belongs to
+  /// Keeps a new position; Android already made it approximate, which is enough for the times. A name that belongs to
   /// another place is dropped. True when the place needs a name.
   bool setPosition(double lat, double lng) {
     double cut(double d) => (d * 1000).round() / 1000;
