@@ -72,7 +72,7 @@ Notes, bookmarks, settings and calendar notes stay on the phone, so they are not
 
 ## Before production
 
-- [ ] The tajweed review. The app and the store text both say that no ustadz has checked it yet. Launch with that notice, or wait: owner's decision.
+- [x] The tajweed review: the owner decided on 31 December 2026 to launch with the notice that no ustadz has checked it yet. The ustadz installs the app from Google Play and reviews it there; corrections follow as updates. Corrections to the tajweed data, translations and lessons reach phones as content packs, without a new Play version; the waqf texts and the app's own words need one.
 - [ ] Install from the internal test on a real phone: first download, airplane mode, prayer notification, qibla.
 - [ ] A phone that has a test build must uninstall it before installing from Play, because the signing key differs. That deletes its notes and bookmarks; write down any worth keeping.
 - [ ] Terms and privacy read by the owner.
