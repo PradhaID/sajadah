@@ -77,7 +77,7 @@ class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, Pl
     final t = words, theme = Theme.of(context), text = theme.textTheme;
     final p = Palette.of(theme.brightness);
     final now = DateTime.now();
-    final (:today, :next) = upcoming();
+    final (:today, :next, :current) = upcoming();
     final position = settings.position!, place = settings.place;
     final small = text.bodySmall?.copyWith(color: p.soft);
     final card = MediaQuery.textScalerOf(context).scale(92) + 36;
@@ -157,22 +157,7 @@ class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, Pl
                   ),
                 ),
                 const SizedBox(height: 12),
-                Card(
-                  child: Column(
-                    children: [
-                      for (final prayer in Prayer.values)
-                        if (prayer != Prayer.imsak || settings.method.hasImsak)
-                          _row(
-                            prayer,
-                            today.at[prayer] == null ? '—' : clockText(context, today.at[prayer]!),
-                            settings.adjust[prayer] ?? 0,
-                            next != null && next.at == today.at[prayer] && next.prayer == prayer,
-                            p,
-                            text,
-                          ),
-                    ],
-                  ),
-                ),
+                PrayerTable(today: today, current: current, settings: settings, adjustments: true),
                 const SizedBox(height: 8),
                 AlertSwitches(settings: settings),
                 const SizedBox(height: 16),
@@ -196,41 +181,6 @@ class _PrayerPageState extends State<PrayerPage> with WidgetsBindingObserver, Pl
       ],
     );
   }
-
-  Widget _row(Prayer prayer, String time, int adjust, bool next, Palette p, TextTheme text) {
-    final style = text.titleMedium?.copyWith(fontWeight: next ? FontWeight.w700 : FontWeight.w400);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-      decoration: BoxDecoration(
-        color: next ? p.tint : null,
-        border: prayer == Prayer.isha ? null : Border(bottom: BorderSide(color: p.line)),
-      ),
-      child: Row(
-        children: [
-          Icon(_icons[prayer.index], size: 22, color: next ? p.brand : p.gold),
-          const SizedBox(width: 16),
-          Expanded(child: Text(words.prayers[prayer.index], style: style)),
-          if (adjust != 0)
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Text(signed(adjust), style: text.bodySmall?.copyWith(color: next ? p.ink : p.soft)),
-            ),
-          Text(time, style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
-        ],
-      ),
-    );
-  }
-
-  /// In the order of the Prayer enum: night, first light, sunrise, the sun high, the sun lower, sunset, night.
-  static const _icons = [
-    Icons.nights_stay_outlined,
-    Icons.brightness_4_outlined,
-    Icons.wb_twilight,
-    Icons.wb_sunny,
-    Icons.wb_sunny_outlined,
-    Icons.wb_twilight,
-    Icons.nights_stay,
-  ];
 }
 
 /// A time as the phone writes it, never broken over two lines.
@@ -278,8 +228,8 @@ mixin PrayerClock<T extends StatefulWidget> on State<T>, WidgetsBindingObserver 
     if (mounted) setState(() {});
   }
 
-  /// Today's times and the next prayer. Needs a position.
-  ({DayTimes today, ({Prayer prayer, DateTime at})? next}) upcoming() {
+  /// Today's times, the next prayer and the one whose time it is. Needs a position.
+  ({DayTimes today, ({Prayer prayer, DateTime at})? next, ({Prayer prayer, DateTime? until})? current}) upcoming() {
     final now = DateTime.now();
     final days = [
       for (var i = -1; i < 2; i++)
@@ -288,7 +238,175 @@ mixin PrayerClock<T extends StatefulWidget> on State<T>, WidgetsBindingObserver 
           return settings.times(d, ramadan: _ramadan.contains(_key(d)));
         }(),
     ];
-    return (today: days[1], next: nextPrayer(now, days));
+    return (today: days[1], next: nextPrayer(now, days), current: currentPrayer(now, days));
+  }
+}
+
+/// Today's times. The prayer whose time it is now stands out: larger, on green, with when it ends.
+class PrayerTable extends StatelessWidget {
+  const PrayerTable({
+    super.key,
+    required this.today,
+    required this.current,
+    required this.settings,
+    this.adjustments = false,
+    this.onTap,
+  });
+  final DayTimes today;
+  final ({Prayer prayer, DateTime? until})? current;
+  final PrayerSettings settings;
+
+  /// Whether to show the minutes the reader added or took away.
+  final bool adjustments;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: InkWell(
+      onTap: onTap,
+      child: Column(
+        children: [
+          for (final prayer in Prayer.values)
+            if (prayer != Prayer.imsak || settings.method.hasImsak) _row(context, prayer),
+        ],
+      ),
+    ),
+  );
+
+  Widget _row(BuildContext context, Prayer prayer) {
+    final theme = Theme.of(context), text = theme.textTheme;
+    final p = Palette.of(theme.brightness);
+    final now = current?.prayer == prayer, until = current?.until;
+    final at = today.at[prayer], adjust = adjustments ? settings.adjust[prayer] ?? 0 : 0;
+    final style = now
+        ? text.titleLarge?.copyWith(color: p.onBrand, fontWeight: FontWeight.w700)
+        : text.titleMedium?.copyWith(fontWeight: FontWeight.w400);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: now ? 14 : 11),
+      decoration: BoxDecoration(
+        color: now ? p.brand : null,
+        border: prayer == Prayer.isha || now ? null : Border(bottom: BorderSide(color: p.line)),
+      ),
+      child: MergeSemantics(
+        child: Row(
+          children: [
+            Icon(_icons[prayer.index], size: now ? 28 : 22, color: now ? p.onBrand : p.gold),
+            SizedBox(width: now ? 13 : 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(words.prayers[prayer.index], style: style),
+                  if (now)
+                    Text(
+                      words.nowUntil(until == null ? null : clockText(context, until)),
+                      style: text.bodySmall?.copyWith(color: p.onBrand),
+                    ),
+                ],
+              ),
+            ),
+            if (adjust != 0)
+              Padding(
+                padding: const EdgeInsets.only(left: 8, right: 10),
+                child: Text(signed(adjust), style: text.bodySmall?.copyWith(color: now ? p.onBrand : p.soft)),
+              ),
+            // Shrinks instead of breaking over lines when the text is very large.
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: Text(
+                  at == null ? '—' : clockText(context, at),
+                  style: style?.copyWith(fontSize: now ? 28 : null, fontFeatures: const [FontFeature.tabularFigures()]),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// In the order of the Prayer enum: night, first light, sunrise, the sun high, the sun lower, sunset, night.
+  static const _icons = [
+    Icons.nights_stay_outlined,
+    Icons.brightness_4_outlined,
+    Icons.wb_twilight,
+    Icons.wb_sunny,
+    Icons.wb_sunny_outlined,
+    Icons.wb_twilight,
+    Icons.nights_stay,
+  ];
+}
+
+/// Today's times side by side for the first screen: icon, name, time. The prayer whose time it is now is on green.
+/// Imsak is only on the Prayer Times page. Large text gets two lines of three.
+class PrayerStrip extends StatelessWidget {
+  const PrayerStrip({super.key, required this.today, required this.current, this.onTap});
+  final DayTimes today;
+  final ({Prayer prayer, DateTime? until})? current;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = [
+      for (final prayer in Prayer.values)
+        if (prayer != Prayer.imsak) prayer,
+    ];
+    final wide = MediaQuery.textScalerOf(context).scale(10) > 13 ? 3 : shown.length;
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Column(
+            children: [
+              for (var i = 0; i < shown.length; i += wide)
+                Row(children: [for (final prayer in shown.skip(i).take(wide)) Expanded(child: _cell(context, prayer))]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _cell(BuildContext context, Prayer prayer) {
+    final theme = Theme.of(context), text = theme.textTheme;
+    final p = Palette.of(theme.brightness);
+    final now = current?.prayer == prayer, at = today.at[prayer];
+    // "11:59 AM" is too wide for one cell, so AM or PM goes below.
+    final clock = at == null ? ['—'] : clockText(context, at).split(RegExp(r'\s'));
+    // Shrinks instead of breaking over lines.
+    Widget line(String s, TextStyle? style) => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(s, style: style),
+    );
+    return Semantics(
+      selected: now,
+      child: MergeSemantics(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
+          decoration: BoxDecoration(color: now ? p.brand : null, borderRadius: BorderRadius.circular(10)),
+          child: Column(
+            children: [
+              Icon(PrayerTable._icons[prayer.index], size: 20, color: now ? p.onBrand : p.gold),
+              const SizedBox(height: 6),
+              line(words.prayers[prayer.index], text.bodySmall?.copyWith(color: now ? p.onBrand : p.soft)),
+              const SizedBox(height: 2),
+              line(
+                clock.first,
+                text.titleSmall?.copyWith(
+                  color: now ? p.onBrand : null,
+                  fontWeight: now ? FontWeight.w800 : FontWeight.w600,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              if (clock.length > 1) line(clock.last, text.labelSmall?.copyWith(color: now ? p.onBrand : p.soft)),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

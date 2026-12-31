@@ -1,0 +1,1178 @@
+{{Infobox writing system
+ |name=Abjad Arab
+ |type=[[Abjad]] tidak murni
+ |languages=[[Bahasa Arab]]
+ |time=356 M sampai sekarang
+ |fam1=[[Hieroglif Mesir]]
+ |fam2=[[Abjad Proto-Sinai|Proto-Sinai]]
+ |fam3=[[Abjad Fenisia|Fenisia]]
+ |fam4=[[Abjad Aram|Aram]]
+ |fam5=[[Abjad Suryani|Suryani]]
+ |fam6=[[Abjad Nabath|Nabath]]
+ |unicode={{ublist
+	|class=nowrap
+	|[http://www.unicode.org/charts/PDF/U0600.pdf U+0600–U+06FF]{{smaller|Arabic}}
+	|[http://www.unicode.org/charts/PDF/U0750.pdf U+0750–U+077F] {{smaller|Arabic Supplement}}
+	|[http://www.unicode.org/charts/PDF/U08A0.pdf U+08A0–U+08FF] {{smaller|Arabic Extended-A}}
+	|[http://www.unicode.org/charts/PDF/UFB50.pdf U+FB50–U+FDFF] {{smaller|Arabic Presentation Forms-A}}
+	|[http://www.unicode.org/charts/PDF/UFE70.pdf U+FE70–U+FEFF] {{smaller|Arabic Presentation Forms-B}}
+	|[http://www.unicode.org/charts/PDF/U1EE00.pdf U+1EE00–U+1EEFF] {{smaller|Arabic Mathematical Alphabetic Symbols}}
+}}
+ |iso15924=Arab
+ |sample=Arabic Language.svg
+ |imagesize=200px
+ }}
+{{Arabic-script sidebar}}
+{{alphabet}}
+{{contains Arabic text}}
+[[File:Arabic alphabet world distribution.png|jmpl|400px|Negara-negara pengguna abjad Arab: {{Legend|#00884B|sebagai aksara resmi tersendiri}}
+{{Legend|#83C30F|sebagai aksara sekunder.}}]]
+
+'''Abjad Arab''' ({{lang|ar|الأَبْجَدِيَّة العَرَبِيَّة}} ''{{transl|ar|ALA|al-abjadīyah al-ʻarabīyah}}''; atau {{lang|ar|الحُرُوف العَرَبِيَّة}} ''{{transl|ar|al-ḥurūf al-ʻarabīyah}}'') (juga disebut sebagai '''huruf hijaiah)''' adalah abjad yang digunakan untuk menuliskan [[Bahasa Arab]], serta beberapa bahasa di [[Asia]] dan [[Afrika]]. Abjad Arab terdiri dari 28 huruf dengan arah penulisan dari kanan ke kiri  dengan gaya tulisan [[kursif|bersambung]].
+
+Asalnya, abjad ini adalah [[sistem penulisan abjad|abjad]] murni, yaitu yang hanya terdiri dari [[konsonan]], tetapi sekarang bukan lagi. Sama halnya dengan [[sistem penulisan abjad]] yang lain, seperti [[abjad Ibrani]], para penulis kemudian merancang indikator suara [[vokal (linguistik)|vokal]] menggunakan tanda vokal terpisah.
+
+Abjad Arab berasal dari [[Aksara Aramea]] (dari bahasa Syria dan Nabatea), di mana abjad Aram terlihat kemiripannya dengan abjad Koptik dan Yunani. Terlihat perbedaan penulisan antara Magribi dan Timur Tengah. Di antaranya adalah penulisan huruf qaf dan fa. Di wilayah [[Arab Maghrib]], huruf {{transl|ar|qāf}} dituliskan dengan memiliki titik di bawah dan {{transl|ar|fā'}} dengan satu titik di atasnya.
+
+== Huruf Konsonan ==
+Basis abjad Arab memiliki 28 [[huruf]]. Bahasa selain Arab yang mengadaptasi [[aksara Arab]] telah menambahi dan mengurangi beberapa huruf, seperti [[bahasa Kurdi]], [[bahasa Persia]], [[bahasa Turki Utsmaniyah]], [[bahasa Sindhi]], [[bahasa Urdu]], [[Abjad Jawi|bahasa Melayu]], [[Abjad Pegon|bahasa Jawa]], [[bahasa Sunda]], [[bahasa Pashtun]], dan [[bahasa Malayalam]] (dengan sistem penulisannya [[Arabi Malayalam]]), yang semuanya memiliki huruf-huruf tambahan seperti bisa dilihat di bawah. Tidak ada [[kapitalisasi|huruf kapital]].
+
+Huruf-hurufnya banyak yang serupa, tetapi dibedakan dengan adanya titik(-titik) (''{{transl|ar|ALA|i‘jām}}'') di atas atau di bawah bentuk huruf (''{{transl|ar|[[rasm]]}}''). Titik(-titik) tersebut merupakan bagian tak terpisahkan dari sebuah huruf karena berfungsi membedakan beberapa huruf yang berlainan bunyi. Misalnya, dua huruf dalam bahasa Arab yang ditransliterasikan dengan ''{{transl|ar|b}}'' dan ''{{transl|ar|t}}'' adalah dua huruf dengan bentuk yang sama, tetapi ''{{transl|ar|b}}'' bertitik satu di bawah, {{lang|ar|ب}}, dan ''{{transl|ar|t}}'' bertitik dua di atas, {{lang|ar|ت}}.
+
+Bahasa Arab dalam versi tulisan tangan maupun cetak sama-sama bergaya [[kursif]], yang (kebanyakan) hurufnya ditulis menyambung dengan huruf di dekatnya jika masih satu kata.
+
+=== Urut-urutan abjad ===
+Ada dua susunan kolateral utama untuk abjad Arab, yaitu abjad dan hija.
+
+Urut-urutan ''{{transl|ar|abjadī}}'' yang asli ({{lang|ar|أَبْجَدِي}}), digunakan untuk ''[[lettering]]'', berasal dari [[abjad Fenisia]] dan oleh karenanya mirip dengan urut-urutan abjad turunannya, seperti [[abjad Ibrani]]. Dalam urut-urutan ini huruf-hurufnya juga dipakai untuk [[sistem bilangan abjad|bilangan]] dan memiliki [[sandi (kriptografi)|sandi]]/kode alfanumerik serupa [[Gematria]] pada bahasa Ibrani dan ''[[:en:isopsephy|isopsephy]]'' pada bahasa Yunani.
+
+Sementara itu, urut-urutan ''{{transl|ar|hijā’ī}}'' ({{lang|ar|هِجَائِي}}) atau ''{{transl|ar|ALA|alifbā’ī}}'' ({{lang|ar|أَلِفْبَائِي}}) tersusun berkelompok berdasarkan keserupaan bentuk. Urut-urutan ini digunakan apabila daftar kata atau nama perlu diurutkan, seperti pada buku telepon, daftar absensi, dan kamus.
+
+==== Abjadī ====
+Urut-urutan ''{{transl|ar|abjadī}}'' bukanlah sekadar lanjutan sejarah dari urut-urutan yang ada sebelumnya, yaitu urut-urutan alfabet Semitik (dari Utara), semenjak alfabet Semitik mengandung satu tempat yang berkorespondensi (sesuai) terhadap huruf ''[[samekh]] / semkat'' {{lang|he|ס}} dari bahasa Aram, padahal tidak ada satu huruf pun dari abjad Arab yang sejarahnya berasal dari huruf tersebut. Meskipun tidak ada huruf ''{{transl|he|sameḵ}}'', hal ini diimbangi dengan terbaginya huruf ''[[Syin (huruf Ibrani)|syin]]'' {{lang|he|ש}} menjadi dua huruf Arab, {{lang|ar|ش}} (''syīn'') dan {{lang|ar|ﺱ}} (''sīn'') yang urutannya menempati urutan ''{{transl|he|sameḵ}}''. Enam huruf lainnya yang tidak berkorespondesi terhadap huruf Semitik (dari Utara) manapun ditempatkan di urutan belakang.
+
+{| class="wikitable" style="text-align:center;"
+|+ Urutan ''{{transl|ar|ALA|abjadī}}'' secara umum
+|-
+| {{lang|ar|غ}} || {{lang|ar|ظ}} || {{lang|ar|ض}} || {{lang|ar|ذ}} || {{lang|ar|خ}} || {{lang|ar|ث}} || {{lang|ar|ت}} || {{lang|ar|ش}} || {{lang|ar|ر}} || {{lang|ar|ق}} || {{lang|ar|ص}} || {{lang|ar|ف}} || {{lang|ar|ع}} || {{lang|ar|س}} || {{lang|ar|ن}} || {{lang|ar|م}} || {{lang|ar|ل}} || {{lang|ar|ك}} || {{lang|ar|ي}} || {{lang|ar|ط}} || {{lang|ar|ح}} || {{lang|ar|ز}} || {{lang|ar|و}} || {{lang|ar|ه}} || {{lang|ar|د}} || {{lang|ar|ج}} || {{lang|ar|ب}} || {{lang|ar|ا}}
+|-
+| {{transl|ar|gh}} || {{transl|ar|ẓ}} || {{transl|ar|ḍ}} || {{transl|ar|dh}} || {{transl|ar|kh}} || {{transl|ar|th}} || {{transl|ar|t}} || {{transl|ar|sh}} || {{transl|ar|r}} || {{transl|ar|q}} || {{transl|ar|ṣ}} || {{transl|ar|f}} || '''{{transl|ar|‘}}''' || {{transl|ar|s}} || {{transl|ar|n}} || {{transl|ar|m}} || {{transl|ar|l}} || {{transl|ar|k}} || {{transl|ar|y}} || {{transl|ar|ṭ}} || {{transl|ar|ḥ}} || {{transl|ar|z}} || {{transl|ar|w}} || {{transl|ar|h}} || {{transl|ar|d}} || {{transl|ar|j}} || {{transl|ar|b}} || {{transl|ar|ā}}
+|- style="color:gray"
+| 28 || 27 || 26 || 25 || 24 || 23 || 22 || 21 || 20 || 19 || 18 || 17 || 16 || 15 || 14 || 13 || 12 || 11 || 10 || 09 || 08 || 07 || 06 || 05 || 04 || 03 || 02 || 01
+|-
+| colspan=2 bgcolor=yellow |
+| colspan=1 bgcolor=yellow  |
+| colspan=4 bgcolor=lightgrey |
+| colspan=1 bgcolor=pink |
+| colspan=2 bgcolor=lightgrey |
+| colspan=1 bgcolor=yellow |
+| colspan=2 bgcolor=lightgrey |
+| colspan=1 bgcolor=pink |
+| colspan=14 bgcolor=lightgrey |
+|}
+
+Urutan ini umumnya diungkapkan dengan ungkapan:
+
+<span lang="ar">اَبْجَدْ هَوَّزْ  حُطِّي كَلَمَنْ سَعْفَصْ قَرَشَتْ ثَخَذْ ضَظَغْ</span>
+:''{{transl|ar|abjad hawwaz ḥuṭṭī kalaman sa‘faṣ qarashat thakhadh ḍaẓagh}}''.
+Ada ungkapan lainnya:
+
+<span lang="ar">اَبُجَدٍ هَوَزٍ حُطِيَ كَلْمَنْ سَعْفَصْ قُرِشَتْ ثَخُذْ ضَظُغْ</span> 
+:''{{transl|ar|abujadin hawazin ḥuṭiya kalman sa‘faṣ qurishat thakhudh ḍaẓugh}}''
+Atau:
+
+<span lang="ar">اَبَجَدٌ هَوَزٌ حَطَيَكٌ لَمَنٌ سَعٌفَصٌ قَرَشٌ تَثَخَذٌ ضَظَغٌ</span>
+
+''{{transl|ar|abajadun hawazun ḥaṭayakun lamanun sa‘unfaṣun qarashun tathakhadhun ḍaẓaghun}}''
+
+{| class="wikitable" style="text-align:center;"
+|+ Urutan ''{{transl|ar|abjadī}}'' di [[Arab Maghrib]] (tampaknya lebih tua)<ref name=magb>{{ar icon}} [http://alyaseer.net/vb/showthread.php?t=8807 Alyaseer.net {{lang|ar|ترتيب المداخل والبطاقات في القوائم والفهارس الموضوعية}} Ordering entries and cards in subject indexes] Discussion thread ''(Accessed 2009-October–06)''</ref>
+|-
+| {{lang|ar|ش}} || {{lang|ar|غ}} || {{lang|ar|ظ}} || {{lang|ar|ذ}} || {{lang|ar|خ}} || {{lang|ar|ث}} || {{lang|ar|ت}} || {{lang|ar|س}} || {{lang|ar|ر}} || {{lang|ar|ق}} || {{lang|ar|ض}} || {{lang|ar|ف}} || {{lang|ar|ع}} || {{lang|ar|ص}} || {{lang|ar|ن}} || {{lang|ar|م}} || {{lang|ar|ل}} || {{lang|ar|ك}} || {{lang|ar|ي}} || {{lang|ar|ط}} || {{lang|ar|ح}} || {{lang|ar|ز}} || {{lang|ar|و}} || {{lang|ar|ه}} || {{lang|ar|د}} || {{lang|ar|ج}} || {{lang|ar|ب}} || {{lang|ar|ا}}
+|-
+| {{transl|ar|sh}} || {{transl|ar|gh}} || {{transl|ar|ẓ}} || {{transl|ar|dh}} || {{transl|ar|kh}} || {{transl|ar|th}} || {{transl|ar|t}} || {{transl|ar|s}} || {{transl|ar|r}} || {{transl|ar|q}} || {{transl|ar|ḍ}} || {{transl|ar|f}} || '''{{transl|ar|‘}}''' || {{transl|ar|ṣ}} || {{transl|ar|n}} || {{transl|ar|m}} || {{transl|ar|l}} || {{transl|ar|k}} || {{transl|ar|y}} || {{transl|ar|ṭ}} || {{transl|ar|ḥ}} || {{transl|ar|z}} || {{transl|ar|w}} || {{transl|ar|h}} || {{transl|ar|d}} || {{transl|ar|j}} || {{transl|ar|b}} || {{transl|ar|ā}}
+|- style="color:gray"|
+| 28 || 27 || 26 || 25 || 24 || 23 || 22 || 21 || 20 || 19 || 18 || 17 || 16 || 15 || 14 || 13 || 12 || 11 || 10 || 09 || 08 || 07 || 06 || 05 || 04 || 03 || 02 || 01
+|-
+| colspan=1 bgcolor=pink |
+| colspan=2 bgcolor=yellow |
+| colspan=4 bgcolor=lightgrey |
+| colspan=1 bgcolor=pink |
+| colspan=2 bgcolor=lightgrey |
+| colspan=1 bgcolor=yellow |
+| colspan=2 bgcolor=lightgrey |
+| colspan=1 bgcolor=yellow |
+| colspan=14 bgcolor=lightgrey |
+|}
+
+Urutan yang ini bisa diungkapkan dengan ungkapan:
+
+<span lang="ar">اَبُجَدٍ هَوَزٍ حُطِيَ كَلْمَنْ صَعْفَضْ قُرِسَتْ ثَخُذْ ظَغُشْ</span>
+:''{{transl|ar|abujadin hawazin ḥuṭiya kalman ṣa‘faḍ qurisat thakhudh ẓaghush}}''
+
+==== Hijā’ī ====
+Kamus-kamus modern dan buku-buku rujukan lainnya tidak menggunakan urut-urutan ''{{transl|ar|abjadī}}'' untuk mengurutkan secara alfabetis. Sebagai gantinya, digunakanlah urut-urutan ''{{transl|ar|hijā’ī}}'' yang lebih baru yang di huruf-hurufnya dikelompokkan menurut keserupaan bentuk. Urut-urutan ''hijā’ī'' ini tidak pernah digunakan sebagai bilangan.
+
+{| class="wikitable" style="text-align:center;"
+|+ Urutan ''{{transl|ar|hijā’ī}}'' secara umum
+|-
+| {{lang|ar|ي}} || {{lang|ar|و}} || {{lang|ar|ه}} || {{lang|ar|ن}} || {{lang|ar|م}} || {{lang|ar|ل}} || {{lang|ar|ك}} || {{lang|ar|ق}} || {{lang|ar|ف}} || {{lang|ar|غ}} || {{lang|ar|ع}} || {{lang|ar|ظ}} || {{lang|ar|ط}} || {{lang|ar|ض}} || {{lang|ar|ص}} || {{lang|ar|ش}} || {{lang|ar|س}} || {{lang|ar|ز}} || {{lang|ar|ر}} || {{lang|ar|ذ}} || {{lang|ar|د}} || {{lang|ar|خ}} || {{lang|ar|ح}} || {{lang|ar|ج}} || {{lang|ar|ث}} || {{lang|ar|ت}} || {{lang|ar|ب}} || {{lang|ar|ا}}
+|-
+| {{transl|ar|y}} || {{transl|ar|w}} || {{transl|ar|h}} || {{transl|ar|n}} || {{transl|ar|m}} || {{transl|ar|l}} || {{transl|ar|k}} || {{transl|ar|q}} || {{transl|ar|f}} || {{transl|ar|gh}} || '''{{transl|ar|‘}}''' || {{transl|ar| ẓ}} || {{transl|ar|ṭ}} || {{transl|ar|ḍ}} || {{transl|ar|ṣ}} || {{transl|ar|sh}} || {{transl|ar|s}} || {{transl|ar|z}} || {{transl|ar|r}} || {{transl|ar|dh}} || {{transl|ar|d}} || {{transl|ar|kh}} || {{transl|ar|ḥ}} || {{transl|ar|j}} || {{transl|ar|th}} || {{transl|ar|t}} || {{transl|ar|b}} || {{transl|ar|ā}}
+|-
+| colspan=3 bgcolor=lightgrey |
+| colspan=4 bgcolor=lightgreen |
+| colspan=4 bgcolor=lightblue |
+| colspan=2 bgcolor=lightgreen |
+| colspan=2 bgcolor=lightblue |
+| colspan=2 bgcolor=pink |
+| colspan=11 bgcolor=lightgrey |
+|}
+
+Urut-urutan ''hijā’ī'' lainnya digunakan secara luas di wilayah [[Arab Maghrib]] hingga baru-baru ini ketika digantikan dengan urut-urutan dari [[:en:Mashriq|Masyriq]].<ref name=magb/>
+{| class="wikitable" style="text-align:center;"
+|+ Urutan ''{{transl|ar|hijā’ī}}'' di Arab Maghrib
+|-
+| {{lang|ar|ي}} || {{lang|ar|و}} || {{lang|ar|ه}} || {{lang|ar|ش}} || {{lang|ar|س}} || {{lang|ar|ق}} || {{lang|ar|ف}} || {{lang|ar|غ}} || {{lang|ar|ع}} || {{lang|ar|ض}} || {{lang|ar|ص}} || {{lang|ar|ن}} || {{lang|ar|م}} || {{lang|ar|ل}} || {{lang|ar|ك}} || {{lang|ar|ظ}} || {{lang|ar|ط}} || {{lang|ar|ز}} || {{lang|ar|ر}} || {{lang|ar|ذ}} || {{lang|ar|د}} || {{lang|ar|خ}} || {{lang|ar|ح}} || {{lang|ar|ج}} || {{lang|ar|ث}} || {{lang|ar|ت}} || {{lang|ar|ب}} || {{lang|ar|ا}}
+|-
+| {{transl|ar|y}} || {{transl|ar|w}} || {{transl|ar|h}} || {{transl|ar|sh}} || {{transl|ar|s}} || {{transl|ar|q}} || {{transl|ar|f}} || {{transl|ar|gh}} || '''{{transl|ar|‘}}''' || {{transl|ar|ḍ}} || {{transl|ar|ṣ}} || {{transl|ar|n}} || {{transl|ar|m}} || {{transl|ar|l}} || {{transl|ar|k}} || {{transl|ar|ẓ}} || {{transl|ar|ṭ}} || {{transl|ar|z}} || {{transl|ar|r}} || {{transl|ar|dh}} || {{transl|ar|d}} || {{transl|ar|kh}} || {{transl|ar|ḥ}} || {{transl|ar|j}} || {{transl|ar|th}} || {{transl|ar|t}} || {{transl|ar|b}} || {{transl|ar|ā}}
+|-
+| colspan=3 bgcolor=lightgrey |
+| colspan=2 bgcolor=pink |
+| colspan=4 bgcolor=lightblue |
+| colspan=2 bgcolor=lightblue |
+| colspan=4 bgcolor=lightgreen |
+| colspan=2 bgcolor=lightgreen |
+| colspan=11 bgcolor=lightgrey |
+|}
+
+=== Bentuk huruf ===
+<!--{{Calligraphy}}-->
+Abjad Arab selalu kursif (seperti tegak bersambung) dan huruf-hurufnya berubah bentuk berdasarkan letaknya dalam suatu kata. Huruf-hurufnya bisa tampil dalam empat bentuk sesuai tempatnya apakah di awal, tengah, akhir, atau menyendiri. Meskipun banyak huruf yang bervariasi, beberapa huruf tetap satu bentuk meskipun berbeda tempat. Secara umum, huruf-huruf dalam satu kata dihubungkan bersama-sama di kedua sisinya (depan dan belakang) menggunakan garis pendek horizontal, tetapi enam huruf ({{lang|ar|و ز ر ذ د ا}}) hanya bisa dihubungkan dengan huruf di depannya (sebelumnya). Sebagai contoh, {{lang|ar|أرارات}} ([[Ararat]]) hanya memiliki bentuk menyendiri karena masing-masing huruf tidak bisa dihubungkan dengan huruf di belakangnya. Sebagai tambahan, ada kombinasi huruf yang ditulis berupa ligatur (bentuk khusus), terutama ''{{transl|ar|lām-alif}}''.<ref>{{cite book |title=Writing Systems: A Linguistic Approach |url=https://archive.org/details/writingsystemsli0000roge |author=Rogers, Henry |publisher=Blackwell Publishing |year=2005 |page=[https://archive.org/details/writingsystemsli0000roge/page/135 135]}}</ref>
+
+==== Tabel huruf-huruf utama ====
+<!--{{other uses|Aksara Arab}}-->
+''<big>''
+{| class="wikitable sortable"
+|+ Penggunaan huruf Arab dalam bahasa Arab untuk literatur
+|-
+! colspan="2" |Secara Umum
+! colspan="2" |[[Arab Maghrib]]
+! rowspan="2" |Nama<br />Huruf
+! rowspan="2" |Nama Huruf<br />dalam Arab
+! rowspan="2" |Transliterasi<br />[[Alfabet Fonetik Internasional|IPA]]
+! rowspan="2" |Transliterasi Internasional
+! rowspan="2" |Transliterasi
+Indonesia<ref>{{cite book|last=Departemen Agama RI|first=|date=2003|title=Pedoman transliterasi Arab Latin: keputusan bersama Menteri Agama dan Menteri P dan K nomor 158 tahun 1987 nomor 0543b/u/1987|url=|location=Jakarta, Indonesia|publisher=Departemen Agama RI|isbn=9793370424|archive-url=|archive-date=}}</ref><ref>{{cite book|last=Dewan Bahasa dan Pustaka|first=|date=1992|title=Pedoman Transliterasi Huruf Arab Ke Huruf Rumi|url=|location=|publisher=Dewan Bahasa dan Pustaka|isbn=9836232028|archive-url=|archive-date=}}</ref>
+! colspan="3" |Bentuk di dalam kata
+! rowspan="2" |Bentuk<br />terpisah
+|-
+!Abjadī !! Hijā'ī
+!Abjadī !! Hijā'ī
+!Akhir
+!Tengah
+!Awal
+|- style="text-align:center;"
+! !! !! !! !! !! !!
+!
+! !! !! !! !! &nbsp;<!-- baris tersendiri untuk ikon pengurutan -->
+|- style="text-align:center;"
+|1.
+|1.
+|1.
+|1.
+|{{transl|ar|ALA|’alif}}
+|ألف
+| -
+|''a/ā''
+|(Tidak
+dilambangkan)
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|ـا}}</span>
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|[[ا]]}}</span>
+|- style="text-align:center;"
+|2.
+|2.
+|2.
+|2.
+|{{transl|ar|ALA|bā’}}
+|باء
+|/b/
+|''b''
+|''b''
+|<span style="font-size:190%;">{{lang|ar|ـب}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـبـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|بـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ب]]}}</span>
+|- style="text-align:center;"
+|22.
+|3.
+|22.
+|3.
+|{{transl|ar|ALA|tā’}}
+|تاء
+|/t/
+|''t''
+|''t''
+|<span style="font-size:190%;">{{lang|ar|ـت}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـتـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|تـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ت]]}}</span>
+|- style="text-align:center;"
+|23.
+|4.
+|23.
+|4.
+|{{transl|ar|ALA|thā’}}
+|ثاء
+|/θ/
+|''ṯ''
+|''ṡ''
+|<span style="font-size:190%;">{{lang|ar|ـث}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـثـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|ثـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ث]]}}</span>
+|- style="text-align:center;"
+|3.
+|5.
+|3.
+|5.
+|{{transl|ar|jīm}}
+|جيم
+|/d͜ʒ/
+|''ǧ''
+|''j''
+|<span style="font-size:190%;">{{lang|ar|ـج}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـجـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|جـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ج]]}}</span>
+|- style="text-align:center;"
+|8.
+|6.
+|8.
+|6.
+|{{transl|ar|ALA|ḥā’}}
+|حاء
+|/ħ/
+|''ḥ''
+|''ḥ''
+|<span style="font-size:190%;">{{lang|ar|ـح}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـحـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|حـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ح]]}}</span>
+|- style="text-align:center;"
+|24.
+|7.
+|24.
+|7.
+|{{transl|ar|ALA|khā’}}
+|خاء
+|/x/
+|''ḫ''
+|''kh''
+|<span style="font-size:190%;">{{lang|ar|ـخ}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـخـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|خـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[خ]]}}</span>
+|- style="text-align:center;"
+|4.
+|8.
+|4.
+|8.
+|{{transl|ar|ALA|dāl}}
+|دال
+|/d/
+|''d''
+|''d''
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|ـد}}</span>
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|[[د]]}}</span>
+|- style="text-align:center;"
+|25.
+|9.
+|25.
+|9.
+|{{transl|ar|ALA|dhāl}}
+|ذال
+|/ð/
+|''ḏ''
+|''ż''
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|ـذ}}</span>
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|[[ذ]]}}</span>
+|- style="text-align:center;"
+|20.
+|10.
+|20.
+|10.
+|{{transl|ar|ALA|rā’}}
+|راء
+|/r/
+|''r''
+|''r''
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|ـر}}</span>
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|[[ر]]}}</span>
+|- style="text-align:center;"
+|7.
+|11.
+|7.
+|11.
+|{{transl|ar|ALA|zayn}} / {{transl|ar|ALA|zāy}}
+|زاي
+|/z/
+|''z''
+|''z''
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|ـز}}</span>
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|[[ز]]}}</span>
+|- style="text-align:center;"
+|15.
+|12.
+|21.
+|24.
+|{{transl|ar|ALA|sīn}}
+|سين
+|/s/
+|''s''
+|s
+|<span style="font-size:190%;">{{lang|ar|ـس}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـسـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|سـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[س]]}}</span> {{ref|a|[a]}}
+|- style="text-align:center;"
+|21.
+|13.
+|28.
+|25.
+|{{transl|ar|ALA|shīn}}
+|شين
+|''{{transl|ar|ALA|sh}}''
+|''š''
+|''sy''
+|<span style="font-size:190%;">{{lang|ar|ـش}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـشـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|شـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ش]]}}</span>
+|- style="text-align:center;"
+|18.
+|14.
+|15.
+|18.
+|{{transl|ar|ALA|ṣād}}
+|صاد
+|/sˠ/
+|''ṣ''
+|''ṣ''
+|<span style="font-size:190%;">{{lang|ar|ـص}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـصـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|صـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ص]]}}</span>
+|- style="text-align:center;"
+|26.
+|15.
+|18.
+|19.
+|{{transl|ar|ALA|ḍād}}
+|ضاد
+|/dˠ/
+|''ḍ''
+|''ḍ''
+|<span style="font-size:190%;">{{lang|ar|ـض}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـضـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|ضـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ض]]}}</span>
+|- style="text-align:center;"
+|9.
+|16.
+|9.
+|12.
+|{{transl|ar|ALA|ṭā’}}
+|طاء
+|/tˠ/
+|''ṭ''
+|''ṭ''
+|<span style="font-size:190%;">{{lang|ar|ـط}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـطـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|طـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ط]]}}</span>
+|- style="text-align:center;"
+|27.
+|17.
+|26.
+|13.
+|{{transl|ar|ALA|ẓā’}}
+|ظاء
+|/ðˠ/
+|''ẓ''
+|''ẓ''
+|<span style="font-size:190%;">{{lang|ar|ـظ}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـظـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|ظـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ظ]]}}</span>
+|- style="text-align:center;"
+|16.
+|18.
+|16.
+|20.
+|{{transl|ar|ALA|‘ayn}}
+|عين
+|/ʕ/
+|''‘''
+|''‘''
+|<span style="font-size:190%;">{{lang|ar|ـع}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـعـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|عـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ع]]}}</span>
+|- style="text-align:center;"
+|28.
+|19.
+|27.
+|21.
+|{{transl|ar|ALA|ghayn}}
+|غين
+|/‌‍ɣ/
+|''ġ''
+|''g''
+|<span style="font-size:190%;">{{lang|ar|ـغ}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـغـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|غـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[غ]]}}</span>
+|- style="text-align:center;"
+|17.
+|20.
+|17.
+|22.
+|{{transl|ar|ALA|fā’}}
+|فاء
+|/f/
+|''f''
+|''f''
+|<span style="font-size:190%;">{{lang|ar|ـف}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـفـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|فـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ف]]}}</span> {{ref|a|[a]}}
+|- style="text-align:center;"
+|19.
+|21.
+|19.
+|23.
+|{{transl|ar|ALA|qāf}}
+|قاف
+|/q/
+|''q''
+|''q''
+|<span style="font-size:190%;">{{lang|ar|ـق}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـقـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|قـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ق]]}}</span> {{ref|a|[a]}}
+|- style="text-align:center;"
+|11.
+|22.
+|11.
+|14.
+|{{transl|ar|ALA|kāf}}
+|كاف
+|/k/
+|''k''
+|''k''
+|<span style="font-size:190%;">{{lang|ar|ـك}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـكـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|كـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ك]]}}</span>
+|- style="text-align:center;"
+|12.
+|23.
+|12.
+|15.
+|{{transl|ar|ALA|lām}}
+|لام
+|/l/
+|''l''
+|''l''
+|<span style="font-size:190%;">{{lang|ar|ـل}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـلـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|لـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ل]]}}</span>
+|- style="text-align:center;"
+|13.
+|24.
+|13.
+|16.
+|{{transl|ar|ALA|mīm}}
+|ميم
+|/m/
+|''m''
+|''m''
+|<span style="font-size:190%;">{{lang|ar|ـم}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـمـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|مـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[م]]}}</span>
+|- style="text-align:center;"
+|14.
+|25.
+|14.
+|17.
+|{{transl|ar|ALA|nūn}}
+|نون
+|/n/
+|''n''
+|''n''
+|<span style="font-size:190%;">{{lang|ar|ـن}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـنـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|نـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ن]]}}</span>
+|- style="text-align:center;"
+|5.
+|26.
+|5.
+|26.
+|{{transl|ar|ALA|hā’}}
+|هاء
+|/h/
+|''h''
+|''h''
+|<span style="font-size:190%;">{{lang|ar|ـه}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـهـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|هـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ه]]}}</span>
+|- style="text-align:center;"
+|6.
+|27.
+|6.
+|27.
+|{{transl|ar|ALA|wāw}}
+|واو
+|/w/
+|''w/ū''
+|''w''
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|ـو}}</span>
+| colspan="2" |<span style="font-size:190%;">{{lang|ar|[[و]]}}</span>
+|- style="text-align:center;"
+|10.
+|28.
+|10.
+|28.
+|{{transl|ar|ALA|yā’}}
+|ياء
+|/j/
+|''y/ī''
+|''y''
+|<span style="font-size:190%;">{{lang|ar|ـي}}</span>
+|<span style="font-size:190%;">{{lang|ar|ـيـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|يـ}}</span>
+|<span style="font-size:190%;">{{lang|ar|[[ي]]}}</span> {{ref|a|[a]}}
+|}
+
+'''Catatan'''
+
+{{refbegin}}
+* {{note|a|a}} Lihat bagian [[#Variasi di beberapa wilayah|variasi di beberapa wilayah]] untuk beberapa huruf.
+{{refend}}
+
+*Lihat artikel ''Romanisasi aksara Arab'' untuk detail pada macam-macam skema alih aksara; meskipun demikian, penutur bahasa Arab tidak mengikuti skema standar ketika mengungkapkan nama. Juga nama biasanya diungkapkan sebagaimana ejaan setempat, bukan sebagaimana ejaan [[bahasa Arab untuk literatur]]<!--[[Literary Arabic]]--> (apabila nama asli Arab).
+*Sehubungan dengan ejaan, nilai phonemis yang diberikan di atas adalah bagian dari ''Modern Standard Arabic'' (Bahasa Arab Standar Modern), yang diajarkan di berbagai universitas. Dalam praktiknya ejaan bisa sangat bervariasi dari daerah ke daerah. Untuk lebih detail mengenai ejaan bahasa Arab, konsultasilah ke artikel ''[[Fonologi bahasa Arab]]'' dan ''[[:en:varieties of Arabic|Variasi bahasa Arab]]''.
+*Nama-nama huruf Arab bisa dibayangkan sebagai abstraksi terhadap versi terdahulunya, dari [[:en:Proto-Semitic language|bahasa Proto-Semitik]], yang masih berupa kata-kata yang bermakna. Nama-nama huruf Arab bisa memiliki nama-nama populer yang sedikit berbeda.
+*Enam huruf ({{lang|ar|و ز ر ذ د ا}}) tidak memiliki "bentuk tengah" tersendiri sehingga perlu ditulis dalam "bentuk akhir"-nya tanpa dihubungkan dengan huruf sesudahnya. "Bentuk awal"-nya mirip dengan "bentuk menyendiri"-nya.
+<!--* The letter ''{{transl|ar|ALA|alif}}'' originated in the [[Phoenician alphabet]] as a consonant-sign indicating a glottal stop. Today it has lost its function as a consonant, and, together with  ''{{transl|ar|ALA|ya’}}'' and  ''{{transl|ar|ALA|wāw}}'', is a ''[[mater lectionis]]'', a consonant sign standing in for a long vowel (see below), or as support for certain diacritics (''{{transl|ar|ALA|maddah}}'' and ''[[hamza|{{transl|ar|ALA|hamzah}}]]'').
+* Arabic currently uses a [[diacritic]] sign, <span style="font-size:150%;"> {{lang|ar|ﺀ}}</span>, called ''{{transl|ar|ALA|hamzah}}'', to denote the [[glottal stop]] {{IPA|[ʔ]}}, written alone or with a carrier:
+** alone: {{lang|ar|ء}}
+** with a carrier: {{lang|ar|إ أ}} (above or under a ''{{transl|ar|ALA|alif}}''), {{lang|ar|ؤ}} (above a ''{{transl|ar|ALA|wāw}}''), {{lang|ar|ئ}} (above a dotless ''{{transl|ar|ALA|yā’}}''  or ''{{transl|ar|ALA|yā’ hamzah}}'').
+
+In academic work, the ''[[hamza|{{transl|ar|ALA|hamzah}}]]'' ({{lang|ar|ء}}) is transliterated with the [[modifier letter right half ring]]  (ʾ), while the [[modifier letter left half ring]] (ʿ) transliterates the letter ''[[Ayin|{{transl|ar|ALA|‘ayn}}]]'' ({{lang|ar|ع}}), which represents a different sound, not found in English.-->
+* Huruf-huruf yang tidak memiliki bentuk awal atau bentuk tengah tidak bisa dihubungkan (diberi tanda hubung) dengan huruf sesudahnya, meskipun masih satu kata. ''{{transl|ar|ALA|Hamzah}}'' hanya memiliki satu bentuk karena tidak bisa dihubungkan dengan huruf sebelumnya maupun sesudahnya. Namun, dia kadang-kadang ada bersama ''{{transl|ar|ALA|wāw}}'', ''{{transl|ar|ALA|yā’}}'', atau ''{{transl|ar|ALA|alif}}'', dan jika demikian berlaku bentuk-bentuk ''{{transl|ar|ALA|wāw}}'', ''{{transl|ar|ALA|yā’}}'', atau ''{{transl|ar|ALA|alif}}''.
+
+==== Huruf-huruf gubahan ====
+Berikut ini adalah bukanlah huruf yang berdiri sendiri, tetapi lebih berupa variasi kontekstual dari beberapa huruf Arab.
+
+{|class="wikitable" style="text-align:center;"
+|-
+!colspan="4"|Bentuk
+!rowspan="2"|Nama
+!rowspan="2"|Transliterasi
+|-
+!Menyendiri
+!Akhir
+!Tengah
+!Awal
+|-
+|style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|آ}}</span>
+|colspan=2 style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|ـآ}}</span>
+|style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|آ}}</span>
+|[[Madda|{{transl|ar|ALA|alif maddah}}]]
+|''{{transl|ar|ALA|ā}}''
+|-
+|style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|ة}}</span>
+|style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|ـة}}</span>
+|style="line-height:180%;padding:10px;"| -
+|style="line-height:180%;padding:10px;"| -
+|[[Ta marbutah|{{transl|ar|ALA|tā’ marbūṭah}}]]
+|''{{transl|ar|ALA|h}}'' or <br /> ''{{transl|ar|ALA|t}}'' / <sup>''h''</sup> / ''{{transl|ar|ẗ}}''
+|-
+|style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|ى}}</span>
+|style="line-height:180%;padding:10px;"|<span style="font-size:190%;">{{lang|ar|ـى}}</span>
+|style="line-height:180%;padding:10px;"| -
+|style="line-height:180%;padding:10px;"| -
+|{{transl|ar|ALA|[[alif maksura|alif maqṣūrah]]}}
+|''{{transl|ar|ā}}'' / ''{{transl|ar|ALA|á}}'' / ''{{transl|ar|ALA|ỳ}}''
+|}
+
+==== Ligatur ====
+[[Berkas:Arabic components (letters) in the word Allah only black.png|jmpl|307x307px|Unsur penyusun untuk ligatur istilah ketuhanan "Allah": <br>1. alif<br>2. hamzah waṣl ({{lang|ar|همزة وصل}})<br>3. lām<br>4. lām<br>5. syaddah ({{lang|ar|شدة}}) <br>6. alif khanjariyah ({{lang|ar|ألف خنجرية}}) <br>7. hāʾ]]
+Penggunaan [[ligatur]] dalam bahasa Arab sudah umum. Ada satu ligatur wajib, ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|alif}}'', yang memiliki dua bentuk. Ligatur lainnya (''{{transl|ar|ALA|yā’}}'' + ''{{transl|ar|ALA|mīm}}'', dll.) tidak wajib.
+
+{| class="wikitable" style="text-align: center;"
+|-
+! colspan="4" | Bentuk
+! rowspan="2" | Nama
+|-
+! Akhir
+! Tengah
+! Awal
+! Menyendiri
+|-
+| colspan="2" style="line-height:180%;padding:10px;" | <span style="font-size:190%;">{{lang|ar|ﻼ}}</span>
+| colspan="2" style="line-height:180%;padding:10px;" | <span style="font-size:190%;">{{lang|ar|ﻻ}}</span>
+| lām + alif
+|}
+
+Lafal jalalah ''{{transl|ar|ALA|Allāh}}'' adalah ligatur yang lebih rumit, menggabungkan tujuh unsur sekaligus.
+
+Satu-satunya ligatur yang masuk rangkaian aksara Arab dalam [[Unicode]] (U+06xx) adalah ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|alif}}''. Ligatur ini wajib ada untuk sebuah ''font'' dan program pengolah kata. Rangkaian selain Unicode mengandung ligatur lainnya yang tujuannya untuk lebih mudah dibaca (kompatibel).
+
+* ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|alif}}''
+*: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|لا}}</span>
+Catatan: [[Unicode]] juga memiliki kode untuk ligatur ini di dalam rangkaian FExx untuk bentuk tampilan B. Jika penelusur dan font Anda mendukung bahasa Arab dengan benar, ligatur yang ada di atas harusnya identik dengan yang satu ini, <code>U+FEFB</code> BENTUK MENYENDIRI UNTUK LIGATUR LAM DENGAN ALIF:
+:: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|ﻻ}}</span>
+
+* <code>U+0640</code> TATWEEL + ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|alif}}''
+*: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|ـلا}}</span>
+Catatan: [[Unicode]] juga memiliki kode untuk ligatur ini di dalam rangkaian FExx untuk bentuk tampilan B. Jika penelusur dan font Anda mendukung bahasa Arab dengan benar, ligatur yang ada di atas harusnya identik dengan yang satu ini:
+* <code>U+FEFC</code> BENTUK AKHIR LIGATUR LAM DENGAN ALIF
+*: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|ﻼ}}</span>
+
+Ligatur lainnya dalam rangkaian Unicode U+FB50 sampai U+FDxx untuk bentuk tampilan A adalah satu kode khusus untuk karakter ligatur ''{{transl|ar|ALA|Allāh}}'', <code>U+FDF2</code> BENTUK MENYENDIRI LIGATUR LAFAL JALALAH ALLAH:
+:: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|ﷲ}}</span>
+
+Ini adalah hasil tampilan pada kebanyakan pengolah kata, barangkali tidak mampu menampilkan harakat pada lafal jalalah ''{{transl|ar|ALA|Allāh}}'' dengan benar seperti di [[Alquran]]. Namun, karena aksara Arab digunakan tidak hanya untuk menulis Alquran, keliru jika ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|hā’}}'' ditampilkan seperti ligatur tersebut:<ref>[[SIL International]]: [http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=ArabicFonts&_sc=1 This simplified style is often preferred for clarity, especially in non-Arabic languages]</ref> Jika font tertentu (Noto Naskh Arabic, mry_KacstQurn, KacstOne, DejaVu Sans, Harmattan, Scheherazade, Lateef, Iranian Sans) terpasang di komputer (Iranian Sans didukung oleh font untuk website Wikimedia), kata tersebut akan tampil tanpa tanda diakritik (harakat).
+
+* ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|hā’}}''
+*: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|لله}}</span>&nbsp; or &nbsp;<span dir="rtl" style="font-family:'Noto Naskh Arabic',mry_KacstQurn,KacstOne,'DejaVu Sans','DejaVu Sans Condensed',Harmattan,'Iranian Sans',Scheherazade,Lateef; font-size:250%;line-height:normal"> لله </span>
+* ''{{transl|ar|ALA|alif}}'' + ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|lām}}'' + ''{{transl|ar|ALA|hā’}}''
+*: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|الله}}</span></span>&nbsp; or &nbsp;<span dir="rtl" style="font-family:'Noto Naskh Arabic',mry_KacstQurn,KacstOne,'DejaVu Sans','DejaVu Sans Condensed',Harmattan,'Iranian Sans',Scheherazade,Lateef; font-size:250%;line-height:normal"> الله </span>
+* ''{{transl|ar|alif}}'' + ''{{transl|ar|lām}}'' + ''{{transl|ar|lām}}'' + <code>U+0651</code> SYADDAH + <code>U+0670</code> ALIF KHANJARIAH + ''{{transl|ar|ALA|hā’}}''
+*: <span dir="rtl" style="font-family:'Noto Naskh Arabic',mry_KacstQurn,Harmattan,Scheherazade,Lateef,'Iranian Sans'; font-size:250%;line-height:200%"> اللّٰه </span>&nbsp; <small>(''DejaVu Sans'' dan ''KacstOne'' tidak menampilkan alif khanjariah)</small>
+
+Dapat diusahakan untuk menampilkan lafal-lafal tersebut tanpa secara otomatis ditambahi syaddah dan alif khanjariah, meskipun mungkin tidak semua penelusur menampilkan seperti yang diharapkan, dengan cara menambahkan <code>U+200d</code> (Zero width joiner/tanda hubung dengan lebar nol) setelah ''{{transl|ar|ALA|lām}}'' yang pertama atau yang kedua
+* (''{{transl|ar|alif}}'' +) ''{{transl|ar|lām}}'' + ''{{transl|ar|lām}}'' + <code>U+200d</code> ''ZERO WIDTH JOINER'' + ''{{transl|ar|ALA|hā’}}''
+*: <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|الل‍ه}}</span> &nbsp; &lrm; &nbsp; <span dir="rtl" style="font-size:250%;line-height:normal">{{lang|ar|لل‍ه}}</span>
+
+==== Tasydid ====
+{{further information|Tasydid}}
+
+[[Tasydid]] atau syaddah adalah bunyi ganda suatu konsonan. Alih-alih menuliskannya dua kali, abjad Arab menyediakan sebuah tanda harakat berbentuk ''W'' disebut ''{{transl|ar|syaddah}}'' yang bisa ditempatkan di atasnya. Adapun jika huruf pertama memiliki vokal, maka konsonan itu tetap ditulis dua kali. [[Harakat]] tersebut hanya dapat dipakai jika konsonan pertama (huruf mati atau konsonan pada akhir suku kata) dan konsonan kedua (konsonan awal suku kata) adalah huruf yang sama. (Harakat adalah sebutan umum untuk tanda baca dalam abjad Arab.)
+
+{|class="wikitable"
+|-
+!Unicode<br />umum
+!Nama
+!Transliterasi
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>0651</small><br /><span style="font-size:190%;">{{script/Arabic|  ّ  }}</span><sup><big style="color:#ccc;"> ّ </big></sup>
+|{{transl|ar|syaddah}}
+|(konsonan ganda)
+|}
+
+==== Tanwin ====
+{{Main article|Tanwin}}
+
+Tanwin ({{lang-ar|تنوين}}) adalah tambahan pada akhiran ''{{transl|ar|ALA|-n}}''&nbsp; yang ada pada [[isim]] (kata benda, kata sifat, dll.). Huruf vokal sebelum ''-n'' adalah petunjuk untuk [[kasus (tata bahasa)|kasus tata bahasa]] (''[[I'rab]]''). Dalam penulisan bahasa Arab, tanwin ditunjukkan dengan menggandakan tanda harakat huruf terakhir sebuah kata.
+
+== Huruf vokal ==
+Pengguna bahasa Arab biasanya hanya menuliskan [[huruf vokal panjang]] (''[[mad]]''), tidak menuliskan huruf vokal pendek, sehingga para pembacanya dituntut untuk memiliki bekal pengetahuan bahasa Arab untuk menaruh huruf vokal yang hilang. Namun, di dalam sistem pendidikan dan khususnya di kelas tata bahasa (''[[nahwu]]'') semua huruf vokal dituliskan karena keberadaannya sangat diperlukan. Sebuah kalimat dalam bahasa Arab bisa sangat berbeda artinya dengan sedikit saja perubahan pada huruf vokalnya. Inilah kenapa pada teks-teks penting, seperti Alquran, tiga huruf vokal dasarnya (lihat di bawah) diperlukan.
+
+=== Huruf vokal pendek ===
+{{Further information|Harakat}}
+
+Huruf vokal pendek tidak biasa ditulis dalam tulisan tangan, publikasi massa, dan rambu-rambu jalan. Lain halnya dengan salinan Alquran, lembaga-lembaga keagamaan tidak akan mengesahkannya kecuali sudah dilengkapi harakat. Buku anak-anak, buku teks sekolah dasar, dan buku gramatika bahasa Arab umumnya akan menuliskannya sampai pada tingkat tertentu. Buku-buku yang tidak memakai tanda harakat terkenal dengan sebutan [[kitab kuning]].
+
+Huruf vokal pendek bisa ditulis dengan tanda diakritik (berupa garis diagonal, atau garis horizontal pada jenis font tertentu) di atas atau di bawah suatu konsonan yang mendahuluinya dalam satu suku kata. Semua huruf vokal, panjang maupun pendek, selalu mengikuti sebuah huruf konsonan. Dalam bahasa Arab, kata-kata seperti "Ali" atau "alif" diawali dengan konsonan: "Ali" diawali dengan ''{{transl|ar|‘ain}}'', "alif" diawali dengan ''{{transl|ar|hamzah}}''.
+
+{|class="wikitable"
+|-
+!Huruf vokal pendek
+!Nama
+!Nama dalam Arab
+!Trans.
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064E</small><br /><span style="font-size:190%;">{{script/Arabic|  َ  }}</span>
+|{{transl|ar|ALA|fatḥah}}
+|فتحة
+|''{{transl|ar|ALA|a}}''
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064F</small><br /><span style="font-size:190%;">{{script/Arabic|  ُ  }}</span>
+|{{transl|ar|ALA|ḍammah}}
+|ضمة
+|''{{transl|ar|ALA|u}}''
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>0650</small><br /><span style="font-size:190%;">{{script/Arabic|  ِ  }}</span>
+|{{transl|ar|ALA|kasrah}}
+|كسرة
+|''{{transl|ar|ALA|i}}''
+|}
+
+=== Huruf vokal panjang ===
+Huruf vokal panjang bukanlah suatu tanda diakritik (harakat) yang berdiri sendiri, melainkan gabungan huruf vokal pendek diikuti huruf [[mad]]. Huruf vokal panjang ''{{transl|ar|ALA|ā}}'' ditulis berupa huruf vokal pendek ''{{transl|ar|ALA|a}}'' (''{{transl|ar|ALA|fatḥah}}'') diletakkan di atas suatu konsonan ditambah sebuah ''{{transl|ar|ALA|alif}}'' setelah konsonan tersebut. Huruf vokal panjang ''{{transl|ar|ALA|ī}}'' ditulis berupa huruf vokal pendek ''{{transl|ar|ALA|i}}'' (''{{transl|ar|ALA|kasrah}}'') diletakkan di atas suatu konsonan ditambah sebuah ''{{transl|ar|ALA|yā’}}'' setelah konsonan tersebut. Huruf vokal panjang ''{{transl|ar|ALA|ū}}'' ditulis berupa huruf vokal pendek ''{{transl|ar|ALA|u}}'' (''{{transl|ar|ALA|ḍammah}}'') diletakkan di atas suatu konsonan ditambah sebuah ''{{transl|ar|ALA|wāw}}'' setelah konsonan tersebut. Ringkasnya, ''{{transl|ar|ᵃa}}'' = ''{{transl|ar|ALA|ā}}'', ''{{transl|ar|ⁱy}}'' = ''{{transl|ar|ALA|ī}}'', dan ''{{transl|ar|ᵘw}}'' = ''{{transl|ar|ALA|ū}}''. Kasus khusus pada huruf vokal panjang ''{{transl|ar|ALA|ā}}'' setelah ''{{transl|ar|ALA|hamzah}}'', bisa ditulis berupa ''{{transl|ar|ALA|alif maddah}}'' atau bisa berupa ''{{transl|ar|ALA|hamzah}}'' diikuti ''{{transl|ar|ALA|alif}}''. Meskipun demikian, huruf vokal panjang akan dituliskan tanpa ''{{transl|ar|ALA|fatḥah}}'', ''{{transl|ar|ALA|kasrah}}'', ataupun ''{{transl|ar|ALA|ḍammah}}'' di kitab kuning.
+
+Tabel berikut menunjukkan huruf vokal panjang berupa huruf vokal pendek yang diikuti dengan huruf mad. Hanya sebagai contoh, huruf konsonan ''{{transl|ar|ALA|ḍād}}'' diberikan sebagai tempat untuk tanda huruf vokal pendek (tanda harakat). Perlu diperhatikan bahwa banyak konsonan yang bisa dihubungkan dengan ''{{transl|ar|ALA|alif}}'', ''{{transl|ar|ALA|wāw}}'', dan ''{{transl|ar|ALA|yā’}}''. Lihat ke Tabel huruf-huruf utama untuk mengetahui cara penggunaan huruf ''{{transl|ar|ALA|alif}}'', ''{{transl|ar|ALA|wāw}}'', dan ''{{transl|ar|ALA|yā’}}''.
+
+{|class="wikitable"
+|-
+!Huruf vokal<br />panjang
+!Nama
+!Trans.
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064E 0627</small><br /><span style="font-size:190%;">{{script/Arabic|  ضَا  }}</span>
+|{{transl|ar|ALA|ḍād fatḥah alif}}
+|''{{transl|ar|ALA|ḍā}}''
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064E 0649</small><br /><span style="font-size:190%;">{{script/Arabic|  ضَى  }}</span>
+|{{transl|ar|ALA|ḍād fatḥah alif maqṣūrah}}
+|''{{transl|ar|ḍā}}'' / ''{{transl|ar|ALA|ḍá}}''
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064F 0648</small><br /><span style="font-size:190%;">{{script/Arabic|  ضُو  }}</span>
+|{{transl|ar|ALA|ḍād ḍammah wāw}}
+|''{{transl|ar|ALA|ḍū}}''
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>0650 064A</small><br /><span style="font-size:190%;">{{script/Arabic|  ضِي  }}</span>
+|{{transl|ar|ALA|ḍād kasrah yā’}}
+|''{{transl|ar|ALA|ḍī}}''
+|}
+
+Gabungan huruf {{lang|ar|وا}} dan {{lang|ar|يا}} selalu dibaca ''{{transl|ar|ALA|wā}}'' dan ''{{transl|ar|ALA|yā}}'', selain {{lang|ar|وا}} yang menjadi akhiran ''[[fi'il]]'' (kata kerja). Ketika itu, {{transl|ar|alif}} tidak mendapat tanda baca, sehingga menghasilkan huruf vokal ''{{transl|ar|ALA|ū}}'' atau bahkan diftong ''{{transl|ar|ALA|aw}}''.
+
+Sebagai tambahan, ketika penutur bahasa Arab menuliskan nama dan kata asing, semua huruf vokalnya akan ditulis sebagai huruf vokal panjang, atau sebagian besarnya (''{{transl|ar|ALA|ā}}'' dengan <big>{{lang|ar|[[ا]]}}</big> ''{{transl|ar|ALA|alif}}'', ''{{transl|ar|ALA|ē}}'' dan ''{{transl|ar|ALA|ī}}'' dengan <big>{{lang|ar|[[ي]]}}</big> ''{{transl|ar|ALA|ya’}}'', serta ''{{transl|ar|ALA|ō}}'' dan ''{{transl|ar|ALA|ū}}'' dengan <big>{{lang|ar|[[و]]}}</big> ''{{transl|ar|ALA|wāw}}''), yang maksudnya adalah diucapkan seperti huruf latin.
+
+=== Diftong ===
+Huruf vokal [[diftong]] {{transl|ar|ai}} dan {{transl|ar|au}} diwakili sebagai berikut (dalam teks Arab berharakat, bukan kitab kuning):
+
+{|class="wikitable"
+|-
+!Diftong
+!Nama
+!Trans.
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064E 064A</small><br /><span style="font-size:190%;">{{script/Arabic| ـَي}}</span>
+|{{transl|ar|ALA|fatḥah yā’}}
+|''{{transl|ar|ALA|ay}}''
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>064E 0648</small><br /><span style="font-size:190%;">{{script/Arabic|ـَو}}</span>
+|{{transl|ar|ALA|fatḥah wāw}}
+|''{{transl|ar|ALA|aw}}''
+|}
+
+=== Tanpa Vokal ===
+Suatu [[suku kata]] dalam bahasa Arab bisa berupa suku kata terbuka (berakhiran vokal) atau suku kata tertutup (berakhiran konsonan):
+
+* terbuka: KV [Konsonan-Vokal] (huruf vokal pendek atau panjang)
+* tertutup: KVK (huruf vokal pendek saja)
+
+Normalnya teks bahasa Arab merupakan serangkaian huruf konsonan dan huruf maddah (huruf untuk membuat vokal panjang). Oleh karena itu, kata ''qalb'' "hati" akan tertulis ''qlb'' dan kata ''qalab'' "dia (lk.) berpaling" juga akan tertulis ''qlb''.
+
+Untuk menghindari ambiguitas, huruf ''{{transl|ar|l}}'' pada kata ''qalab'' dapat diketahui diikuti huruf vokal a pendek dengan menuliskan fathah di atasnya.
+
+Kata ''qalb'' dapat diketahui bahwa ''{{transl|ar|l}}''-nya tidak diikuti huruf vokal apapun dengan menandainya dengan sebuah tanda diakritik yang disebut [[sukun]] ({{script/Arabic|  ْ  }} &nbsp;), seperti ini: {{lang|ar|قلْبْ}}.
+
+Cara ini adalah satu cara yang lebih ringkas daripada memberikan tanda diakritik ke semua huruf konsonan, yang dalam kasus itu huruf ''q'' juga bisa diberi tanda fathah: {{lang|ar|قَلْبْ}}.
+
+''[[Alquran]]'' sudah umum ditulis dengan tanda diakritik pada semua huruf konsonannya.
+
+Huruf vokal ''i'' yang panjang, pada sejenis terbitan Alquran, ditulis berupa kasrah diikuti huruf konsonan ''y'' tanpa memberinya tanda diakritik dan huruf vokal ''u'' yang panjang ditulis berupa dhammah diikuti huruf konsonan ''w'' yang juga tanpa tanda diakritik. Pada jenis terbitan lainnya, ''y'' dan ''w'' tersebut diberi tanda sukun. Di luar Alquran, gaya penulisan ''y'' dan ''w'' bersukun akan terbaca sebagai diftong "ai" dan "au".
+
+Contoh, tulisan ''{{transl|ar|m-y-l}}'' dapat dibaca ''{{transl|ar|mīl}}'' atau ''{{transl|ar|mail}}'', juga secara teori dapat dibaca ''{{transl|ar|mayyal}}'' atau ''{{transl|ar|mayil}}''. Jika sebuah sukun ditaruh di atas ''y'', maka ''m'' tidak mungkin bertanda sukun (karena dua huruf yang bersebelahan tidak bisa sama-sama mendapat sukut), tidak mungkin bertanda dhammah (karena tidak ada diftong "ui" dalam bahasa Arab), dan tidak mungkin bertanda kasrah (karena selain teks Arab, tidak ditemui kasrah sebelum ''y'' bersukun), sehingga ''m'' pasti bertanda fathah dan dibaca ''{{transl|ar|mail}}'' (berarti mil, satuan ukuran panjang, atau ''e-mail''). Untuk alasan yang sama, maka ''m-y-t'' dengan ''y'' bersukun bisa jadi ''mait'', bukan ''mayyit'' atau ''mīt'', dan ''m-w-t'' dengan ''w'' bersukun bisa jadi ''maut'', bukan ''mūt'' (''iu'' juga diftong yang tidak ada dalam bahasa Arab).
+
+Huruf vokal yang menunjukkan ''[[i'rab]]'' selalu ditulis sebagaimana adanya, meskipun huruf vokal itu diabaikan dalam pengucapannya. Dengan demikian, apabila menulis nama ''Aḥmad'', diperbolehkan memberi tanda ''sukūn'' di atas huruf ''ḥ'', tetapi ''sukūn'' di atas huruf ''d'' tidak diperbolehkan, karena huruf ''d'' tersebut akan bertanda ''ḍammah'' jika berupa subjek, sebagaimana dalam kalimat ''Aḥmadu zawjī'' "Ahmad adalah suamiku".
+<!--
+Another example: the sentence that in correct literary Arabic must be pronounced ''Aḥmadu zawjun sharrīr'' "Ahmad is a wicked husband", is usually mispronounced (due to influence from vernacular Arabic varieties) as ''Aḥmad zawj sharrīr''. Yet, for the purposes of Arabic grammar and orthography, is treated as if it were not mispronounced and as if yet another word followed it, i.e., if adding any vowel marks, they must be added as if the pronunciation were ''Aḥmadu zawjun sharrīrun'' with a ''tanwīn'' 'un' at the end. So, it is correct to add an ''un'' ''tanwīn'' sign on the final ''r'', but actually pronouncing it would be a hypercorrection. Also, it is never correct to write a ''sukūn'' on that ''r'', even though in actual pronunciation it is (and in correct Arabic MUST be) ''sukūn''ed.
+-->
+Jika i'rab benarnya adalah ''sukūn'', tentu saja, boleh ditulis berupa sukun.
+
+{|class="wikitable"
+|-
+!Unicode
+!Nama
+!Translit.
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>0652</small><br /><span style="font-size:190%;">{{script/Arabic|  ْ  }}</span>
+|sukūn
+|∅
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>0670</small><br /><span style="font-size:190%;">{{script/Arabic|  ٰ  }}</span>
+|alif above
+|''ā''
+|}
+
+''Sukūn'' juga dipakai untuk transliterasi ke dalam aksara Arab. Contohnya, kata dalam bahasa Persia {{lang|fa|ماسک}} (''mâsk'', dari bahasa Inggris "mask") boleh ditulis dengan tanda ''sukūn'' di atas huruf {{lang|fa|ﺱ}} untuk menekankan bahwa di antara huruf itu dan huruf {{lang|fa|ک}} tidak terdapat huruf vokal.
+<!--
+==Additional letters==
+
+===Variasi di beberapa wilayah===
+Beberapa huruf sudah mengalami perbedaan pada tradisi beberapa wilayah:
+
+{|class="wikitable"
+! colspan="4" | Huruf !! rowspan="2" | Keterangan
+|-
+! Terpisah !! Akhir !! Tengah !! Awal
+|-style="text-align:center;"
+| style="font-size:200%;" | {{script/Arabic|ڛ}}
+| style="font-size:200%;" | {{script/Arabic|ـڛ}}
+| style="font-size:200%;" | {{script/Arabic|ـڛـ}}
+| style="font-size:200%;" | {{script/Arabic|ڛـ}}
+| style="text-align:left;" | Bentuk tradisional untuk huruf ''{{transl|ar|sīn}}'' {{lang|ar|[[س]]}}, sedikit digunakan di daerah yang dipengaruhi [[Abjad Persia|aksara Persia]] dan bekas [[Abjad Turki Utsmaniyyah|aksara Turki Utsmaniyyah]].<ref>http://gallica.bnf.fr/ark:/12148/bpt6k5824879v/f26.item.zoom</ref>
+|-style="text-align:center;"
+|-style="text-align:center;"
+| style="font-size:200%;" | {{script/Arabic|ڢ}}
+| style="font-size:200%;" | {{script/Arabic|ـڢ}}
+| style="font-size:200%;" | {{script/Arabic|ـڢـ}}
+| style="font-size:200%;" | {{script/Arabic|ڢـ}}
+| style="text-align:left;" | A traditional [[Pe (letter)#Maghrebi variant|Maghrebi variant]] (except for Libya and Algeria) of ''{{transl|ar|ALA|fā’}}'' {{lang|ar|ف}}.
+|-style="text-align:center;"
+| style="font-size:200%;" | {{script/Arabic|ڧ/ٯ}}
+| style="font-size:200%;" | {{script/Arabic|ـڧ/ـٯ}}
+| style="font-size:200%;" | {{script/Arabic|ـڧـ}}
+| style="font-size:200%;" | {{script/Arabic|ڧـ}}
+| style="text-align:left;" | A traditional [[Qoph#Maghrebi variant|Maghrebi variant]] (except for Libya and Algeria) of ''{{transl|ar|ALA|qāf}}'' {{lang|ar|ق}}. Generally dotless in isolated and final positions and dotted in the initial and medial forms.
+|-style="text-align:center;"
+| style="font-size:200%;" | {{script/Arabic|ک}}
+| style="font-size:200%;" | {{script/Arabic|ـک}}
+| style="font-size:200%;" | {{script/Arabic|ـکـ}}
+| style="font-size:200%;" | {{script/Arabic|کـ}}
+| style="text-align:left;" | An alternative version of ''{{transl|ar|ALA|kāf}}'' {{lang|ar|[[ك]]}} used especially in [[Maghrebi script|Maghrebi]] under the influence of the [[Ottoman Turkish alphabet|Ottoman script]] or in [[Gulf Arabic|Gulf]] script under the influence of the [[Persian alphabet|Persian script]].
+|-style="text-align:center;"
+| style="font-size:200%;" | {{script/Arabic|ی}}
+| style="font-size:200%;" | {{script/Arabic|ـی}}
+| style="font-size:200%;" | {{script/Arabic|ـیـ}}
+| style="font-size:200%;" | {{script/Arabic|یـ}}
+| style="text-align:left;" | Notably in Egypt, Sudan ([[Nile Valley]]) and sometimes Maghreb, ''{{transl|ar|ALA|yā’}}'' {{lang|ar|[[ي]]}}  is dotless in the isolated and final position. Visually identical to ''{{transl|ar|alif maqṣūrah}}'' {{lang|ar|[[ى]]}}. The use in handwriting resembles the Perso-Arabic letter {{lang|fa|یـ ـیـ ـی [[ی]]}} which was also used in [[Ottoman Turkish language|Ottoman Turkish]].
+|}
+
+===Non-native letters===
+''See also [[Arabic script#Special letters]] for languages other than Arabic.''
+
+Some modified letters are used to represent non-native sounds of Arabic. These letters are used in transliterated names, loanwords and dialectal words.
+
+{|class="wikitable"
+! Letter !! Value !! Note
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[Ve (Arabic letter)|ڤ]]}}</span>
+|style="text-align:center;" rowspan="2" | {{IPAslink|v}}
+|Used in loanwords and dialectal words instead of ''{{transl|ar|fā’}}'' {{lang|ar|ف}}.<ref name=dialecttutorial>[http://www1.ccls.columbia.edu/~cadim/ArabicDialectTutorialAMTA2006.pdf Arabic Dialect Tutorial]</ref> Not to be confused with {{lang|ar|ڨ}}.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[Ve (Arabic letter)|ڥ]]}}</span>
+|Used in Tunisia, Algeria and Morocco.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[Pe (Persian letter)|پ]]}}</span>
+|style="text-align:center;" | {{IPAslink|p}}
+|Sometimes used when transliterating foreign names and loanwords. Can be substituted with ''{{transl|ar|bā’}}'' {{lang|ar|ب}} and pronounced as such.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[Che (Persian letter)#Other uses|ڜ]]}}</span>
+|style="text-align:center;" rowspan="2" | {{IPAslink|t͡ʃ}}
+|Used in Morocco.
+|-
+|rowspan="3" style="text-align:center;font-size:190%;" | {{lang|ar|[[Che (Persian letter)|چ]]}}</span>
+|Sometimes used when transliterating foreign names and loanwords and in the [[Gulf Arabic|Gulf]] and [[Iraqi Arabic|Arabic]] dialects. The sequence {{lang|ar|تش}} ''{{transl|ar|ALA|[[ت|tāʼ]]-[[ش|shīn]]}}'' is usually preferred (e.g. {{lang|ar|تشاد}} for "[[Chad]]").
+|-
+|style="text-align:center;" | {{IPAslink|ʒ}}
+|Used in Egypt and can be a [[cluster reduction|reduction]] of {{IPAslink|d͡ʒ}}, where {{lang|ar|ج}} is pronounced {{IPAslink|ɡ}}.
+|-
+|style="text-align:center;" rowspan="5" | {{IPAslink|ɡ}}
+|Used in Israel, for example on road signs.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[گ]]}}</span>
+|Used in northwest Africa and west Asia.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[Ve (Arabic letter)#Similar-looking letter|ڨ]]}}</span>
+|Used in Tunisia and in Algeria for loanwords and for the dialectal pronunciation of ''{{transl|ar|qāf}}'' {{lang|ar|ق}} in some words.  Not to be confused with {{lang|ar|ڤ}}.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|[[Gaf#Gaf with three dots|ڭ]]}}</span>
+|Used in Morocco.
+|-
+|style="text-align:center;font-size:190%;" | {{lang|ar|ڠ}}</span>
+|Rarely used in Persian Gulf.
+|}
+
+===Used in languages other than Arabic===
+{{main article|Arabic script}}
+{| class="wikitable"
+|+Most Common Non-Classical Arabic Consonant Phonemes/Graphemes
+!Language Family
+!'''[[Austronesian languages|Austron.]]'''
+!'''[[Dravidian languages|Dravid]]'''
+![[Turkic languages|Turkic]]
+! colspan="3" |'''[[Indo-Aryan languages|Indic]]''' (Indo-European)
+! colspan="4" |[[Iranian languages|Iranian]] (Indo-European)
+! rowspan="10" |
+! colspan="6" |[[Varieties of Arabic|Arabic]] (Semitic)
+|-
+!Language/Script
+![[Jawi alphabet|Jawi]]
+![[Arwi]]
+![[Uyghur Arabic alphabet|Uyghur]]
+![[Sindhi alphabet|Sindhi]]
+![[Shahmukhi alphabet|Punjabi]]
+![[Urdu alphabet|Urdu]]
+![[Persian alphabet|Persian]]
+![[Balochi alphabet|Balochi]]
+![[Kurdish alphabets|Kurdish]]
+![[Pashto alphabet|Pashto]]
+![[Mesopotamian Arabic|Iraqi]]
+![[Hejazi Arabic|Hejazi]]
+![[Egyptian Arabic|Egyptian]]
+![[Algerian Arabic|Algerian]]
+![[Tunisian Arabic|Tunisian]]
+![[Moroccan Arabic|Moroccan]]
+|- style="text-align:center;"
+|{{IPAslink|p}}
+|<big>{{script/Arabic|[[ڤ]]}}</big>
+|<big>{{script/Arabic|[[ڣ]]}}</big>
+| colspan="8" |<big>{{script/Arabic|[[پ]]}}</big>
+| colspan="6" |<big>{{script/Arabic|[[پ]]}}</big>
+|- style="text-align:center;"
+|{{IPAslink|g}}
+|<big>{{script/Arabic|[[Gaf|ݢ]]}}</big>
+|<big>{{script/Arabic|[[Gaf|ࢴ]]}}</big>
+| colspan="7" |<big>{{script/Arabic|[[Gaf|گ]]}}</big>
+|<big>{{script/Arabic|[[ګ]]}}</big>
+|<big>{{script/Arabic|[[Gaf|گ]]}}</big>
+|<big>{{script/Arabic|[[ق]]}}</big>
+|<big>{{script/Arabic|[[ج]]}}</big>
+| colspan="2" |<big>{{script/Arabic|[[ڨ]]}}</big>
+|<big>{{script/Arabic|[[ڭ]]}}</big>
+|- style="text-align:center;"
+|{{IPAslink|t͡ʃ}}
+| colspan="3" |<big>{{script/Arabic|[[چ]]}}</big>
+|Ø
+| colspan="6" |<big>{{script/Arabic|[[چ]]}}</big>
+|<big>{{script/Arabic|[[چ]]}}</big>
+| colspan="4" |<big>{{script/Arabic|[[تش]]}}</big>
+|<big>{{script/Arabic|[[ڜ]]}}</big>
+|- style="text-align:center;"
+|{{IPAslink|ʒ}}
+| colspan="2" |Ø
+|<big>{{script/Arabic|[[ژ]]}}</big>
+| colspan="2" |Ø
+| colspan="5" |<big>{{script/Arabic|[[ژ]]}}</big>
+| colspan="2" |Ø
+|<big>{{script/Arabic|[[چ]]}}</big>
+|Ø
+| colspan="2" |<big>{{script/Arabic|[[ج]]}}</big>
+|- style="text-align:center;"
+|{{IPAslink|v}}
+|<big>{{script/Arabic|[[ۏ]]}}</big>
+|<big>{{script/Arabic|[[و]]}}</big>
+|<big>{{script/Arabic|[[ۋ]]}}</big>
+| colspan="4" |<big>{{script/Arabic|[[و]]}}</big>
+|Ø
+|<big>{{script/Arabic|[[ڤ]]}}</big>
+|Ø
+| colspan="3" |<big>{{script/Arabic|[[ڤ]]}}</big>
+| colspan="3" |<big>{{script/Arabic|[[ڥ]]}}</big>
+|- style="text-align:center;"
+|{{IPAslink|ŋ}}
+|<big>{{script/Arabic|[[ڠ]]}}</big>
+|<big>{{script/Arabic|[[ࢳ]]}}</big>
+|<big>{{script/Arabic|[[Ng (Arabic)|ڭ]]}}</big>
+|<big>{{script/Arabic|[[ڱ]]}}</big>
+| rowspan="3" |<big>{{script/Arabic|[[ں]]}}</big>
+| rowspan="3" |<big>{{script/Arabic|[[ن]]}}</big>
+| colspan="4" |Ø
+| colspan="6" |Ø
+|- style="text-align:center;"
+|{{IPAslink|ɳ}}
+|Ø
+|<big>{{script/Arabic|[[ڹ]]}}</big>
+|Ø
+|<big>{{script/Arabic|[[ڻ]]}}</big>
+| colspan="3" |Ø
+|<big>{{script/Arabic|[[ڼ]]}}</big>
+| colspan="6" |Ø
+|- style="text-align:center;"
+|{{IPAslink|ɲ}}
+|<big>{{script/Arabic|[[ڽ]]}}</big>
+|<big>{{script/Arabic|[[ݧ]]}}</big>
+| colspan="2" |Ø
+| colspan="4" |Ø
+| colspan="6" |Ø
+|}
+
+== Bilangan ==
+{| class="wikitable"  style="float:right; text-align:center;"
+|-
+! Western<br />(Maghreb, Europe) || Central<br />(Mideast) || colspan=2 | Eastern<br />(Persian, Urdu)
+|-
+| 0
+| <span style="font-size:large">{{lang|ar|٠}}</span>
+| <span style="font-size:large">{{lang|fa|۰}}</span>|| {{Urdu numeral|0|20}}
+|-
+| 1
+| <span style="font-size:large">{{lang|ar|١}}</span>
+| <span style="font-size:large">{{lang|fa|۱}}</span>|| {{Urdu numeral|1|20}}
+|-
+| 2
+| <span style="font-size:large">{{lang|ar|٢}}</span>
+| <span style="font-size:large">{{lang|fa|۲}}</span>|| {{Urdu numeral|2|20}}
+|-
+| 3
+| <span style="font-size:large">{{lang|ar|٣}}</span>
+| <span style="font-size:large">{{lang|fa|۳}}</span>|| {{Urdu numeral|3|20}}
+|-
+| 4
+| <span style="font-size:large">{{lang|ar|٤}}</span>
+| <span style="font-size:large">{{lang|fa|۴}}</span>|| {{Urdu numeral|4|20}}
+|-
+| 5
+| <span style="font-size:large">{{lang|ar|٥}}</span>
+| <span style="font-size:large">{{lang|fa|۵}}</span>|| {{Urdu numeral|5|20}}
+|-
+| 6
+| <span style="font-size:large">{{lang|ar|٦}}</span>
+| <span style="font-size:large">{{lang|fa|۶}}</span>|| {{Urdu numeral|6|20}}
+|-
+| 7
+| <span style="font-size:large">{{lang|ar|٧}}</span>
+| <span style="font-size:large">{{lang|fa|۷}}</span>|| {{Urdu numeral|7|20}}
+|-
+| 8
+| <span style="font-size:large">{{lang|ar|٨}}</span>
+| <span style="font-size:large">{{lang|fa|۸}}</span>|| {{Urdu numeral|8|20}}
+|-
+| 9
+| <span style="font-size:large">{{lang|ar|٩}}</span>
+| <span style="font-size:large">{{lang|fa|۹}}</span>|| {{Urdu numeral|9|20}}
+|-
+| 10
+| <span style="font-size:large">{{lang|ar|١٠}}</span>
+| <span style="font-size:large">{{lang|ar|۱۰}}</span>|| {{Urdu numeral|1|20}}{{Urdu numeral|0|20}}
+|}
+{{Main article|Western Arabic numerals|Eastern Arabic numerals}}
+
+There are two main kinds of numerals used along with Arabic text; [[Western Arabic numerals]] and [[Eastern Arabic numerals]]. In most of present-day North Africa, the usual Western Arabic numerals are used. Like Western Arabic numerals, in Eastern Arabic numerals, the units are always right-most, and the highest value left-most.
+
+=== Huruf sebagai bilangan ===
+{{main article|Abjad numerals}}
+
+In addition, the Arabic alphabet can be used to represent numbers ([[Abjad numerals]]). This usage is based on the ''{{transl|ar|abjadī}}'' order of the alphabet. {{lang|ar|ا}} ''{{transl|ar|alif}}'' is 1, {{lang|ar|ب}} ''{{transl|ar|ALA|bā’}}'' is 2, {{lang|ar|ج}} ''{{transl|ar|jīm}}'' is 3, and so on until {{lang|ar|ي}} ''{{transl|ar|ALA|yā’}}'' = 10, {{lang|ar|ك}} ''{{transl|ar|ALA|kāf}}'' = 20, {{lang|ar|ل}} ''{{transl|ar|ALA|lām}}'' = 30, …, {{lang|ar|ر}} ''{{transl|ar|ALA|rā’}}'' = 200, …, {{lang|ar|غ}} ''{{transl|ar|ALA|ghayn}}'' = 1000.  This is sometimes used to produce [[chronogram]]s.
+
+== Sejarah ==
+{{Main article|History of the Arabic alphabet}}
+[[File:Arabic script evolution.svg|thumb|250px|Evolution of early [[Islamic calligraphy|Arabic calligraphy]] (9th–11th century). The ''{{transl|ar|ALA|[[Basmala]]}}'' is taken as an example, from [[Kufic]] ''{{transl|ar|ALA|[[Qur’ān]]}}'' manuscripts. (1) Early 9th century script used no dots or [[diacritic]] marks;<ref>[[commons:File:Basmala kufi.svg|File:Basmala kufi.svg - Wikimedia Commons]]</ref> (2) and (3) in the 9th–10th century during the Abbasid dynasty, [[Abu al-Aswad al-Du'ali|Abu al-Aswad]]'s system used red dots with each arrangement or position indicating a different short vowel. Later, a second system of black dots was used to differentiate between letters like ''{{transl|ar|ALA|fā’}}'' and ''{{transl|ar|ALA|qāf}}'';<ref name="wikimedia1">[[commons:File:Kufi.jpg|File:Kufi.jpg - Wikimedia Commons]]</ref><ref name="wikimedia1"/>  (4) in the 11th century, [[Al-Khalil ibn Ahmad al-Farahidi|al-Farāhīdī]]'s system) dots were changed into shapes resembling the letters to transcribe the corresponding long vowels. This system is the one used today.<ref>[[commons:File:Qur'an folio 11th century kufic.jpg|File:Qur'an folio 11th century kufic.jpg - Wikimedia Commons]]</ref>]]
+The Arabic alphabet can be traced back to the [[Nabataean alphabet]] used to write the [[Nabataean]]. The first known text in the Arabic alphabet is a late 4th-century inscription from ''{{transl|ar|[[Jabal Ramm]]}}'' (50&nbsp;km east of ''{{transl|ar|ALA|[[Aqaba|‘Aqabah]]}}'') in [[Jordan]], but the first dated one is a trilingual inscription at [[Zebed]] in [[Syria]] from 512.{{fact|date=December 2016}} However, the [[epigraphy|epigraphic]] record is extremely sparse, with only five certainly [[pre-Islamic Arabic inscriptions]] surviving, though some others may be pre-Islamic. Later, dots were added above and below the letters to differentiate them. (The Aramaic language had fewer phonemes than the Arabic, and some originally distinct Aramaic letters had become indistinguishable in shape, so that in the early writings 15 distinct letter-shapes had to do duty for 28 sounds; cf. the similarly ambiguous [[Book Pahlavi|Pahlavi]] alphabet.) The first surviving document that definitely uses these dots is also the first surviving Arabic [[papyrus]] ([[PERF 558]]), dated April 643, although they did not become obligatory until much later. Important texts were and still are frequently memorized, especially in [[Hafiz (Qur'an)|Qur'an memorization]], a practice which probably arose partially from a desire to avoid the great ambiguity of the script.{{fact|date=December 2016}}
+
+Later still, vowel marks and the ''{{transl|ar|ALA|hamzah}}'' were introduced, beginning some time in the latter half of the 7th century, preceding the first invention of [[Syriac alphabet|Syriac]] and [[Tiberian vocalization|Hebrew vocalization]]. Initially, this was done by a system of red dots, said to have been commissioned in the [[Umayyad caliphate|Umayyad]] era by [[Abu al-Aswad al-Du'ali]] a dot above = ''{{transl|ar|ALA|a}}'', a dot below = ''{{transl|ar|ALA|i}}'', a dot on the line = ''{{transl|ar|ALA|u}}'', and doubled dots indicated [[nunation]].  However, this was cumbersome and easily confusable with the letter-distinguishing dots, so about 100 years later, the modern system was adopted. The system was finalized around 786 by ''{{transl|ar|ALA|[[al-Farahidi|al-Farāhīdī]]}}''.
+
+=== Arabic printing presses ===
+Although [[Napoleon Bonaparte]] generally receives credit for introducing the printing press to [[Egypt]] during his invasion of that country in 1798, and though he did indeed bring printing presses and [[Arabic script]] presses to print the French occupation's official newspaper ''Al-Tanbiyyah'' ("The Courier"), printing in the Arabic language started several centuries earlier.
+
+In 1514, following [[Johannes Gutenberg|Gutenberg]]'s invention of the printing press in 1450, Gregorio de Gregorii, a Venetian, published an entire prayer-book in Arabic script; it was entitled ''[[Kitab salat al-sawai|Kitab Salat al-Sawa'i]]'' and was intended for eastern Christian communities<ref>{{Cite web|url=http://www.viverefano.com/2014/11/19/294-anniversario-della-biblioteca-federiciana-ricerche-e-curiosit-sul-kitab-salat-al-sawai/504874/|title=294° anniversario della Biblioteca Federiciana: ricerche e curiosità sul Kitab Salat al-Sawai|access-date=2017-01-31}}</ref>
+
+Between 1580 and 1586, type designer [[Robert Granjon]] designed Arabic typefaces for Cardinal [[Ferdinando I de' Medici, Grand Duke of Tuscany|Ferdinando de' Medici]], and the [[Medici Oriental Press|Medici press]] published many Christian prayer and scholarly Arabic texts in the late 16th century.{{fact|date=December 2016}}
+
+[[Maronite]] monks at the Maar Quzhayy Monastery in [[Mount Lebanon]] published the first Arabic books to use movable type in the Middle East. The monks transliterated the Arabic language using [[Syriac language|Syriac]] script.
+
+A goldsmith (like Gutenberg) designed and implemented an Arabic-script movable-type printing-press in the Middle East. The [[Greek Orthodox]] monk [[Abd Allah Zakhir]] set up an [[Arabic language]] [[printing press]] using [[movable type]] at the monastery of Saint John at the town of [[Dhour El Shuwayr]] in Mount Lebanon, the first homemade press in Lebanon using Arabic script. He personally cut the type molds and did the founding of the typeface. The first book came off his press in 1734; this press continued in use until 1899.<ref>[http://www.saudiaramcoworld.com/issue/198102/arabic.and.the.art.of.printing-a.special.section.htm Arabic and the Art of Printing–A Special Section], by Paul Lunde
+</ref>
+
+== Computers ==
+The Arabic alphabet can be encoded using several [[character set]]s, including [[ISO-8859-6]], [[Windows-1256]] and [[Unicode]] (see links in Infobox above), latter thanks to the "Arabic segment", entries U+0600 to U+06FF. However, none of the sets indicates the form that each character should take in context. It is left to the [[rendering (computer graphics)|rendering engine]] to select the proper [[glyph]] to display for each character.
+
+Each letter has a position-independent encoding in [[Unicode]], and the rendering software can infer the correct glyph form (initial, medial, final or isolated) from its joining context. That is the current recommendation. However, for compatibility with previous standards, the initial, medial, final and isolated forms can also be encoded separately.
+
+===Unicode===
+{{Main article|Arabic characters in Unicode}}
+As of Unicode 7.0, the following ranges encode Arabic characters:
+*[[Arabic (Unicode block)|Arabic]] (0600-06FF)
+*[[Arabic Supplement]] (0750-077F)
+*[[Arabic Extended-A]] (08A0-08FF)
+*[[Arabic Presentation Forms-A]] (FB50-FDFF)
+*[[Arabic Presentation Forms-B]] (FE70-FEFF)
+*[[Arabic Mathematical Alphabetic Symbols]] 1EE00-1EEFF)
+*[[Rumi Numeral Symbols]] (10E60-10E7F)
+
+The basic Arabic range encodes the standard letters and diacritics but does not encode contextual forms (U+0621-U+0652 being directly based on [[ISO 8859-6]]). It also includes the most common diacritics and [[Arabic-Indic digits]]. U+06D6 to U+06ED encode Qur'anic annotation signs such as "end of ''[[ayah]]''" ۝ۖ and "start of ''[[Rub El Hizb|rub el hizb]]''" ۞. The Arabic supplement range encodes letter variants mostly used for writing African (non-Arabic) languages. The Arabic Extended-A range encodes additional Qur'anic annotations and letter variants used for various non-Arabic languages.
+
+The Arabic Presentation Forms-A range encodes contextual forms and ligatures of letter variants needed for Persian, Urdu, Sindhi and Central Asian languages. The Arabic Presentation Forms-B range encodes spacing forms of Arabic diacritics, and more contextual letter forms. The Arabic Mathematical Alphabetical Symbols block encodes characters used in Arabic mathematical expressions.
+
+See also the notes of the section on [[#Modified letters|modified letters]].
+
+===Keyboards===
+[[File:KB Arabic MAC.svg|thumb|450px|Arabic Mac keyboard layout]]
+[[File:KB Arabic.svg|thumb|450px|Arabic PC keyboard layout]]
+[[File:Intellark4qwerty.png|thumb|450px|[[Intellark]] imposed on a QWERTY keyboard layout.]]
+
+Keyboards designed for different nations have different layouts so proficiency in one style of keyboard, such as Iraq's, does not transfer to proficiency in another, such as Saudi Arabia's. Differences can include the location of non-alphabetic characters.
+
+All Arabic keyboards allow typing Roman characters, e.g., for the URL in a [[web browser]]. Thus, each Arabic keyboard has both Arabic and Roman characters marked on the keys. Usually the Roman characters of an Arabic keyboard conform to the [[QWERTY]] layout, but in [[North Africa]], where [[French language|French]] is the most common language typed using the Roman characters, the Arabic keyboards are [[AZERTY]].
+
+To encode a particular written form of a character, there are extra code points provided in Unicode which can be used to express the exact written form desired.  The range ''Arabic presentation forms A'' (U+FB50 to U+FDFF) contain ligatures while the range ''Arabic presentation forms B'' (U+FE70 to U+FEFF) contains the positional variants.  These effects are better achieved in Unicode  by using the ''[[zero-width joiner]]'' and ''[[zero-width non-joiner|non-joiner]]'', as these presentation forms are deprecated in Unicode, and should generally only be used within the internals of text-rendering software, when using Unicode as an intermediate form for conversion between character encodings, or for backwards compatibility with implementations that rely on the hard-coding of glyph forms.
+
+Finally, the Unicode encoding of Arabic is in ''logical order'', that is, the characters are entered, and stored in computer memory, in the order that they are written and pronounced without worrying about the direction in which they will be displayed on paper or on the screen. Again, it is left to the rendering engine to present the characters in the correct direction, using Unicode's [[bi-directional text]] features. In this regard, if the Arabic words on this page are written left to right, it is an indication that the Unicode rendering engine used to display them is out of date.<ref>For more information about encoding Arabic, consult the Unicode manual available at [http://www.unicode.org/ The Unicode website]</ref><ref>See also [https://www.lib.uchicago.edu/e/su/mideast/Multilingual_Computing_with_Arabic_and_Arabic_Transliteration.pdf Multilingual Computing with Arabic and Arabic Transliteration: Arabicizing Windows Applications to Read and Write Arabic & Solutions for the Transliteration Quagmire Faced by Arabic-Script Languages] and [https://www.lib.uchicago.edu/e/su/mideast/multilingual_computing_arabic.ppt A PowerPoint Tutorial (with screen shots and an English voice-over) on how to add Arabic to the Windows Operating System]. {{webarchive |url=https://web.archive.org/web/20110911024303/https://www.lib.uchicago.edu/e/su/mideast/Multilingual_Computing_with_Arabic_and_Arabic_Transliteration.pdf |date=11 September 2011 }}</ref>
+
+There are competing online tools, e.g. [http://www.yamli.com/editor/ Yamli editor], which allow entry of Arabic letters without having Arabic support installed on a PC, and without knowledge of the layout of the Arabic keyboard.<ref>[http://www.yamli.com/press/ Yamli in the News]</ref>
+
+===Handwriting recognition===
+The first software program of its kind in the world that identifies Arabic handwriting in real time was developed by researchers at [[Ben-Gurion University]] (BGU).
+
+The prototype enables the user to write Arabic words by hand on an electronic screen, which then analyzes the text and translates it into printed Arabic letters in a thousandth of a second. The error rate is less than three percent, according to Dr. Jihad El-Sana, from BGU's department of computer sciences, who developed the system along with master's degree student Fadi Biadsy.<ref>[http://www.israel21c.org/technology/arabic-handwriting-gets-computerized-thanks-to-israeli-innovation/ Israel 21c]</ref>
+`
+
+== Dialek ==
+"Arab Umum" atau "Al-'Arabiyyah Al-'Ammiyah" adalah bahasa Arab yang dipakai dalam percakapan sehari-hari di dunia Arab, dan amat berbeda dengan Bahasa Arab tulisan. Perbedaan dialek paling utama ialah antara Afrika Utara ([[Arab Magrib]]) dan bagian Timur Tengah (Hijaz). Faktor yang menyebabkan perbedaan dialek bahasa Arab ialah pengaruh [[substrat]] (bahasa yang digunakan sebelum bahasa Arab datang). Seperti misalnya pada kata yakūn (artinya "itu"), di Irak disebut ''aku'', di Palestina ''fih'', dan di Magribi disebut ''kayən''.
+
+Daftar dialek utama di Arab adalah sebagai berikut:
+* [[Dialek Mesir]] مصري: Dipakai oleh sekitar 76 juta rakyat [[Mesir]].
+* [[Dialek Maghribi]] مغربي: Dipakai oleh sekitar 20 juta rakyat Afrika Utara.
+* [[Dialek Levantine]]: Disebut juga Dialek Syam. Dipakai di Syria, Palestina, Lebanon dan Gereja Maronit Siprus.
+* [[Dialek Iraq]] عراقي: Mempunyai perbedaan khusus, yaitu perbedaan dialek di utara dan selatan [[Iraq]]
+* [[Dialek Arab Timur]] بحريني: Dipakai di Oman, di Arab Saudi dan di Irak bagian Barat.
+* [[Dialek Teluk]] خليجي: Dipakai di daerah Teluk, yaitu di Qatar, Unu Emirat Arab dan Saudi Arabia.
+
+Sementara beberapa dialek lainnya adalah:
+* [[Hassānīya]] حساني: Dipakai di Mauritania dan Sahara Barat
+* [[Dialek Sudan]] سوداني: Dipakai di Sudan dan Chad
+* [[Dialek Hijazi]] حجازي: Dipakai di daerah barat dan utara Arab Saudi dan timur Yordania
+* [[Dialek Najd]] نجدي: Dipakai di [[Najd]], [[Arab Saudi]]
+* [[Dialek Yamani]] يمني: Dipakai di [[Yaman]]
+* [[Dialek Andalus]] أندلسي: Dipakai di [[Al-Andalus|Andalus]] sampai abad ke-17
+* [[Dialek Sisilia]] سقلي: Dipakai di Sisilia
+-->
+
+== Lihat pula ==
+* [[Abjad Jawi]]
+* [[Angka Arab]]
+* [[Penomoran Abjad]]
+* [[Transliterasi Arab-Latin]]
+
+== Pranala luar ==
+* [http://www.user.uni-hannover.de/nhtcapri/arabic-alphabet.html The Arabic Alphabet] {{Webarchive|url=https://web.archive.org/web/20090808111447/http://www.user.uni-hannover.de/nhtcapri/arabic-alphabet.html |date=2009-08-08 }} showing the different glyphs for each letter and its code position in Unicode
+* [http://www.arabic2000.com/arabic/alphabet.html Alphabet, with sound, just click on a letter] {{Webarchive|url=https://web.archive.org/web/20080418050935/http://www.arabic2000.com/arabic/alphabet.html |date=2008-04-18 }}
+* [http://purl.oclc.org/NET/arabe/alalifba.en.html Arabic Alphabet Table]{{Pranala mati|date=Juli 2022 |bot=InternetArchiveBot |fix-attempted=yes }} pronunciation of the letters, and instructions to write them.
+* [http://www.naturalarabic.com/free_article.php?artid=10150 Arabic Alphabet] with sound and lessons
+* [http://www.al-bab.com/arab/visual/calligraphy.htm Arabic writing and calligraphy] {{Webarchive|url=https://web.archive.org/web/20030622235221/http://www.al-bab.com/Arab/visual/calligraphy.htm |date=2003-06-22 }}
+* [http://www.omniglot.com/writing/arabic.htm Article about Arabic alphabet]
+* [http://www.islamicart.com/main/calligraphy/ Arabic alphabet and calligraphy] {{Webarchive|url=https://web.archive.org/web/20030624000615/http://islamicart.com/main/calligraphy/ |date=2003-06-24 }}
+* [https://web.archive.org/web/20070110234113/http://members.aol.com/OlivThill/aralpha/aral10.htm (freeware) to learn the characters]
+* [http://www.uga.edu/islam/arabic_windows.html Guide to the use of Arabic in Windows, major word processors and web browsers]
+* [http://www.theiling.de/schrift/#arabic Learn the Arabic Script Online]
+* [http://www.madinaharabic.com/Arabic_Reading_Course/AR_Lesson_001.htm Madinaharabic.com: Free Arabic Reading and Language Course (with sound)]
+* [http://www.theiling.de/schrift/ Arabic Alphabet Quiz] Choose the "Arabic" link.
+* [http://i-cias.com/babel/arabic/ Babel Arabic Writing Explanation] {{Webarchive|url=https://web.archive.org/web/20080415144611/http://i-cias.com/babel/arabic/ |date=2008-04-15 }}
+* [http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&item_id=SitesOnScriptsAndWSs Site on Scripts and Writing Systems]: A long list of links to sites dealing with issues of scripts.
+* [http://www.mesiti.it/arabic/wiki/wiki.asp?db=WikiAsp&o=ArabicLetters1 Arabic alphabet stroke directions] {{Webarchive|url=https://web.archive.org/web/20071009114803/http://www.mesiti.it/arabic/wiki/wiki.asp?db=WikiAsp&o=ArabicLetters1 |date=2007-10-09 }}
+
+== Referensi ==
+{{reflist}}
+
+{{Huruf Arab}}
+{{Ragam abjad Arab}}
+{{jenis aksara|state=show|state1=show}}
+{{Commons category}}
+
+{{Authority control}}
+
+[[Kategori:Abjad Arab| ]]
+[[Kategori:1000 artikel penting Wikipedia]]

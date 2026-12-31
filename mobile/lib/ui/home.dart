@@ -4,14 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../content/core.dart';
+import '../khatam/plan.dart';
 import '../prayer/settings.dart';
 import '../words.dart';
+import 'khatam.dart';
 import 'palette.dart';
 import 'prayer.dart';
 import 'scene.dart';
+import 'updates.dart';
 import 'web_icons.dart';
 
-/// The first screen: the next prayer, where reading stopped, and the ways into the Quran and the lessons.
+/// The first screen: the next prayer and today's times, where reading stopped, and the ways into the Quran and the lessons.
 class HomePage extends StatefulWidget {
   const HomePage({
     super.key,
@@ -22,12 +25,19 @@ class HomePage extends StatefulWidget {
     required this.onSettings,
     required this.onRead,
     required this.onContents,
+    required this.khatam,
+    required this.onKhatam,
+    required this.onPage,
     required this.more,
   });
   final Directory user;
   final Core core;
   final int page; // the last page read
-  final VoidCallback onMenu, onSettings, onRead;
+  final VoidCallback onMenu, onSettings, onRead, onKhatam;
+  final Khatam khatam;
+
+  /// Opens a page in the reader.
+  final void Function(int page) onPage;
 
   /// Opens the contents on a tab: 0 surah, 1 juz, 2 search.
   final void Function(int tab) onContents;
@@ -64,7 +74,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Prayer
     final p = Palette.of(theme.brightness);
     final core = widget.core, first = core.pages[widget.page - 1];
     final surah = core.surahs[core.surahOf(first) - 1];
-    final next = settings.position == null ? null : upcoming().next;
+    final times = settings.position == null ? null : upcoming(), next = times?.next;
 
     Widget heading(String s) => Padding(
       padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
@@ -144,6 +154,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Prayer
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          const UpdateCard(),
                           if (next == null)
                             Card(
                               child: ListTile(
@@ -154,8 +165,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver, Prayer
                                 onTap: () => openPrayer(context, widget.user),
                               ),
                             )
-                          else
+                          else ...[
                             NextPrayerCard(next: next, onTap: () => openPrayer(context, widget.user)),
+                            const SizedBox(height: 12),
+                            PrayerStrip(
+                              today: times!.today,
+                              current: times.current,
+                              onTap: () => openPrayer(context, widget.user),
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                          KhatamCard(khatam: widget.khatam, core: core, onOpen: widget.onKhatam, onRead: widget.onPage),
                           heading(t.explore),
                           IntrinsicHeight(
                             child: Row(

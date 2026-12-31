@@ -25,7 +25,6 @@ Notes, bookmarks and settings are stored only on your phone. Location is optiona
 
 GOOD TO KNOW
 • The tajweed colours and lesson explanations have not been checked by a teacher (ustadz) yet. Please learn with a teacher too, and tell us if you find a mistake.
-• Some lessons do not have an explanation yet.
 • Prayer times are calculated and can differ by some minutes from official timetables. Sajadah is not an official app of any government body.
 
 Quran text: Tanzil Uthmani 1.1 (tanzil.net). Other sources and licences are listed in the app.

@@ -144,9 +144,9 @@
      "title": "In the app",
      "text": "What you save stays on your phone:",
      "items": [
-      "Your notes, bookmarks, calendar notes, last-read page, settings and the place used for prayer times and the qibla are stored only on your device. They are not sent to us.",
+      "Your notes, bookmarks, calendar notes, last-read page, khatam plan, settings and the place used for prayer times and the qibla are stored only on your device. They are not sent to us.",
       "The app connects to quran.pradha.id only to download the Quran pages, translations and lessons, and to check for updates to them. It sends us nothing about you, your location or what you read.",
-      "The app needs internet access for its downloads. It asks for your approximate location only for prayer times and the qibla, and for permission to show notifications only if you turn on prayer time notifications. It does not use your contacts, camera, microphone or files.",
+      "The app needs internet access for its downloads. It asks for your approximate location only for prayer times and the qibla, and for permission to show notifications only if you turn on prayer time notifications or the daily khatam reminder. It does not use your contacts, camera, microphone or files.",
       "If Android backup is turned on for your Google account, Android may include the app's data in that backup. This is controlled by your phone settings and Google, not by us.",
       "Uninstalling the app, or clearing its storage, deletes all your data from the device."
      ]
@@ -331,9 +331,9 @@
      "title": "Di aplikasi",
      "text": "Yang Anda simpan tetap ada di ponsel Anda:",
      "items": [
-      "Catatan, penanda, catatan kalender, halaman terakhir dibaca, pengaturan, dan tempat untuk jadwal salat dan arah kiblat hanya disimpan di perangkat Anda. Semuanya tidak dikirim kepada kami.",
+      "Catatan, penanda, catatan kalender, halaman terakhir dibaca, rencana khatam, pengaturan, dan tempat untuk jadwal salat dan arah kiblat hanya disimpan di perangkat Anda. Semuanya tidak dikirim kepada kami.",
       "Aplikasi terhubung ke quran.pradha.id hanya untuk mengunduh halaman Al-Quran, terjemahan, dan pelajaran, serta memeriksa pembaruannya. Aplikasi tidak mengirim kepada kami apa pun tentang Anda, lokasi Anda, atau bacaan Anda.",
-      "Aplikasi memerlukan akses internet untuk mengunduh. Aplikasi meminta perkiraan lokasi hanya untuk jadwal salat dan arah kiblat, dan izin menampilkan notifikasi hanya jika Anda menyalakan notifikasi waktu salat. Aplikasi tidak menggunakan kontak, kamera, mikrofon, atau file Anda.",
+      "Aplikasi memerlukan akses internet untuk mengunduh. Aplikasi meminta perkiraan lokasi hanya untuk jadwal salat dan arah kiblat, dan izin menampilkan notifikasi hanya jika Anda menyalakan notifikasi waktu salat atau pengingat khatam harian. Aplikasi tidak menggunakan kontak, kamera, mikrofon, atau file Anda.",
       "Jika cadangan Android aktif untuk akun Google Anda, Android dapat menyertakan data aplikasi dalam cadangan tersebut. Hal ini diatur oleh pengaturan ponsel Anda dan Google, bukan oleh kami.",
       "Menghapus aplikasi, atau menghapus penyimpanannya, menghapus semua data Anda dari perangkat."
      ]

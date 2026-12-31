@@ -7,7 +7,7 @@ Written 31 December 2026, for version 1.0.0 (build 1). Google's rules were read 
 | What | Where |
 |---|---|
 | Name, short and full description | `store/id/*.txt` (default language), `store/en/*.txt` |
-| Icon 512, banner 1024 x 500, 8 phone screenshots | `store/icon.png`, `store/{id,en}/*.png` (made by `design/store.py`) |
+| Icon 512, banner 1024 x 500, screenshots: 8 phone, 6 for 7-inch and 6 for 10-inch tablets | `store/icon.png`, `store/{id,en}/banner.png`, `store/{id,en}/{phone,tablet-7,tablet-10}/` (made by `design/store.py`) |
 | Signing setup | `mobile/android/app/build.gradle.kts` reads `mobile/android/key.properties` (never in git) |
 | The bundle to upload | `scripts/bundle.sh`: checks, tests, builds, refuses the debug key; result in `build/play/` |
 
@@ -53,7 +53,7 @@ Drafts from what the code does. The owner signs them, so read each one.
 - **Target audience: owner's decision.** Suggested: 13 and older. Choosing ages under 13 puts the app under Google's Families policy. The letter tracing can appeal to children, so Google may ask about it; the store text does not advertise to children.
 - **News app, government app, financial features, health:** no to each.
 - **Location:** only `ACCESS_COARSE_LOCATION`, only while the app is open. No background location. From 27 January 2027 precise location needs a written justification; the app does not ask for it.
-- **Exact alarms:** `SCHEDULE_EXACT_ALARM` (the user turns it on), for prayer notifications. The app does not use the restricted `USE_EXACT_ALARM`.
+- **Exact alarms:** `SCHEDULE_EXACT_ALARM` (the user turns it on), for prayer notifications and the daily khatam reminder. The app does not use the restricted `USE_EXACT_ALARM`.
 
 **Data safety**
 
@@ -76,10 +76,15 @@ Notes, bookmarks, settings and calendar notes stay on the phone, so they are not
 - [ ] Install from the internal test on a real phone: first download, airplane mode, prayer notification, qibla.
 - [ ] A phone that has a test build must uninstall it before installing from Play, because the signing key differs. That deletes its notes and bookmarks; write down any worth keeping.
 - [ ] Terms and privacy read by the owner.
-- [ ] Tablet screenshots are not made. Google allows publishing without them.
 
 ## Later versions
 
 Raise both parts of `version:` in `mobile/pubspec.yaml` (`1.0.1+2`): the number after `+` must grow with every upload. Then `scripts/bundle.sh`.
 
-To make the screenshots again: a 1080 x 2400 emulator at density 420 with the release build and a fake position, one PNG for each name in `design/store.py`, then `design/store.py RAW ROBOTO`.
+To make the screenshots again: an emulator with the release build and a fake position, at the sizes named in `design/store.py`, one PNG for each name there, then `design/store.py RAW ROBOTO`.
+
+## Updates inside the app
+
+Each time it opens, the app asks Google Play for a newer version. If there is one, Home shows a card: Update, then
+Install when the download is done. Without internet it shows nothing. It can only be tested with an install from Google
+Play: put a build on internal testing, install it from there, upload one with a higher number after `+`, and open the app.

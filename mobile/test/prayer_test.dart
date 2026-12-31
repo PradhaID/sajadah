@@ -174,6 +174,23 @@ void main() {
     expect(nextPrayer(days[1].at[Prayer.fajr]!, days)!.prayer, Prayer.dhuhr);
   });
 
+  test('the prayer whose time it is, and when it ends', () {
+    final days = [for (var i = 5; i < 8; i++) day(DateTime(2026, 1, i), -6.2, 106.8, 'kemenag', offset: 7)];
+    final at = days[1].at;
+    const minute = Duration(minutes: 1);
+    ({Prayer prayer, DateTime? until})? on(DateTime t) => currentPrayer(t, days);
+    expect(on(at[Prayer.dhuhr]!), (prayer: Prayer.dhuhr, until: at[Prayer.asr]));
+    expect(on(at[Prayer.asr]!.subtract(minute))!.prayer, Prayer.dhuhr);
+    expect(on(at[Prayer.asr]!), (prayer: Prayer.asr, until: at[Prayer.maghrib]));
+    expect(on(at[Prayer.maghrib]!), (prayer: Prayer.maghrib, until: at[Prayer.isha]));
+    // Isha lasts past midnight, until Fajr; Fajr ends at sunrise, and then it is no prayer's time until Dhuhr.
+    expect(on(at[Prayer.isha]!), (prayer: Prayer.isha, until: days[2].at[Prayer.fajr]));
+    expect(on(at[Prayer.fajr]!.subtract(minute)), (prayer: Prayer.isha, until: at[Prayer.fajr]));
+    expect(on(at[Prayer.fajr]!), (prayer: Prayer.fajr, until: at[Prayer.sunrise]));
+    expect(on(at[Prayer.sunrise]!), isNull);
+    expect(on(at[Prayer.dhuhr]!.subtract(minute)), isNull);
+  });
+
   test('settings: kept on disk, damaged files start fresh, a move drops the old name', () {
     final dir = Directory.systemTemp.createTempSync('prayer');
     addTearDown(() => dir.deleteSync(recursive: true));

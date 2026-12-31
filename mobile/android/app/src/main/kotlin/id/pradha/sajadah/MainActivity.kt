@@ -16,6 +16,7 @@ import io.flutter.plugin.common.MethodChannel
 /// Hijri dates from Android's ICU Umm al-Qura calendar, the same calendar the website asks the browser for.
 class MainActivity : FlutterActivity() {
     private var place: Place? = null
+    private var updates: Updates? = null
     private var alerts: AlertCalls? = null
     private var alertChannel: MethodChannel? = null
 
@@ -41,6 +42,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         place?.close()
+        updates?.close()
         super.onDestroy()
     }
 
@@ -48,6 +50,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(engine)
         place = Place(this).also { MethodChannel(engine.dartExecutor.binaryMessenger, "sajadah/place").setMethodCallHandler(it) }
         EventChannel(engine.dartExecutor.binaryMessenger, "sajadah/compass").setStreamHandler(Compass(this))
+        updates = Updates(this, engine.dartExecutor.binaryMessenger)
         alerts = AlertCalls(this)
         alertChannel = MethodChannel(engine.dartExecutor.binaryMessenger, "sajadah/alerts").also { it.setMethodCallHandler(alerts) }
         MethodChannel(engine.dartExecutor.binaryMessenger, "sajadah/hijri").setMethodCallHandler { call, result ->

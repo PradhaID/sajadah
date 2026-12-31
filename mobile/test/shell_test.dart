@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sajadah/content/core.dart';
 import 'package:sajadah/content/pages.dart';
 import 'package:sajadah/content/translation.dart';
+import 'package:sajadah/khatam/plan.dart';
 import 'package:sajadah/main.dart';
 import 'package:sajadah/ui/palette.dart';
 import 'package:sajadah/words.dart';
@@ -85,10 +86,54 @@ void main() {
       await settle();
       expect(find.byType(NavigationBar), findsNothing); // reading has the whole height
       expect(settings.page, core.pageOf(core.juz[1]));
+      final pageHeight = tester.getSize(find.byType(PageView)).height;
 
       await tester.binding.handlePopRoute();
       await settle();
       expect(tab(), 0);
+
+      // A khatam plan: made from Home, moved only by the button under a page, and undone.
+      Future<void> tapText(String text) async {
+        await tester.ensureVisible(find.text(text).last);
+        await tester.pump();
+        await tester.tap(find.text(text).last);
+        await settle();
+        await settle();
+      }
+
+      final plan = Khatam.open(dir);
+      expect(plan.active, isFalse);
+      await tester.scrollUntilVisible(find.text(t.khatam), -80, scrollable: find.byType(Scrollable).last);
+      await tapText(t.khatam);
+      expect(find.text(t.perDay(21)), findsOneWidget);
+      await tapText(t.startPlan);
+      expect(find.text(t.pagesLeft(21)), findsOneWidget);
+      expect(find.text(t.remind), findsNothing); // no notifications here
+      await tapText(t.readFrom(1));
+      // The button takes no height from the page. The test font is too wide for one row on a phone.
+      if (size.width > 600) expect(tester.getSize(find.byType(PageView)).height, pageHeight);
+      expect(settings.page, 1);
+      expect(Khatam.open(dir).read, 0);
+      await tapText(t.readToHere);
+      expect(Khatam.open(dir).read, 1);
+      expect(find.text(t.alreadyRead), findsOneWidget);
+      expect(find.text(t.pagesLeft(20)), findsOneWidget);
+      await tapText(t.undo);
+      expect(Khatam.open(dir).read, 0);
+      await tapText(t.readToHere);
+      await tester.binding.handlePopRoute();
+      await settle();
+      expect(tab(), 0);
+      await tester.pump(const Duration(seconds: 7)); // the message has gone
+      await settle();
+      await tester.scrollUntilVisible(find.text(t.readTo(21)), 80, scrollable: find.byType(Scrollable).last);
+      await tapText(t.khatam);
+      await tapText(t.endPlan);
+      await tapText(t.endPlan);
+      expect(find.text(t.startPlan), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle();
+      await settle();
 
       // The other places, then Back goes home.
       for (final icon in [Icons.explore_outlined, Icons.calendar_month_outlined]) {

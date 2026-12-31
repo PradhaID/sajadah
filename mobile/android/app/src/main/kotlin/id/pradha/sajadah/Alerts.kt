@@ -18,14 +18,20 @@ import io.flutter.plugin.common.MethodChannel
 import org.json.JSONArray
 import org.json.JSONObject
 
-/// Prayer time notifications. The app saves about two months of them; only the next one is set as an alarm, and it
+/// Prayer time notifications, and the daily reminder of the khatam plan. The app saves about two months of them; only the next one is set as an alarm, and it
 /// sets the one after it. Nothing here needs the internet or the app to be open.
 object Alerts {
     /// The action of a tapped notification: the app opens on Prayer Times.
     const val OPEN = "id.pradha.sajadah.PRAYER_TIMES"
 
-    private const val CHANNEL = "prayer"
-    private const val LATE = 30 * 60_000L // an alarm later than this is no longer useful
+    const val PRAYER = "prayer"
+    const val KHATAM = "khatam"
+
+    /// An alarm later than this is no longer useful. The reminder is for the whole evening.
+    private fun late(kind: String) = if (kind == KHATAM) 3 * 3600_000L else 30 * 60_000L
+
+    /// Lists saved before the khatam plan have no kind. The kind is also the name of the notification channel.
+    private fun kind(a: JSONObject) = if (a.optString("kind") == KHATAM) KHATAM else PRAYER
 
     private fun store(c: Context) = c.getSharedPreferences("alerts", Context.MODE_PRIVATE)
     private fun alarms(c: Context) = c.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -40,22 +46,24 @@ object Alerts {
 
     private fun write(c: Context, list: List<JSONObject>) = store(c).edit().putString("list", JSONArray(list).toString()).commit()
 
-    fun save(c: Context, channel: String, list: List<JSONObject>) {
+    fun save(c: Context, channel: String, khatam: String, list: List<JSONObject>) {
         // One that is due but whose alarm is late would be lost with the old list.
         if (list.isNotEmpty()) showDue(c)
-        store(c).edit().putString("channel", channel).commit()
+        store(c).edit().putString("channel", channel).putString("khatamChannel", khatam).commit()
         write(c, list)
         next(c)
     }
 
-    /// Shows the latest one that is due, and forgets all that have passed.
+    /// Shows the latest one of each kind that is due, and forgets all that have passed.
     fun showDue(c: Context) {
         val now = System.currentTimeMillis()
         val (past, coming) = read(c).partition { it.getLong("at") <= now }
         if (past.isEmpty()) return
         write(c, coming)
-        val last = past.last()
-        if (now - last.getLong("at") <= LATE) show(c, last)
+        for ((kind, due) in past.groupBy(::kind)) {
+            val last = due.last()
+            if (now - last.getLong("at") <= late(kind)) show(c, last, kind)
+        }
     }
 
     fun next(c: Context) {
@@ -76,26 +84,29 @@ object Alerts {
 
     fun exact(c: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms(c).canScheduleExactAlarms()
 
-    fun allowed(c: Context): Boolean {
+    fun allowed(c: Context, kind: String = PRAYER): Boolean {
         if (!notices(c).areNotificationsEnabled()) return false
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
-            notices(c).getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
+            notices(c).getNotificationChannel(kind)?.importance != NotificationManager.IMPORTANCE_NONE
     }
 
-    private fun show(c: Context, a: JSONObject) {
+    private fun show(c: Context, a: JSONObject, kind: String) {
+        val prayer = kind == PRAYER
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = store(c).getString("channel", null) ?: "Sajadah"
-            notices(c).createNotificationChannel(NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_HIGH))
-            Notification.Builder(c, CHANNEL)
+            val name = store(c).getString(if (prayer) "channel" else "khatamChannel", null) ?: "Sajadah"
+            val importance = if (prayer) NotificationManager.IMPORTANCE_HIGH else NotificationManager.IMPORTANCE_DEFAULT
+            notices(c).createNotificationChannel(NotificationChannel(kind, name, importance))
+            Notification.Builder(c, kind)
         } else {
             @Suppress("DEPRECATION")
             Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL)
         }
+        // A prayer opens Prayer Times; the reminder only opens the app, where Home shows today's pages.
         val open = PendingIntent.getActivity(
-            c, 0, Intent(OPEN, null, c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE,
+            c, 0, Intent(if (prayer) OPEN else Intent.ACTION_MAIN, null, c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE,
         )
         notices(c).notify(
-            1,
+            if (prayer) 1 else 2,
             builder.setSmallIcon(R.drawable.ic_prayer)
                 .setColor(0xFF064E3B.toInt())
                 .setContentTitle(a.getString("title"))
@@ -122,33 +133,39 @@ class AlertReceiver : BroadcastReceiver() {
 /// What the screens ask: permission, and saving the list.
 class AlertCalls(private val activity: Activity) : MethodChannel.MethodCallHandler {
     private var waiting: MethodChannel.Result? = null
+    private var asked = Alerts.PRAYER
+
+    private fun kind(call: MethodCall) = call.argument<String>("kind") ?: Alerts.PRAYER
 
     /// A notification was tapped, and the app has not shown Prayer Times for it yet.
     var tapped = false
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "state" -> result.success(mapOf("allowed" to Alerts.allowed(activity), "exact" to Alerts.exact(activity)))
+            "state" -> result.success(mapOf("allowed" to Alerts.allowed(activity, kind(call)), "exact" to Alerts.exact(activity)))
             "tapped" -> {
                 result.success(tapped)
                 tapped = false
             }
             "ask" -> {
-                if (Alerts.allowed(activity) || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                    return result.success(Alerts.allowed(activity))
+                if (Alerts.allowed(activity, kind(call)) || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                    return result.success(Alerts.allowed(activity, kind(call)))
                 }
                 if (waiting != null) return result.success(false)
                 waiting = result
+                asked = kind(call)
                 activity.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST)
             }
             "save" -> {
                 val at = call.argument<List<Long>>("at")!!
                 val title = call.argument<List<String>>("title")!!
                 val text = call.argument<List<String>>("text")!!
+                val kind = call.argument<List<String>>("kind")!!
                 Alerts.save(
                     activity.applicationContext,
                     call.argument<String>("channel")!!,
-                    at.indices.map { JSONObject().put("at", at[it]).put("title", title[it]).put("text", text[it]) },
+                    call.argument<String>("khatamChannel")!!,
+                    at.indices.map { JSONObject().put("at", at[it]).put("title", title[it]).put("text", text[it]).put("kind", kind[it]) },
                 )
                 result.success(null)
             }
@@ -163,7 +180,7 @@ class AlertCalls(private val activity: Activity) : MethodChannel.MethodCallHandl
 
     fun onPermission(code: Int) {
         if (code != REQUEST) return
-        waiting?.success(Alerts.allowed(activity))
+        waiting?.success(Alerts.allowed(activity, asked))
         waiting = null
     }
 

@@ -166,9 +166,10 @@ DayTimes prayerTimes(
   return DayTimes(out, estimated: estimated);
 }
 
+const five = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
+
 /// The first of the five prayers after [now], given days in order (yesterday's Isha can be after midnight).
 ({Prayer prayer, DateTime at})? nextPrayer(DateTime now, Iterable<DayTimes> days) {
-  const five = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
   ({Prayer prayer, DateTime at})? best;
   for (final d in days) {
     for (final p in five) {
@@ -177,4 +178,21 @@ DayTimes prayerTimes(
     }
   }
   return best;
+}
+
+/// The prayer whose time it is at [now], and when that ends: at sunrise for Fajr, otherwise at the next prayer, so
+/// Isha lasts until Fajr. Null between sunrise and Dhuhr, which belongs to none of the five.
+({Prayer prayer, DateTime? until})? currentPrayer(DateTime now, Iterable<DayTimes> days) {
+  ({Prayer prayer, DateTime at, DateTime? sunrise})? last;
+  for (final d in days) {
+    for (final p in five) {
+      final t = d.at[p];
+      if (t == null || t.isAfter(now) || (last != null && t.isBefore(last.at))) continue;
+      last = (prayer: p, at: t, sunrise: p == Prayer.fajr ? d.at[Prayer.sunrise] : null);
+    }
+  }
+  if (last == null) return null;
+  final sunrise = last.sunrise;
+  if (sunrise != null && !sunrise.isAfter(now)) return null;
+  return (prayer: last.prayer, until: sunrise ?? nextPrayer(now, days)?.at);
 }

@@ -41,7 +41,7 @@ Decisions for the owner:
 1. **Hosting.** Any host that runs one Linux binary: a small VPS, Fly.io, Railway, Render, or a container platform. No database.
 2. **The tajweed review.** Every page says the colours have not been checked by an ustadz. Launch with that notice, or wait for the review (`build/review`).
 3. **Preview image.** The old site used `featured-en.avif` and `featured-id.avif` for shared links. Reuse them (if they show nothing from the old content), or make new ones. Until then, shared links show text only.
-4. **Lessons.** 32 lessons have a title, and 9 have examples, but none has an explanation yet. The old site had lesson text from an unknown source, which may not be copied. Launch with titles and examples, or wait.
+4. **Lessons.** All 32 lessons have an explanation adapted from Wikipedia ([decision 0009](decisions/0009-lesson-explanations.md)). None is checked by the ustadz yet, and every lesson says so.
 
 Still to test:
 

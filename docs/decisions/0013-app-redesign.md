@@ -17,7 +17,7 @@ The owner supplied a mockup, a palette, a logo and an app icon. The name stays S
 
 ## Left out of the mockup
 
-- "Your Daily Progress, 3 of 5 juz": the app has no reading goal. The ring shows the last page read out of 604.
+- "Your Daily Progress, 3 of 5 juz": the app had no reading goal (since [decision 0017](0017-khatam-plan.md) it has a khatam plan, on its own card). The ring shows the last page read out of 604.
 - The calligraphy above "Read & Explore": it was part of the picture, without a source or licence.
 
 ## Consequences

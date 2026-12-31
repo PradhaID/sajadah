@@ -1,0 +1,66 @@
+{{Short description|Arabic diacritic marking gemination}}
+{{More citations needed|date=February 2012}}
+[[Image:00-Taschdid.svg|thumb]]
+
+'''Shaddah''' ({{langx|ar|شَدّة}} {{Transliteration|ar|ALA|shaddah}} {{IPA|ar|ˈʃæd.dæ|}}, {{gloss|[sign of] emphasis}}, also called by the verbal noun from the same root, '''tashdid''' {{Lang|ar|تشديد}} {{Transliteration|ar|ALA|tashdīd}} {{gloss|emphasis}}) is one of the [[Arabic diacritics|diacritics]] used with the [[Arabic alphabet]], indicating a [[gemination|geminated]] {{gloss|mode=def|long}} consonant. It is functionally equivalent to writing a consonant twice in the orthographies of languages such as for example [[Latin]], [[Italian language|Italian]], [[Swedish language|Swedish]], and [[Ancient Greek]], and is rendered as such in [[Latin script]] in most schemes of [[Arabic transliteration]], e.g. {{lang|ar|رُمّان}} = {{Transliteration|ar|ALA|rummān}} {{gloss|[[pomegranate]]}}.
+
+==Form==
+
+In shape, it is a small letter {{lang|ar|س}} ''[[Sin (letter)|sin]]'', standing for ''shaddah''. It was devised for poetry by [[al-Khalil ibn Ahmad]] in the eighth century, replacing an earlier dot.<ref>Versteegh, 1997. ''The Arabic language''. p 56.</ref>
+
+{|class="wikitable"
+|-
+!General<br />Unicode
+!Name
+!Transliteration
+|- style="text-align:center;"
+|style="line-height:180%;padding:10px;"|<small>0651</small><br /><span style="font-size:190%;">{{lang|ar|  ّ  }}</span><sup><big style="color:#ccc;"> ّ </big></sup>
+|{{Transliteration|ar|ALA|shaddah}}
+|(consonant doubled)
+|}
+
+==Combination with other diacritics==
+{{unreferenced section|date=March 2025}}
+
+When a {{Transliteration|ar|ALA|shaddah}} is used on a consonant which also takes a [[Arabic diacritics#Fatḥah|{{Transliteration|ar|ALA|fatḥah}}]] {{IPA|/a/}}, the {{Transliteration|ar|ALA|fatḥah}} is written above the {{Transliteration|ar|ALA|shaddah}}. If the consonant takes a [[Arabic diacritics#Kasrah|{{Transliteration|ar|ALA|kasrah}}]] {{IPA|/i/}},  it is written between the consonant and the {{Transliteration|ar|ALA|shaddah}} instead of its usual place below the consonant, however this last case is an exclusively Arabic language practice, not in other languages that use the [[Arabic script]].
+
+For example, see the location of the diacritics on the letter {{lang|ar|ـهـ}} {{Transliteration|ar|ALA|h}} in the following words:
+
+{| class="wikitable"
+! Arabic !! Transliteration !! Meaning !! Diacritic !! Location of the diacritic
+|-
+| style="text-align:right;font-size:x-large;" | {{lang|ar|يَفْ{{red|هَ}}مُ}}
+| {{Transliteration|ar|ALA|yafhamu}} || [he] understands || {{Transliteration|ar|ALA|fatḥah}} || Above the letter
+|-
+| style="text-align:right;font-size:x-large;" | {{lang|ar|فَ{{red|هَّ}}مَ}}
+| {{Transliteration|ar|ALA|fahhama}} || [he] explained || {{Transliteration|ar|ALA|fatḥah}} || Above the {{Transliteration|ar|ALA|shaddah}}
+|-
+| style="text-align:right;font-size:x-large;" | {{lang|ar|فَ{{red|هِ}}مَ}}
+| {{Transliteration|ar|ALA|fahima}} || [he] understood || {{Transliteration|ar|ALA|kasrah}} || Below the letter
+|-
+| style="text-align:right;font-size:x-large;" | {{lang|ar|فَ{{red|هِّ}}مْ}}
+| {{Transliteration|ar|ALA|fahhim}} || explain! || {{Transliteration|ar|ALA|kasrah}} || Between the {{Transliteration|ar|ALA|shaddah}} and the letter
+|}
+
+When writing Arabic by hand, it is customary first to write the {{Transliteration|ar|ALA|shaddah}} and then the [[Arabic diacritics#Harakat (short vowel marks)|vowel diacritic]].
+
+In Unicode representation, the {{Transliteration|ar|ALA|shaddah}} can appear either before or after the vowel diacritic, and most modern fonts can handle both options. However, in the [[Unicode equivalence#Canonical ordering|canonical Unicode ordering]] the {{Transliteration|ar|ALA|shaddah}} appears following the vowel diacritic, even though phonetically it should follow directly the consonantal letter.
+
+==Significance of marking consonant length==
+{{unreferenced section|date=March 2025}}
+[[File:Kufi script (D.Vb) - 2 - Qur'anic verses.jpg|thumb|10th-century Qu'ran with the ''shaddat'' in gold]]
+Consonant length in Arabic is contrastive: {{Lang|ar|دَرَسَ}} ''{{Transliteration|ar|ALA|darasa}}'' means "he studied", while {{Lang|ar|دَرَّسَ}} ''{{Transliteration|ar|ALA|darrasa}}'' means "he taught"; {{Lang|ar|بَكى صَبي}} ''{{Transliteration|ar|ALA|bakā ṣabiyy}}'' means "a youth cried" while {{Lang|ar|بَكّى الصَّبي}} ''{{Transliteration|ar|ALA|bakkā ṣ-ṣabiyy}}'' means "the youth was made to cry".
+
+A consonant may be long because of the form of the noun or verb; e.g., the causative form of the verb requires the second consonant of the root to be long, as in ''{{Transliteration|ar|ALA|darrasa}}'' above, or by assimilation of consonants, for example the ''{{Transliteration|ar|l-}}'' of the [[Arabic definite article]] ''al-'' assimilates to all [[Coronal consonant|'''Sun''']] consonants (all coronal consonants excluding d͡ʒ which is sound of ج j), e.g. ({{lang|ar|الصّبي}}) ''{{Transliteration|ar|(a)ṣ-ṣabiyy}}'' instead of ''{{Transliteration|ar|(a)l-ṣabiyy}}'', or through [[metathesis (linguistics)|metathesis]], the switching of sounds, for example {{Lang|ar|أَقَلّ}} ''{{Transliteration|ar|ALA|aqall}}'' 'less, fewer' (instead of *{{Lang|ar|أَقْلَل}} ''{{Transliteration|ar|ALA|aqlal}}''), as compared to {{Lang|ar|أَكْبَر}} ''{{Transliteration|ar|ALA|akbar}}'' 'greater'.
+
+A syllable closed by a long consonant is made a long syllable. This affects both stress and prosody. Stress falls on the first long syllable from the end of the word, hence {{Lang|ar|أَقَلّ}} ''{{Transliteration|ar|ALA|aqáll}}'' (or, with [[ʾIʿrab|iʻrāb]], ''{{Transliteration|ar|aqállu}}'') as opposed to {{Lang|ar|أَكْبَر}} ''{{Transliteration|ar|ákbar}}'',  {{Lang|ar|مَحَبّة}} {{Transliteration|ar|''maḥábbah''}} "love, [[agape]]" as opposed to {{Lang|ar|مَعْرِفة}} ''{{Transliteration|ar|ALA|maʻrifah}}'' '(experiential) knowledge'. In Arabic [[Verse (poetry)|verse]], when scanning the meter, a syllable closed by a long consonant is counted as long, just like any other syllable closed by a consonant or a syllable ending in a long vowel: {{Lang|ar|أَلا تَمْدَحَنَّ}} ''{{Transliteration|ar|ALA|a-lā tamdaḥanna}}'' 'Will you not indeed praise...?' is scanned as ''{{Transliteration|ar|a-lā tam-da-ḥan-na}}'': short, long, long, short, long, short.
+
+==See also==
+* [[Arabic diacritics]]
+* [[Arabic alphabet]]
+* [[Dagesh#Dagesh hazak|Dagesh ḥazak]], a functionally similar diacritic used to indicate gemination in [[Biblical Hebrew]]
+
+==References==
+{{reflist}}
+
+[[Category:Arabic diacritics]]

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../words.dart';
 import 'scene.dart';
+import 'updates.dart';
 
 const _system = MethodChannel('sajadah/system');
 
@@ -94,6 +95,7 @@ class AboutPage extends StatelessWidget {
             child: Text(t.aboutData, style: text.bodyMedium),
           ),
           const Divider(indent: 16, endIndent: 16),
+          const UpdateTile(),
           link(Icons.privacy_tip_outlined, t.privacy, '/privacy'),
           link(Icons.gavel_outlined, t.terms, '/terms'),
           link(Icons.mail_outline, t.contact, '/contact'),

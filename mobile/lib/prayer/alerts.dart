@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
+import '../khatam/plan.dart';
 import '../ui/calendar.dart';
 import '../words.dart';
 import 'settings.dart';
@@ -51,7 +52,11 @@ Future<bool> alertTapped() async {
 
 var _turn = 0;
 
-/// Saves the coming notifications on the phone, in place of the earlier ones. Needs no internet.
+/// The pages of the mushaf, for the reminders, which are also saved while the content is not open.
+const _pages = 604;
+
+/// Saves the coming notifications on the phone, in place of the earlier ones: the prayers, and the reminders of the
+/// khatam plan kept in the same folder. Needs no internet.
 Future<void> saveAlerts(PrayerSettings s) async {
   final turn = ++_turn;
   try {
@@ -66,9 +71,17 @@ Future<void> saveAlerts(PrayerSettings s) async {
       }
     }
     if (turn != _turn) return; // a later change is already being saved
-    final list = alertList(s, now, ramadan: fasting.contains);
+    final t = words;
+    final list = [
+      for (final a in alertList(s, now, ramadan: fasting.contains))
+        (at: a.at, title: a.title, text: a.text, kind: 'prayer'),
+      for (final at in Khatam.open(s.file.parent).reminders(now, _pages))
+        (at: at, title: t.khatam, text: t.remindText, kind: 'khatam'),
+    ]..sort((a, b) => a.at.compareTo(b.at));
     await alertChannel.invokeMethod<void>('save', {
-      'channel': words.prayerTimes,
+      'channel': t.prayerTimes,
+      'khatamChannel': t.khatam,
+      'kind': [for (final a in list) a.kind],
       'at': [for (final a in list) a.at.millisecondsSinceEpoch],
       'title': [for (final a in list) a.title],
       'text': [for (final a in list) a.text],

@@ -121,6 +121,22 @@ class Words {
   String get opensBrowser => id ? 'Dibuka di browser' : 'Opens in your browser';
   String get cannotOpen => id ? 'Tidak bisa membuka browser.' : 'Could not open the browser.';
   String version(String v) => id ? 'Versi $v' : 'Version $v';
+  String get updateCheck => id ? 'Periksa pembaruan' : 'Check for updates';
+  String get updateChecking => id ? 'Memeriksa…' : 'Checking…';
+  String get updateNone => id ? 'Ini sudah versi terbaru' : 'This is the newest version';
+  String get updateAvailable => id ? 'Versi baru tersedia' : 'A new version is available';
+  String get updateNow => id ? 'Perbarui' : 'Update';
+  String get updateDownloading => id ? 'Mengunduh versi baru' : 'Downloading the new version';
+  String get updateGoOn => id ? 'Anda bisa terus membaca.' : 'You can go on reading.';
+  String get updateReady => id ? 'Versi baru siap dipasang' : 'The new version is ready';
+  String get updateReadyAbout => id
+      ? 'Aplikasi ditutup dan dibuka lagi sebentar. Catatan Anda tetap ada.'
+      : 'The app closes and opens again for a moment. Your notes stay.';
+  String get updateInstall => id ? 'Pasang' : 'Install';
+  String get updateFailed => id
+      ? 'Google Play belum bisa ditanya. Periksa internet, lalu coba lagi.'
+      : 'Could not ask Google Play. Check your internet, then try again.';
+  String get updateElsewhere => id ? 'Lihat versi terbaru di Google Play' : 'See the newest version on Google Play';
   String get hijriNote => id
       ? 'Tanggal Hijriah mengikuti kalender Umm al-Qura dan bisa berbeda satu hari dari tanggal yang diumumkan di Indonesia.'
       : 'Hijri dates follow the Umm al-Qura calendar and can differ by a day from the dates announced in Indonesia.';
@@ -238,6 +254,58 @@ class Words {
   String get pageSizeNote => id
       ? 'Halaman memenuhi lebar layar. Saat ponsel diputar, halaman menjadi besar dan bisa digulir ke bawah.'
       : 'Pages fill the width of the screen. With the phone turned sideways, pages are larger and scroll down.';
+  String get khatam => id ? 'Rencana Khatam' : 'Khatam Plan';
+  String get khatamShort => id ? 'Khatam pada tanggal pilihan Anda' : 'Finish the Quran by a date you choose';
+  String get khatamAbout => id
+      ? 'Pilih tanggal khatam. Sajadah menghitung halaman untuk setiap hari. Jika ada hari yang terlewat, sisanya dibagi lagi.'
+      : 'Choose a date to finish the Quran. Sajadah works out the pages for each day. If you miss a day, the rest is shared out again.';
+  String get khatamDone =>
+      id ? 'Alhamdulillah, Anda sudah khatam.' : 'Alhamdulillah, you have finished reading the Quran.';
+  String get finishOn => id ? 'Tanggal khatam' : 'Finish on';
+  String days(int n) => id ? '$n hari' : '$n days';
+  String get dayEarlier => id ? 'Satu hari lebih awal' : 'One day earlier';
+  String get dayLater => id ? 'Satu hari lebih lambat' : 'One day later';
+  String get beginAt => id ? 'Mulai dari' : 'Start from';
+  String pageN(int n) => id ? 'Halaman $n' : 'Page $n';
+  String perDay(int n) => id ? '$n halaman sehari' : (n == 1 ? '1 page a day' : '$n pages a day');
+  String perPrayer(int n) => id
+      ? 'Sekitar $n halaman setelah setiap salat wajib'
+      : 'About $n ${n == 1 ? 'page' : 'pages'} after each of the five prayers';
+  String get startPlan => id ? 'Mulai rencana' : 'Start the plan';
+  String get newPlan => id ? 'Buat rencana baru' : 'Make a new plan';
+  String get notYet => id ? 'Belum selesai' : 'Not finished yet';
+  String pagesLeft(int n) => id ? '$n halaman lagi hari ini' : '$n ${n == 1 ? 'page' : 'pages'} left today';
+  String get todayRead => id ? 'Bacaan hari ini selesai' : 'Today’s pages are read';
+  String readTo(int page) => id ? 'Baca sampai halaman $page' : 'Read to page $page';
+  String readFrom(int page) => id ? 'Baca dari halaman $page' : 'Read from page $page';
+  String pagesRead(int n, int of) => id ? 'Sampai halaman $n dari $of' : 'Up to page $n of $of';
+  String daysLeft(int n) =>
+      id ? '$n hari lagi, termasuk hari ini' : (n == 1 ? 'Today is the last day' : '$n days left, with today');
+  String get markHow => id
+      ? 'Di bawah halaman mushaf, ketuk “Sudah baca sampai sini” setelah membaca. Membuka halaman saja tidak dihitung.'
+      : 'Below the mushaf page, tap “Read up to here” after reading. Only opening a page does not count.';
+  String get latePlan => id
+      ? 'Tanggal khatam sudah lewat. Pilih tanggal baru, dan sisa halamannya dibagi lagi.'
+      : 'The finish date has passed. Choose a new one, and the pages left are shared out again.';
+  String get lastPageRead => id ? 'Halaman terakhir yang dibaca' : 'Last page read';
+  String get noneRead => id ? 'Belum ada' : 'None yet';
+  String get pageLess => id ? 'Satu halaman lebih sedikit' : 'One page less';
+  String get pageMore => id ? 'Satu halaman lebih banyak' : 'One page more';
+  String get readToHere => id ? 'Sudah baca sampai sini' : 'Read up to here';
+  String get alreadyRead => id ? 'Sudah dibaca' : 'Read';
+  String get undo => id ? 'Batalkan' : 'Undo';
+  String get cancel => id ? 'Batal' : 'Cancel';
+  String get endPlan => id ? 'Akhiri rencana' : 'End the plan';
+  String get endPlanAbout => id
+      ? 'Kemajuan rencana ini akan dihapus. Catatan dan penanda tetap ada.'
+      : 'The progress of this plan will be deleted. Notes and bookmarks stay.';
+  String get remind => id ? 'Pengingat harian' : 'Daily reminder';
+  String get remindAbout => id
+      ? 'Hanya jika bacaan hari ini belum selesai. Bekerja tanpa internet.'
+      : 'Only while today’s pages are not read. Works without internet.';
+  String get remindText => id ? 'Bacaan hari ini menunggu Anda.' : 'Today’s pages are waiting for you.';
+  String get halfHourEarlier => id ? '30 menit lebih awal' : '30 minutes earlier';
+  String get halfHourLater => id ? '30 menit lebih lambat' : '30 minutes later';
   String get prayerTimes => id ? 'Jadwal Salat' : 'Prayer Times';
   String get prayerSettings => id ? 'Pengaturan jadwal salat' : 'Prayer time settings';
 
@@ -259,6 +327,8 @@ class Words {
   String get locationFailed => id
       ? 'Lokasi tidak ditemukan. Coba lagi di dekat jendela atau di luar ruangan.'
       : 'Your location was not found. Try again near a window or outdoors.';
+  String nowUntil(String? time) =>
+      time == null ? (id ? 'Sekarang' : 'Now') : (id ? 'Sekarang, sampai $time' : 'Now, until $time');
   String until(int hours, int minutes) =>
       id ? '${hours > 0 ? '$hours jam ' : ''}$minutes menit lagi' : 'in ${hours > 0 ? '$hours h ' : ''}$minutes min';
   String get method => id ? 'Metode perhitungan' : 'Calculation method';

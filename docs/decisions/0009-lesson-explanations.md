@@ -20,8 +20,11 @@ themselves.
 - Only the waqf signs found in the Madinah text, whose meaning the article gives, are explained.
 - No Arabic word from an article is used. The build refuses an explanation containing an Arabic word (a single
   letter is allowed). Examples stay ayah references to the pinned Quran text.
-- Lessons with no source keep their title only: the seven Iqra 1 letter lessons, the practice lessons and
-  "Tasydid with different vowels".
+- The first 20 lessons were filled this way. On 31 December 2026 the owner asked for the other 12 too: the seven
+  Iqra 1 lessons come from the articles on the Arabic alphabet, "Tasydid with different vowels" from "Shaddah", and
+  "Full Verse Recitation" from "Tartil" and "Tilawah". "Words with Sukun" and the two practice lessons only repeat what
+  their level already explains, from the same articles. The sentences that tell the reader what a drill shows are the
+  project's own.
 - Every lesson page with an explanation says it is not checked by the ustadz, names and links each source revision,
   and says the explanation is shortened, reworded and under CC BY-SA 4.0.
 

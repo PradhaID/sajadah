@@ -17,6 +17,7 @@ import 'ui/calendar.dart';
 import 'ui/contents.dart';
 import 'ui/guide.dart';
 import 'ui/home.dart';
+import 'ui/khatam.dart';
 import 'ui/learn.dart';
 import 'ui/about.dart';
 import 'ui/page_painter.dart';
@@ -25,7 +26,9 @@ import 'ui/prayer.dart';
 import 'ui/qibla.dart';
 import 'ui/settings.dart';
 import 'ui/tracing.dart';
+import 'ui/updates.dart';
 import 'ui/web_icons.dart';
+import 'khatam/plan.dart';
 import 'prayer/alerts.dart';
 import 'prayer/settings.dart';
 import 'words.dart';
@@ -436,6 +439,24 @@ class _ShellState extends State<Shell> {
     }
   }
 
+  late final khatam = Khatam.open(widget.user);
+
+  // Asks Google Play for a newer version now and each time the app is opened again.
+  late final AppLifecycleListener _opened;
+
+  @override
+  void initState() {
+    super.initState();
+    _opened = AppLifecycleListener(onResume: () => unawaited(appUpdates.look()));
+    unawaited(appUpdates.look());
+  }
+
+  @override
+  void dispose() {
+    _opened.dispose();
+    super.dispose();
+  }
+
   SearchIndex? _index;
   SearchIndex get index => _index ??= SearchIndex(widget.core, widget.translation.ayat, widget.translation.language);
 
@@ -538,6 +559,15 @@ class _ShellState extends State<Shell> {
     reader.currentState?.goTo(key);
   }
 
+  /// Goes back to the reader from any screen and opens a page there.
+  void openPage(int page) {
+    Navigator.popUntil(context, (r) => r.isFirst);
+    setState(() => tab = 1);
+    reader.currentState?.goToPage(page);
+  }
+
+  Widget khatamPage() => KhatamPage(khatam: khatam, core: widget.core, page: widget.settings.page, onRead: openPage);
+
   void push(Widget Function() page) {
     Navigator.pop(context); // the menu
     Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page()));
@@ -576,6 +606,7 @@ class _ShellState extends State<Shell> {
           title: Text(t.bookmarks),
           onTap: () => push(bookmarksPage),
         ),
+        ListTile(leading: const Icon(Icons.flag_outlined), title: Text(t.khatam), onTap: () => push(khatamPage)),
         ListTile(leading: const Icon(Icons.school), title: Text(t.learn), onTap: () => push(learnPage)),
         ListTile(
           leading: const Icon(Icons.palette_outlined),
@@ -687,6 +718,7 @@ class _ShellState extends State<Shell> {
               settings: widget.settings,
               notes: widget.notes,
               bookmarks: widget.bookmarks,
+              khatam: khatam,
               onLanguage: switchLanguage,
               onMenu: menuTap,
               onNotes: openNotes,
@@ -703,6 +735,9 @@ class _ShellState extends State<Shell> {
                 onSettings: openSettings,
                 onRead: () => setState(() => tab = 1),
                 onContents: openContents,
+                khatam: khatam,
+                onKhatam: () => go(khatamPage),
+                onPage: openPage,
                 more: [
                   (icon: Icons.school, label: t.learn, open: () => go(learnPage)),
                   (icon: Icons.bookmark, label: t.bookmarks, open: () => go(bookmarksPage)),
@@ -762,11 +797,13 @@ class Reader extends StatefulWidget {
     required this.settings,
     required this.notes,
     required this.bookmarks,
+    required this.khatam,
     required this.onLanguage,
     required this.onMenu,
     required this.onNotes,
     required this.onSettings,
   });
+  final Khatam khatam;
   final VoidCallback onLanguage, onMenu, onNotes, onSettings;
   final Core core;
   final PageFile pages;
@@ -800,6 +837,8 @@ class _ReaderState extends State<Reader> {
     controller.jumpToPage(page - 1);
     setState(() => chosen = key);
   }
+
+  void goToPage(int page) => controller.jumpToPage(page - 1);
 
   /// The chosen ayah, highlighted on its pages.
   String? chosen;
@@ -963,9 +1002,19 @@ class _ReaderState extends State<Reader> {
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Text(t.page(current, count), style: Theme.of(context).textTheme.bodySmall),
+              Container(
+                constraints: const BoxConstraints(minHeight: 32),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  children: [
+                    Text(t.page(current, count), style: Theme.of(context).textTheme.bodySmall),
+                    KhatamMark(khatam: widget.khatam, page: current, pages: count),
+                  ],
+                ),
               ),
             ],
           ),

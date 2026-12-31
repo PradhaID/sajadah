@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Makes the Google Play pictures in store/: icon, banner, and screenshots with a line of text above them.
 
-Usage: design/store.py RAW ROBOTO    RAW holds {id,en}-{read,ayah,...}.png, taken at 1080x2400 with the release build.
+Usage: design/store.py RAW ROBOTO    RAW holds phone/, tablet-7/ and tablet-10/, each with {id,en}-{read,ayah,...}.png,
+taken with the release build at 1080x2400 (density 420), 1200x1920 and 1600x2560 (density 320). A name that is missing is skipped.
 ROBOTO is a folder with Roboto-Medium.ttf and Roboto-Regular.ttf (Flutter has them in its material_fonts cache).
 Needs ImageMagick. Texts must not promise more than the app does."""
 import subprocess, sys
@@ -29,15 +30,25 @@ def magick(*a):
     subprocess.run(["magick", *map(str, a)], check=True)
 
 
-def shot(i, name, lang, text):
-    w, h, r = 747, 1660, 44  # the screenshot at 1660 high; its lower edge runs off the picture
-    magick("-size", "1080x1920", "gradient:#043526-#12805f",
-           "-font", fonts / "Roboto-Medium.ttf", "-pointsize", 66, "-interline-spacing", 6, "-fill", "#fffcf5",
-           "-gravity", "north", "-annotate", "+0+72", text,
-           "(", raw / f"{lang}-{name}.png", "-resize", f"{w}x{h}!",
-           "(", "-size", f"{w}x{h}", "xc:black", "-fill", "white", "-draw", f"roundrectangle 0,0 {w-1},{h+r} {r},{r}", ")",
+# Picture width, screenshot width, its top, and whether it runs off the lower edge. Tablets lose the system's taskbar.
+FORMS = {"phone": (1080, 747, 290, True), "tablet-7": (1080, 1000, 320, False), "tablet-10": (1440, 1333, 427, False)}
+TASKBAR = 120
+
+
+def shot(form, i, name, lang, text):
+    W, w, top, runs_off = FORMS[form]
+    src, H, k = raw / form / f"{lang}-{name}.png", W * 16 // 9, W / 1080
+    sw, sh = map(int, subprocess.check_output(["magick", "identify", "-format", "%w %h", src], text=True).split())
+    if form != "phone":
+        sh -= TASKBAR
+    h, r = round(w * sh / sw), round(44 * k)
+    magick("-size", f"{W}x{H}", "gradient:#043526-#12805f",
+           "-font", fonts / "Roboto-Medium.ttf", "-pointsize", 66 * k, "-interline-spacing", 6 * k, "-fill", "#fffcf5",
+           "-gravity", "north", "-annotate", f"+0+{round(72 * k)}", text,
+           "(", src, "-gravity", "northwest", "-crop", f"{sw}x{sh}+0+0", "+repage", "-resize", f"{w}x{h}!",
+           "(", "-size", f"{w}x{h}", "xc:black", "-fill", "white", "-draw", f"roundrectangle 0,0 {w-1},{h-1+r*runs_off} {r},{r}", ")",
            "-alpha", "off", "-compose", "copyopacity", "-composite", ")",
-           "-compose", "over", "-gravity", "north", "-geometry", "+0+290", "-composite", *PLAIN, store / lang / f"{i}-{name}.png")
+           "-compose", "over", "-gravity", "north", "-geometry", f"+0+{top}", "-composite", *PLAIN, store / lang / form / f"{i}-{name}.png")
 
 
 def banner(lang, line):
@@ -61,5 +72,9 @@ if __name__ == "__main__":
            f"PNG32:{store / 'icon.png'}")
     banner("id", "Quran, tajwid, jadwal salat & kiblat")
     banner("en", "Quran, tajweed, prayer times & qibla")
+    jobs = []
+    for form in FORMS:
+        ready = [t for t in SHOTS if (raw / form / f"id-{t[0]}.png").exists()]
+        jobs += [(form, i, t[0], lang, t[j]) for i, t in enumerate(ready, 1) for j, lang in ((1, "id"), (2, "en"))]
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(lambda a: shot(*a), [(i, s[0], lang, s[j]) for i, s in enumerate(SHOTS, 1) for j, lang in ((1, "id"), (2, "en"))]))
+        list(pool.map(lambda a: shot(*a), jobs))

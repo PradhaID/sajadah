@@ -62,3 +62,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Asks Google Play for a newer version (Updates.kt). Google's own library; there is no other way to ask.
+    implementation("com.google.android.play:app-update:2.1.0")
+}

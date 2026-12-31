@@ -17,6 +17,26 @@
      "id": "Alif sampai Dzal"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Huruf hijaiyah ditulis dan dibaca dari kanan ke kiri. Banyak huruf bentuknya sama dan hanya dibedakan oleh titiknya: ba bertitik satu di bawah, ta bertitik dua di atas, dan tsa bertitik tiga di atas.",
+      "en": "Arabic letters are written and read from right to left. Many letters share one shape and differ only in their dots: ba has one dot below, ta has two dots above, and tha has three dots above.",
+      "from": [
+       "sources/wikipedia/id-abjad-arab-29966713.wikitext",
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext"
+      ],
+      "translated": ""
+     },
+     {
+      "id": "Jim, ha dan kha juga berbentuk sama: ha tidak bertitik, kha bertitik satu di atas, dan titik jim ada di dalam atau di bawah hurufnya. Dal tidak bertitik, sedangkan dzal bertitik satu di atas. Di pelajaran ini setiap huruf diberi fathah, garis kecil di atas huruf, sehingga dibaca dengan bunyi /a/.",
+      "en": "Jim, ḥa and kha also share a shape: ḥa has no dot, kha has one dot above, and the dot of jim is inside or below the letter. Dal has no dot, while dhal has one dot above. In this lesson every letter has a fathah, a small stroke above it, so it is read with the sound /a/.",
+      "from": [
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext",
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "id"
+     }
+    ],
     "drills": [
      {
       "kind": "new",
@@ -103,6 +123,24 @@
      "id": "Ra sampai Ain"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Empat pasang huruf di pelajaran ini berbentuk sama dan hanya dibedakan oleh titik: ra dan zai, sin dan syin, shad dan dhad, serta tha dan zha. Zai, dhad dan zha bertitik satu di atas, dan syin bertitik tiga di atas. Pasangannya tidak bertitik.",
+      "en": "Four pairs of letters in this lesson share a shape and differ only in their dots: ra and zay, sin and shin, ṣad and ḍad, and ṭa and ẓa. Zay, ḍad and ẓa have one dot above, and shin has three dots above. The other letter of each pair has no dot.",
+      "from": [
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext"
+      ],
+      "translated": "id"
+     },
+     {
+      "id": "Shad, dhad, tha dan zha termasuk huruf yang dibaca tebal. Ra dibaca tebal bila berharakat fathah atau dhammah, dan tipis bila berharakat kasrah. 'Ain adalah huruf yang bunyinya keluar dari tenggorokan.",
+      "en": "Ṣad, ḍad, ṭa and ẓa are among the heavy letters. Ra is heavy with fathah or dhammah and light with kasrah. 'Ain is a letter whose sound comes from the throat.",
+      "from": [
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": "id"
+     }
+    ],
     "drills": [
      {
       "kind": "new",
@@ -212,6 +250,24 @@
      "id": "Ghain sampai Ya"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Ghain berbentuk sama dengan 'ain, dengan satu titik di atas. Fa dan qaf mirip: fa bertitik satu dan qaf bertitik dua di atas. Nun bertitik satu di atas, dan ya bertitik dua di bawah.",
+      "en": "Ghain has the same shape as 'ain, with one dot above. Fa and qaf look alike: fa has one dot and qaf has two dots above. Nun has one dot above, and ya has two dots below.",
+      "from": [
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext"
+      ],
+      "translated": "id"
+     },
+     {
+      "id": "Ghain dan qaf dibaca tebal, seperti kha di pelajaran pertama. Hamzah dihitung sebagai huruf tersendiri di samping 28 huruf dasar, sehingga semuanya ada 29.",
+      "en": "Ghain and qaf are heavy letters, like kha in the first lesson. Hamzah is counted beside the 28 basic letters, which makes 29 in all.",
+      "from": [
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": "id"
+     }
+    ],
     "drills": [
      {
       "kind": "new",
@@ -327,6 +383,16 @@
      "id": "Pasangan Huruf Sama"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Huruf Arab ditulis bersambung. Bentuknya dapat berubah menurut tempatnya: berdiri sendiri, di awal, di tengah, atau di akhir. Di latihan ini huruf yang sama ditulis dua kali, sehingga terlihat bentuk awal dan bentuk akhirnya. Enam huruf tidak menyambung ke huruf sesudahnya: alif, dal, dzal, ra, zai dan wau.",
+      "en": "Arabic letters are joined in writing. Their shape can change with their place: alone, at the start, in the middle or at the end. This drill writes the same letter twice, so you see its first and its last shape. Six letters do not join the letter after them: alif, dal, dhal, ra, zay and waw.",
+      "from": [
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext"
+      ],
+      "translated": "id"
+     }
+    ],
     "drills": [
      {
       "kind": "read",
@@ -440,6 +506,18 @@
      "id": "Pasangan Huruf Berbeda"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Titik adalah bagian dari huruf, karena huruf yang bentuknya sama dibedakan bunyinya oleh titik. Saat dua huruf yang berbeda disambung, kenali setiap huruf dari bentuk dan titiknya, lalu baca satu per satu dari kanan ke kiri dengan bunyi /a/.",
+      "en": "Dots are part of a letter, because they tell apart letters that share a shape but not a sound. When two different letters are joined, recognise each one by its shape and dots, then read them one by one from right to left with the sound /a/.",
+      "from": [
+       "sources/wikipedia/id-abjad-arab-29966713.wikitext",
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext",
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": ""
+     }
+    ],
     "drills": [
      {
       "kind": "read",
@@ -567,6 +645,16 @@
      "id": "Menggabungkan Huruf"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Dalam satu kata, kebanyakan huruf disambung dengan garis pendek ke huruf di sebelahnya. Latihan ini menunjukkan huruf yang sama secara terpisah, lalu tersambung. Sebagian huruf berubah banyak saat disambung, sebagian lagi hampir tidak berubah. Bunyinya tetap sama.",
+      "en": "Within a word, most letters are linked to their neighbours by a short line. This drill shows the same letters apart, then joined. Some letters change a lot when joined, others hardly at all. The sound stays the same.",
+      "from": [
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext"
+      ],
+      "translated": "id"
+     }
+    ],
     "drills": [
      {
       "kind": "apart",
@@ -638,6 +726,16 @@
      "id": "Kombinasi Tiga Huruf"
     },
     "rules": [],
+    "explain": [
+     {
+      "id": "Pada tiga huruf yang tersambung terlihat bentuk awal, tengah dan akhir. Huruf di tengah tersambung di kedua sisinya. Setelah alif, dal, dzal, ra, zai atau wau, sambungannya terputus dan huruf berikutnya ditulis dengan bentuk awal atau bentuk tunggal.",
+      "en": "Three joined letters show the first, middle and last shapes. The middle letter is linked on both sides. After alif, dal, dhal, ra, zay or waw the link breaks, and the next letter takes its first or its separate shape.",
+      "from": [
+       "sources/wikipedia/en-arabic-alphabet-1393479428.wikitext"
+      ],
+      "translated": "id"
+     }
+    ],
     "drills": [
      {
       "kind": "read",
@@ -925,7 +1023,25 @@
      "en": "Words with Sukun",
      "id": "Kata dengan Sukun"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Huruf bersukun tidak punya vokal sendiri, jadi dibaca bersama huruf berharakat sebelumnya dalam satu suku kata. Misalnya mim berfathah /ma/ yang diikuti dal bersukun /d/ dibaca /mad/.",
+      "en": "A letter with sukun has no vowel of its own, so it is read together with the vowelled letter before it, as one syllable. For example, mim with fathah /ma/ followed by dal with sukun /d/ is read /mad/.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     },
+     {
+      "id": "Bila huruf berfathah diikuti wau bersukun, bunyinya menjadi /au/, dan bila diikuti ya bersukun, bunyinya menjadi /ai/.",
+      "en": "When a letter with fathah is followed by waw with sukun, the sound becomes /au/, and when it is followed by ya with sukun, it becomes /ai/.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    },
    {
     "slug": "qalqalah-letters",
@@ -973,7 +1089,19 @@
      "en": "Combined Practice",
      "id": "Latihan Gabungan"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Latihan ini mengulang tiga hal dari level ini. Saat membaca, perhatikan: huruf bersukun dibaca tanpa vokal; huruf ba, jim, dal, tha atau qaf yang mati dibaca memantul (qalqalah); dan alif pada alif lam tidak dibaca bila kata itu disambung dengan kata sebelumnya.",
+      "en": "This practice repeats three points from this level. As you read, look for these: a letter with sukun is read without a vowel; ba, jim, dal, ṭa or qaf without a vowel is read with a slight bounce (qalqalah); and the alif of alif lam is silent when the word is joined to the word before it.",
+      "from": [
+       "sources/wikipedia/id-harakat-29830102.wikitext",
+       "sources/wikipedia/id-kalkalah-21611992.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
+    ]
    }
   ]
  },
@@ -1012,7 +1140,26 @@
      "en": "Tasydid with Different Vowels",
      "id": "Tasydid dengan Berbagai Harakat"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Huruf bertasydid dibaca ganda: yang pertama mati dan yang kedua mengikuti harakatnya. Dal bertasydid dengan fathah, misalnya, dibaca /dda/, dengan kasrah /ddi/, dan dengan dhammah /ddu/.",
+      "en": "A letter with tasydid is read double: the first without a vowel, the second with the vowel it carries. Dal with tasydid and fathah, for example, is read /dda/, with kasrah /ddi/, and with dhammah /ddu/.",
+      "from": [
+       "sources/wikipedia/id-tasydid-25705112.wikitext",
+       "sources/wikipedia/id-harakat-29830102.wikitext"
+      ],
+      "translated": "en"
+     },
+     {
+      "id": "Fathah ditulis di atas tasydid. Kasrah pada huruf bertasydid dapat ditulis di antara huruf dan tasydidnya, bukan di bawah huruf seperti biasanya. Dalam bahasa Arab, huruf tunggal dan huruf ganda dapat membedakan arti kata, jadi tasydid tidak boleh dilewatkan.",
+      "en": "Fathah is written above the tasydid. Kasrah on a letter with tasydid can be written between the letter and its tasydid, instead of in its usual place below the letter. In Arabic a single and a doubled letter can make words with different meanings, so a tasydid must not be skipped.",
+      "from": [
+       "sources/wikipedia/en-shaddah-1392895828.wikitext"
+      ],
+      "translated": "id"
+     }
+    ]
    },
    {
     "slug": "lam-jalalah",
@@ -1174,7 +1321,26 @@
      "en": "Combined Practice",
      "id": "Latihan Gabungan"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Latihan ini mengulang waqaf dan mad. Saat bertemu alif, wau atau ya sebagai huruf mad, panjangkan suara, lalu lihat apa yang mengikutinya: hamzah dalam kata yang sama berarti mad wajib muttasil, dan hamzah di kata berikutnya berarti mad jaiz munfasil.",
+      "en": "This practice repeats waqf and mad. When you meet alif, waw or ya as a mad letter, lengthen the sound, then look at what follows: a hamzah in the same word means mad wajib muttasil, and a hamzah in the next word means mad jaiz munfasil.",
+      "from": [
+       "sources/wikipedia/id-hukum-mad-29833920.wikitext"
+      ],
+      "translated": "en"
+     },
+     {
+      "id": "Perhatikan juga tanda waqaf. Berhentilah di akhir kata, bukan di tengahnya, dan baca huruf terakhirnya mati.",
+      "en": "Watch the waqf signs too. Stop at the end of a word, not in the middle of it, and read its last letter without its vowel.",
+      "from": [
+       "sources/wikipedia/id-wakaf-tajwid-26583992.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     }
+    ]
    }
   ]
  },
@@ -1280,7 +1446,26 @@
      "en": "Full Verse Recitation",
      "id": "Bacaan Ayat Penuh"
     },
-    "rules": []
+    "rules": [],
+    "explain": [
+     {
+      "id": "Membaca ayat penuh berarti memakai semua hukum yang sudah dipelajari sekaligus. Al-Qur'an dibaca dengan tartil: perlahan, dengan tajwid yang benar dan setiap huruf diucapkan jelas dari tempat keluarnya.",
+      "en": "Reading a full verse means using all the rules learned so far together. The Quran is recited with tartil: slowly, carefully and precisely, giving every letter its right.",
+      "from": [
+       "sources/wikipedia/id-tartil-28085038.wikitext",
+       "sources/wikipedia/en-tajwid-1390817288.wikitext"
+      ],
+      "translated": ""
+     },
+     {
+      "id": "Membaca Al-Qur'an, atau tilawah, bukan hanya melafalkan. Pembaca mengenal tempat keluar dan sifat huruf serta hukum tajwid, lalu berusaha memahami dan merenungkan makna ayatnya, misalnya melalui terjemahan.",
+      "en": "Reciting the Quran, or tilawah, is more than pronouncing it. The reader learns where each letter is sounded, its qualities and the tajweed rules, then tries to understand and reflect on the meaning of the verse, for example through a translation.",
+      "from": [
+       "sources/wikipedia/id-tilawah-30000818.wikitext"
+      ],
+      "translated": "en"
+     }
+    ]
    }
   ]
  }
